@@ -225,11 +225,9 @@ export const app = new Hono()
   .route('/community', communityRouter)
   .route('/invite', inviteRouter)
   .route('/org-site/course', publicCourseRouter)
-  .route('/public-api/v1', v1Router)
   .route('/program', programRouter)
   .route('/student', studentRouter)
   .route('/widgets', publicWidgetsRouter)
-  .route('/internal', internalRouter)
   .route('/agent', agentRouter)
   .route('/platform', platformRouter)
   .route('/audit', auditRouter)
@@ -240,6 +238,14 @@ export const app = new Hono()
     console.error('Error:', err);
     return c.json({ error: 'Internal Server Error' }, 500);
   });
+
+// The public API (for integrations, with an API key) and the internal routes (server to server: the jobs worker,
+// the HR platform) are never called through the dashboard's typed client. Mounted after the typed RPC chain, like
+// the queue dashboard below, so they don't grow the client type: `typeof app` was at the limit TypeScript can
+// serialize, and one more public route broke the build with TS7056. The routes, the middleware above and the
+// OpenAPI spec (generated from the running app) are the same.
+app.route('/public-api/v1', v1Router);
+app.route('/internal', internalRouter);
 
 // Dev-only BullMQ dashboard at /admin/queues. Mounted after the typed RPC
 // chain so it doesn't pollute the client type.
