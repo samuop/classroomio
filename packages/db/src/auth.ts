@@ -20,6 +20,7 @@ import { buildTrustedOrigins } from './utils';
 import { sso } from '@better-auth/sso';
 import { syncUserWithProfile } from './auth/hooks/sync-user';
 import { tokenExchange } from './auth/plugins/token-exchange';
+import { rrhhHandoff } from './auth/plugins/rrhh-handoff';
 import { trackLoginHook } from './auth/hooks/track-login';
 
 /**
@@ -187,6 +188,8 @@ export const auth = betterAuth({
     ...buildOAuthProxyPlugin(),
     loginLink(),
     tokenExchange(),
+    // La entrada desde la plataforma de RRHH. Apagada si el `.env` no la configura.
+    rrhhHandoff(),
     // Attaches the user's org memberships ({ [orgId]: roleId }) to the session
     // so org-scoped middlewares can authorize without a per-request DB query.
     // Refreshes when the session cookie cache expires (see session.cookieCache.maxAge).
