@@ -254,6 +254,10 @@ export interface AiAssistantMessageMetadata {
   attachment?: AiAssistantMessageAttachment;
   /** Cuánto trabajó la ronda, medido por el servidor. Ausente en mensajes viejos. */
   durationMs?: number;
+  /** Cuándo terminó la respuesta, sellado por el servidor. Es la hora que se ve debajo. */
+  finishedAt?: string;
+  /** Cuándo mandó el mensaje la docente, sellado al mandarlo. Ausente en mensajes viejos. */
+  sentAt?: string;
   tokenUsage?: AiAssistantMessageTokenUsage;
   planProgress?: AiAssistantPlanProgress;
   /**

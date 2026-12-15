@@ -8,7 +8,8 @@
   // Self-hosted instances use their own provider key with no monthly cap, so the
   // billing meter (used / allowance %) is meaningless — show informational use only.
   const isSelfHosted = PUBLIC_IS_SELFHOSTED === 'true';
-  import SparklesIcon from '@lucide/svelte/icons/sparkles';
+  import AgentMark from '$features/ai-assistant/agent-mark.svelte';
+  import type { PoseDeLaMarca } from '$features/ai-assistant/utils/agent-moment';
   import XIcon from '@lucide/svelte/icons/x';
   import PlusIcon from '@lucide/svelte/icons/plus';
   import HistoryIcon from '@lucide/svelte/icons/history';
@@ -49,6 +50,8 @@
     onDeleteConversation: (id: string) => void;
     /** Resolves on success; rejects with Error when rename fails (message is user-presentable). */
     onRenameConversation: (id: string, title: string) => Promise<void>;
+    /** Lo que está haciendo el agente, dicho con la forma de su marca. En reposo cuando no trabaja. */
+    agentPose?: PoseDeLaMarca;
   }
 
   let {
@@ -62,7 +65,8 @@
     onNewChat,
     onLoadConversation,
     onDeleteConversation,
-    onRenameConversation
+    onRenameConversation,
+    agentPose = 'reposo'
   }: Props = $props();
 
   let historyPopoverOpen = $state(false);
@@ -222,7 +226,7 @@
 </script>
 
 <div class="flex items-center gap-2 border-b px-4 py-2.5">
-  <SparklesIcon size={16} class="ui:text-primary shrink-0" />
+  <AgentMark size={28} pose={agentPose} />
 
   <div class="min-w-0 flex-1">
     {#if editingConversationTitle}

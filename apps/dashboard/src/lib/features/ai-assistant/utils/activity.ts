@@ -16,7 +16,7 @@ import { getAgentToolInput, getAgentToolName, getAgentToolStatus, isAgentToolPar
  */
 
 export type LoQueHaceAhora =
-  | { tipo: 'herramienta'; linea: ToolLineUi }
+  | { tipo: 'herramienta'; nombre: string; linea: ToolLineUi }
   | { tipo: 'pensando'; titulo: string | null }
   | { tipo: 'escribiendo' };
 
@@ -68,7 +68,7 @@ export function actividadDelAgente(partes: unknown[], nombrar?: NombrarPorId): A
       // Una herramienta que ya terminó deja al agente decidiendo el paso siguiente.
       ahora =
         estado === 'in_progress'
-          ? { tipo: 'herramienta', linea: getPendingToolLine(nombre, getAgentToolInput(parte), nombrar) }
+          ? { tipo: 'herramienta', nombre, linea: getPendingToolLine(nombre, getAgentToolInput(parte), nombrar) }
           : { tipo: 'pensando', titulo: null };
 
       continue;

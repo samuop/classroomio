@@ -29,6 +29,7 @@ describe('qué está haciendo el agente ahora', () => {
 
     expect(ahora).toEqual({
       tipo: 'herramienta',
+      nombre: 'read_source',
       linea: {
         shape: 'i18n',
         key: 'ai_assistant.tool.pending.read_source_named',

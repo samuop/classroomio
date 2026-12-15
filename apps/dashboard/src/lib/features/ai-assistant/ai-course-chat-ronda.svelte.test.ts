@@ -511,7 +511,8 @@ describe('«Detener»', () => {
         { type: 'finish', finishReason: 'tool-calls', messageMetadata: { stoppedByTeacher: true } }
       ]);
 
-      expect(await screen.findByText(texto('ai_assistant.stopped_by_teacher'))).toBeInTheDocument();
+      // El resumen de la línea del agente lo dice: paró después del paso en curso (write_lesson, el primero).
+      expect(await screen.findByText(get(t)('ai_assistant.activity.stopped', { count: 1 }))).toBeInTheDocument();
       await waitFor(() => expect(screen.queryByText(texto('ai_assistant.stopping_notice'))).toBeNull());
 
       // Un final normal: la conversación la guardó el servidor, y el panel no
