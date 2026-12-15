@@ -536,7 +536,14 @@
       "invite_email_mismatch": "That email has no valid invitation. Sign up with the same email the invitation was sent to, or ask for it to be resent.",
       "go_to_login": "Go to Login"
     },
-    "or_continue_with": "Or continue with"
+    "or_continue_with": "Or continue with",
+    "rrhh_entry": {
+      "expired": "The link to sign in from the HR platform expired or was already used. Click “Training” there again, or sign in with your password.",
+      "no_account": "We could not find a Campus account with your HR platform email. If you were invited with another email, sign in with that one; otherwise, ask your consultancy for access.",
+      "not_allowed": "Your account cannot sign in directly from the HR platform. Sign in with your Campus email and password.",
+      "email_unconfirmed": "To sign in directly from the HR platform, first confirm your email there: reset your password from the link you get by email. Meanwhile, sign in with your Campus password.",
+      "unavailable": "We could not sign you in directly from the HR platform. Sign in with your Campus email and password."
+    }
   },
   "profileMenu": {
     "profile": "PROFILE",

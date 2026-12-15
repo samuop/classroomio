@@ -18,9 +18,13 @@
   import ShieldIcon from '@lucide/svelte/icons/shield';
   import { buildSsoRedirectUrl, createSsoEmailChecker, type SsoAuthState } from '$features/auth/utils/auth-sso';
   import { authSsoStore, ensureSsoInfoLoaded } from '$features/auth/utils/auth-sso-store';
+  import { rrhhEntryNotice } from '$features/auth/utils/rrhh-entry';
 
   const emailFromUrl = page.url.searchParams.get('email') ?? '';
   const isEmailPrefilled = !!emailFromUrl;
+
+  // Why the sign-in from the HR platform ended here instead of inside (see rrhh-entry.ts)
+  const rrhhEntryNoticeKey = rrhhEntryNotice(page.url.searchParams.get('entrada'));
 
   let fields = $state(Object.assign({}, LOGIN_FIELDS, emailFromUrl ? { email: emailFromUrl } : {}));
 
@@ -155,6 +159,16 @@
   getPasswordAuthAlternative={ssoState.available ? getPasswordAuthAlternative : undefined}
 >
   <div class="ui:flex ui:flex-col ui:gap-6">
+    {#if rrhhEntryNoticeKey}
+      <div
+        role="status"
+        data-testid="rrhh-entry-notice"
+        class="ui:p-4 ui:bg-amber-50 ui:dark:bg-amber-900/20 ui:rounded-lg ui:border ui:border-amber-200 ui:dark:border-amber-800"
+      >
+        <p class="ui:text-sm ui:text-amber-800 ui:dark:text-amber-200">{$t(rrhhEntryNoticeKey)}</p>
+      </div>
+    {/if}
+
     <Field.Field>
       <Field.Label for="email">{$t('login.email')}</Field.Label>
       <Field.Content>

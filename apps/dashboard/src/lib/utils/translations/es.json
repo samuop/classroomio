@@ -3551,7 +3551,14 @@
       "invite_email_mismatch": "Ese correo no tiene una invitación vigente. Registrate con el mismo correo al que te llegó la invitación, o pedí que te la reenvíen.",
       "go_to_login": "Ir a Iniciar sesión"
     },
-    "or_continue_with": "O continuá con"
+    "or_continue_with": "O continuá con",
+    "rrhh_entry": {
+      "expired": "El enlace para entrar desde la plataforma de RRHH venció o ya se usó. Volvé a tocar «Capacitación» allá, o ingresá con tu contraseña.",
+      "no_account": "No encontramos una cuenta del Campus con tu correo de la plataforma de RRHH. Si te invitaron con otro correo, ingresá con ese; si no, pedile acceso a tu consultora.",
+      "not_allowed": "Tu cuenta no puede entrar directo desde la plataforma de RRHH. Ingresá con tu correo y tu contraseña del Campus.",
+      "email_unconfirmed": "Para entrar directo desde la plataforma de RRHH, primero confirmá tu correo allá: restablecé tu contraseña desde el enlace que te llega por correo. Mientras tanto, ingresá con tu contraseña del Campus.",
+      "unavailable": "No pudimos entrar directo desde la plataforma de RRHH. Ingresá con tu correo y tu contraseña del Campus."
+    }
   },
   "markdown_editor": {
     "write": "escribir",
