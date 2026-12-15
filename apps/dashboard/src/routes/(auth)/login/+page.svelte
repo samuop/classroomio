@@ -160,12 +160,13 @@
 >
   <div class="ui:flex ui:flex-col ui:gap-6">
     {#if rrhhEntryNoticeKey}
+      <!-- The dashboard's own classes, not `ui:`: the precompiled `ui:` set has no amber text color (white on amber) -->
       <div
         role="status"
         data-testid="rrhh-entry-notice"
-        class="ui:p-4 ui:bg-amber-50 ui:dark:bg-amber-900/20 ui:rounded-lg ui:border ui:border-amber-200 ui:dark:border-amber-800"
+        class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-100"
       >
-        <p class="ui:text-sm ui:text-amber-800 ui:dark:text-amber-200">{$t(rrhhEntryNoticeKey)}</p>
+        <p class="text-sm">{$t(rrhhEntryNoticeKey)}</p>
       </div>
     {/if}
 
