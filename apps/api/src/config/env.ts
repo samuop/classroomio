@@ -60,6 +60,19 @@ const envSchema = z.object({
   /** Dashboard origin for invite/email links (e.g. https://app.yourdomain.com). When set, all email links point here instead of app.classroomio.com. Required for self-hosted. */
   DASHBOARD_ORIGIN: z.string().optional(),
   /**
+   * La entrada desde la plataforma de RRHH (`@cio/db/auth/rrhh-handoff`): el
+   * secreto que comparten los dos servidores, de 32 caracteres o más
+   * (`openssl rand -hex 32`). Sólo en el `.env`, nunca en el repositorio. Sin
+   * esto, o sin `RRHH_HANDOFF_ORG_IDS`, la entrada no existe.
+   */
+  RRHH_HANDOFF_SECRET: z.string().optional(),
+  /**
+   * Las empresas que RRHH puede abrir, separadas por comas: cada una con sus
+   * empresas hijas (la consultora y sus clientes). Una cuenta que no es miembro
+   * de ninguna no entra, aunque el secreto sea el bueno.
+   */
+  RRHH_HANDOFF_ORG_IDS: z.string().optional(),
+  /**
    * Comma-separated list of Better Auth user emails allowed to access the
    * BullMQ dashboard at /admin/queues in production. Leave unset to keep the
    * dashboard hidden everywhere except dev.
