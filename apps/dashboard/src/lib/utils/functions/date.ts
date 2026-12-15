@@ -92,6 +92,49 @@ export const formatDisplayDateTime = (date: string | number | Date | null | unde
   return parsed.tz(DISPLAY_TIMEZONE).locale(activeDayjsLocale()).format('D [de] MMM [de] YYYY, HH:mm');
 };
 
+/**
+ * La hora de un mensaje del chat, como en un chat del celular: «15:49» si es de
+ * hoy, «ayer 15:49», y con la fecha si es de antes («10 dic 15:49»; con el año,
+ * si es de otro). En hora argentina, como todo lo que se muestra.
+ *
+ * `ayer` arma el texto de ayer en el idioma de la interfaz. Vacío si `at` no es
+ * una fecha.
+ */
+export const formatChatMessageTime = (
+  at: string | number | Date | null | undefined,
+  ayer: (hora: string) => string,
+  ahora: Date = new Date()
+): string => {
+  if (!at) return '';
+
+  const parsed = dayjs(at);
+  if (!parsed.isValid()) return '';
+
+  const local = parsed.tz(DISPLAY_TIMEZONE).locale(activeDayjsLocale());
+  const hoy = dayjs(ahora).tz(DISPLAY_TIMEZONE);
+  const hora = local.format('HH:mm');
+  // Se compara el día ya pasado a hora argentina: `isSame` con zona compara en la del sistema.
+  const dia = (fecha: dayjs.Dayjs) => fecha.format('YYYY-MM-DD');
+
+  if (dia(local) === dia(hoy)) return hora;
+  if (dia(local) === dia(hoy.subtract(1, 'day'))) return ayer(hora);
+
+  // Sin el punto que algunos idiomas le ponen al mes corto («dic.»): al lado de la hora sobra.
+  const fecha = local.format(local.year() === hoy.year() ? 'D MMM' : 'D MMM YYYY').replace('.', '');
+
+  return `${fecha} ${hora}`;
+};
+
+/** La fecha entera de un mensaje, para el lector de pantalla y al pasar el mouse. */
+export const formatChatMessageFullDate = (at: string | number | Date | null | undefined): string => {
+  if (!at) return '';
+
+  const parsed = dayjs(at);
+  if (!parsed.isValid()) return '';
+
+  return parsed.tz(DISPLAY_TIMEZONE).locale(activeDayjsLocale()).format('dddd D [de] MMMM [de] YYYY, HH:mm');
+};
+
 export const getGreeting = () => {
   const date = new Date();
   const hours = date.getHours();

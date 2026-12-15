@@ -41,8 +41,10 @@
   import { mensajeDeControl } from '$features/ai-assistant/utils/mensajes-de-control';
   import type { CoursePlan } from '$features/ai-assistant/utils/course-plan';
   import type { PlanMostrado } from '$features/ai-assistant/utils/plan-screen.svelte';
+  import type { Cierre } from '$features/ai-assistant/utils/agent-moment';
   import { snackbar } from '$features/ui/snackbar/store';
   import { t } from '$lib/utils/functions/translations';
+  import { formatChatMessageFullDate, formatChatMessageTime } from '$lib/utils/functions/date';
   import {
     getAgentToolName,
     getAgentToolInput,
@@ -384,6 +386,67 @@
   });
 
   /**
+   * Cómo terminó esta respuesta, para el resumen de la línea del agente.
+   *
+   * Lo decide el globo porque es el que ve la conversación entera: si el
+   * formulario ya se respondió más abajo, o si el plan ya se aprobó. Lo que le
+   * toca a la docente gana sobre «Listo»: una respuesta que dejó preguntas sin
+   * responder no terminó para ella.
+   */
+  const cierre = $derived.by((): Cierre | null => {
+    if (message.role !== 'assistant' || isStreamingThisMessage) return null;
+    if (stoppedByTeacher) return { tipo: 'PARADO' };
+
+    let preguntas = 0;
+    let planPorAprobar = false;
+
+    for (const { part, index } of deferredPlanParts) {
+      const nombre = getAgentToolName(part);
+
+      if (getAgentToolStatus(part) !== 'completed') continue;
+
+      const datos = (getAgentToolResult(part) ?? getAgentToolInput(part)) as
+        | { formId?: string; templateId?: CourseTemplateId; fields?: unknown[] }
+        | undefined;
+
+      if (nombre === 'ask_discovery_questions' && datos?.formId && !isDiscoveryFormResolved(messages, datos.formId)) {
+        preguntas += Math.max(1, datos.fields?.length ?? 0);
+      } else if (
+        nombre === 'ask_template_questions' &&
+        datos?.templateId &&
+        !isTemplateFormResolved(messages, datos.templateId)
+      ) {
+        preguntas += Math.max(1, datos.fields?.length ?? 0);
+      } else if (
+        nombre === 'generate_course_plan' &&
+        idDelPlan(message.id, part, index) === latestPlanId &&
+        !planAlreadyImplemented
+      ) {
+        planPorAprobar = true;
+      }
+    }
+
+    if (preguntas > 0) return { tipo: 'PREGUNTA', preguntas };
+    if (planPorAprobar) return { tipo: 'POR_APROBAR' };
+    // Lo que quedó por hacer es del último mensaje: uno de antes ya se continuó.
+    if (isLast && message.metadata?.continuation) return { tipo: 'POR_SEGUIR' };
+
+    return { tipo: 'LISTO' };
+  });
+
+  /** La hora del mensaje: la que selló el servidor al terminar la respuesta, o la de cuando lo mandó la docente. */
+  const momentoDelMensaje = $derived(
+    message.role === 'assistant'
+      ? isStreamingThisMessage
+        ? undefined
+        : message.metadata?.finishedAt
+      : message.metadata?.sentAt
+  );
+  const horaDelMensaje = $derived(
+    formatChatMessageTime(momentoDelMensaje, (hora) => $t('ai_assistant.activity.yesterday_at', { time: hora }))
+  );
+
+  /**
    * Si este mensaje es un gesto del docente —aprobar el plan, «Continuar»— y no
    * algo que escribió. Se dibuja como una ficha: el texto fijo que viaja al
    * modelo no es lo que la docente dijo. Ver `mensajes-de-control.ts`.
@@ -498,6 +561,7 @@
         isLive={isStreamingThisMessage}
         startedAt={isLast ? startedAt : null}
         thoughts={thinkingBlocks}
+        {cierre}
         {courseId}
         onNavigate={onMentionClick}
         {nombrar}
@@ -629,12 +693,7 @@
         {/if}
       {/each}
 
-      {#if stoppedByTeacher}
-        <!-- La ronda cerró por «Detener»: sin esto, un final sin texto parecía un corte. -->
-        <p class="ui:text-muted-foreground text-xs" data-stopped-by-teacher>
-          {$t('ai_assistant.stopped_by_teacher')}
-        </p>
-      {/if}
+      <!-- La ronda que cerró por «Detener» lo dice en el resumen de arriba: «Lo paraste en el paso N». -->
 
       {#if unverifiedClaims}
         <div
@@ -685,20 +744,43 @@
         </button>
       {/if}
 
-      {#if !isStreamingThisMessage && textoDeLaRespuesta}
-        <div class="flex opacity-60 transition-opacity group-hover/mensaje:opacity-100 focus-within:opacity-100">
-          <button
-            type="button"
-            class="ui:text-muted-foreground inline-flex size-7 items-center justify-center rounded-md transition-colors hover:bg-(--muted) hover:text-(--foreground)"
-            title={$t('ai_assistant.activity.copy_reply')}
-            aria-label={$t('ai_assistant.activity.copy_reply')}
-            onclick={copiarRespuesta}
-          >
-            <CopyIcon size={14} />
-          </button>
+      {#if !isStreamingThisMessage && (textoDeLaRespuesta || horaDelMensaje)}
+        <div class="flex items-center gap-1">
+          {#if textoDeLaRespuesta}
+            <button
+              type="button"
+              class="ui:text-muted-foreground inline-flex size-7 items-center justify-center rounded-md opacity-60 transition group-hover/mensaje:opacity-100 hover:bg-(--muted) hover:text-(--foreground) focus-visible:opacity-100"
+              title={$t('ai_assistant.activity.copy_reply')}
+              aria-label={$t('ai_assistant.activity.copy_reply')}
+              onclick={copiarRespuesta}
+            >
+              <CopyIcon size={14} />
+            </button>
+          {/if}
+          {#if horaDelMensaje}
+            <time
+              class="ui:text-muted-foreground text-xs tabular-nums"
+              datetime={momentoDelMensaje}
+              title={formatChatMessageFullDate(momentoDelMensaje)}
+              data-testid="message-time"
+            >
+              {horaDelMensaje}
+            </time>
+          {/if}
         </div>
       {/if}
     </div>
+  {/if}
+
+  {#if message.role === 'user' && horaDelMensaje}
+    <time
+      class="ui:text-muted-foreground -mt-1 text-xs tabular-nums"
+      datetime={momentoDelMensaje}
+      title={formatChatMessageFullDate(momentoDelMensaje)}
+      data-testid="message-time"
+    >
+      {horaDelMensaje}
+    </time>
   {/if}
 </div>
 

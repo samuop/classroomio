@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { MentionRef, MentionTarget } from '$features/ai-assistant/utils/mentions';
-  import SparklesIcon from '@lucide/svelte/icons/sparkles';
+  import AgentMark from '$features/ai-assistant/agent-mark.svelte';
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
   import { Button } from '@cio/ui/base/button';
   import MessageBubble from '$features/ai-assistant/message-bubble.svelte';
@@ -168,8 +168,9 @@
   {#if isEmpty}
     <div class="flex min-h-full flex-col justify-end gap-5 pb-2 sm:justify-center">
       <div class="flex flex-col gap-2 px-0.5">
-        <span class="flex size-9 items-center justify-center rounded-xl bg-(--primary)/10 text-(--primary)">
-          <SparklesIcon size={18} />
+        <!-- La marca del agente saluda cada vez que te recibe sin conversación. -->
+        <span class="flex size-12 items-center justify-center rounded-[14px] bg-(--primary)/10">
+          <AgentMark size={32} pose="saluda" />
         </span>
         <h2 class="text-lg font-semibold text-balance">
           {$t(isStudent ? 'ai_assistant.student_greeting' : 'ai_assistant.greeting')}

@@ -6,6 +6,8 @@
   import ChatInput from '$features/ai-assistant/chat-input.svelte';
   import ContextFullState from '$features/ai-assistant/context-full-state.svelte';
   import { calculateContextUsage } from '$features/ai-assistant/utils/context-utils';
+  import { actividadDelAgente } from '$features/ai-assistant/utils/activity';
+  import { iconoDelMomento, poseDelIcono, type PoseDeLaMarca } from '$features/ai-assistant/utils/agent-moment';
   import { resolve } from '$app/paths';
   import { getCompletedToolLine, getPendingToolLine, MUTATION_TOOLS } from '$features/ai-assistant/utils/tool-labels';
   import type { ProgressStep } from '$features/ai-assistant/utils/tool-labels';
@@ -842,7 +844,8 @@
 
     avisoDeCorte = false;
 
-    const extra = Object.keys(metadata).length > 0 ? { metadata } : {};
+    // Con la hora en que lo mandó: es la que se ve debajo de su mensaje.
+    const extra = { metadata: { ...metadata, sentAt: new Date().toISOString() } };
 
     chat.sendMessage(
       text
@@ -893,6 +896,7 @@
     chat.sendMessage({
       text: buildTemplateAnswersSummary(payload.templateId, payload.answers, payload.fields),
       metadata: {
+        sentAt: new Date().toISOString(),
         template: {
           action: 'submit_template_answers',
           templateId: payload.templateId,
@@ -913,6 +917,7 @@
     chat.sendMessage({
       text: "I'll answer your questions in chat instead of the form.",
       metadata: {
+        sentAt: new Date().toISOString(),
         template: {
           action: 'skip_template_form',
           templateId: payload.templateId
@@ -967,6 +972,7 @@
     chat.sendMessage({
       text: buildDiscoveryAnswersSummary(payload.answers, payload.fields),
       metadata: {
+        sentAt: new Date().toISOString(),
         discovery: {
           action: 'submit_discovery_answers',
           formId: payload.formId,
@@ -987,6 +993,7 @@
     chat.sendMessage({
       text: "I'll answer your questions in chat instead of the form.",
       metadata: {
+        sentAt: new Date().toISOString(),
         discovery: {
           action: 'skip_discovery_form',
           formId: payload.formId
@@ -1251,6 +1258,7 @@
     chat.sendMessage({
       text: TEXTO_DE_APROBACION,
       metadata: {
+        sentAt: new Date().toISOString(),
         plan: {
           action: 'implement_course_plan',
           payload: editedPlan
@@ -1277,7 +1285,7 @@
 
     chat.sendMessage({
       text: texto,
-      metadata: { plan: { action: 'request_plan_changes' } }
+      metadata: { sentAt: new Date().toISOString(), plan: { action: 'request_plan_changes' } }
     });
   }
 
@@ -1332,6 +1340,20 @@
   }
 
   const isStreaming = $derived(chat.status === 'streaming' || chat.status === 'submitted');
+
+  /**
+   * La pose de la marca del encabezado: lo mismo que dice la línea viva, con la
+   * forma. Sólo mientras la ronda está en curso; si no, en reposo.
+   */
+  const poseDelAgente = $derived.by((): PoseDeLaMarca => {
+    if (!isStreaming) return 'reposo';
+
+    const ultimo = chat.messages.at(-1);
+    const partes = ultimo?.role === 'assistant' ? ((ultimo.parts ?? []) as unknown[]) : [];
+
+    return poseDelIcono(iconoDelMomento(actividadDelAgente(partes).ahora, null));
+  });
+
   // Self-hosted has no monthly cap (own provider key), so it's never "exhausted".
   const isExhausted = $derived(
     PUBLIC_IS_SELFHOSTED !== 'true' && tokenUsage !== null && tokenUsage.remaining <= 0
@@ -1874,6 +1896,7 @@
     onLoadConversation={loadConversation}
     onDeleteConversation={handleDeleteConversation}
     onRenameConversation={handleRenameConversation}
+    agentPose={poseDelAgente}
   />
 
   <!--
