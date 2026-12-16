@@ -269,6 +269,16 @@ jobs:
       # diaria lo borre — o sea, hasta cuándo se puede reconstruir qué pasó. Un
       # año es lo que hace falta para investigar un incidente viejo sin que la
       # tabla crezca sin techo. Para apagar la purga: AUDIT_PURGE_DISABLED=1.
+      # RRHH_HANDOFF_SECRET + RRHH_HANDOFF_ORG_IDS: el puente con la plataforma de
+      # RRHH (`@cio/db/auth/rrhh-handoff`): la entrada sin contraseña y la API
+      # pública sin una clave por empresa. Van como secretos propios, y las
+      # empresas también, aunque un id no abra nada solo: este repositorio es
+      # público y sus registros de Actions también, así que nada de quién usa el
+      # puente se escribe acá. El secreto es el mismo que CAMPUS_HANDOFF_SECRET
+      # en el repositorio de RRHH: rotarlo es cambiar los dos y desplegar los dos.
+      # Sin los secretos cargados las líneas quedan vacías y el puente, apagado
+      # (configDelPuente devuelve null y las rutas responden 404): no rompe nada.
+      #
       # `umask 077` y no el umask por defecto: sin eso el archivo queda 664 y lo
       # lee CUALQUIER usuario del servidor. Adentro están DATABASE_URL con
       # permiso de escritura, las claves del proveedor de IA, el SMTP y
@@ -284,6 +294,8 @@ jobs:
           JINA_API_KEY=${{ secrets.JINA_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID=${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_RENDERING_API_KEY=${{ secrets.CLOUDFLARE_RENDERING_API_KEY }}
+          RRHH_HANDOFF_SECRET=${{ secrets.RRHH_HANDOFF_SECRET }}
+          RRHH_HANDOFF_ORG_IDS=${{ secrets.RRHH_HANDOFF_ORG_IDS }}
           PUBLIC_IS_SELFHOSTED=false
           AUTH_COOKIE_DOMAIN=
           CHAT_PROVIDER=google
