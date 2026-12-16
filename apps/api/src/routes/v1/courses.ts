@@ -17,7 +17,7 @@ import {
 } from '@api/services/v1/course';
 
 import { Hono } from '@api/utils/hono';
-import { automationKeyMiddleware } from '@api/middlewares/automation-key';
+import { publicApiAuthMiddleware } from '@api/middlewares/public-api-auth';
 import { automationKeyScopesMiddleware } from '@api/middlewares/automation-key-scopes';
 import { handleError } from '@api/utils/errors';
 import { describeRoute, validator } from 'hono-openapi';
@@ -43,7 +43,7 @@ const CourseDetailResponse = {
 export const v1CoursesRouter = new Hono()
   .get(
     '/',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'List courses for the authenticated organization',
@@ -82,7 +82,7 @@ export const v1CoursesRouter = new Hono()
   )
   .post(
     '/',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Create a course for the authenticated organization',
@@ -123,7 +123,7 @@ export const v1CoursesRouter = new Hono()
   )
   .get(
     '/:courseId/students',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'List enrolled students for a course',
@@ -163,7 +163,7 @@ export const v1CoursesRouter = new Hono()
   )
   .get(
     '/:courseId/export',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Export a course structure snapshot',
@@ -203,7 +203,7 @@ export const v1CoursesRouter = new Hono()
   )
   .get(
     '/:courseId/structure',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Get a course structure snapshot',
@@ -243,7 +243,7 @@ export const v1CoursesRouter = new Hono()
   )
   .put(
     '/:courseId/structure',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Synchronize a course structure using the draft payload shape',
@@ -287,7 +287,7 @@ export const v1CoursesRouter = new Hono()
   )
   .get(
     '/:courseId',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Get a single course by id',
@@ -327,7 +327,7 @@ export const v1CoursesRouter = new Hono()
   )
   .put(
     '/:courseId',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Update a course by id',
@@ -370,7 +370,7 @@ export const v1CoursesRouter = new Hono()
   )
   .delete(
     '/:courseId',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Delete a course by id',

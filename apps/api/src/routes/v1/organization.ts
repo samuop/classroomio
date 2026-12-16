@@ -1,7 +1,7 @@
 import { getOrganizationById } from '@cio/db/queries/organization';
 
 import { Hono } from '@api/utils/hono';
-import { automationKeyMiddleware } from '@api/middlewares/automation-key';
+import { publicApiAuthMiddleware } from '@api/middlewares/public-api-auth';
 import { automationKeyScopesMiddleware } from '@api/middlewares/automation-key-scopes';
 import { handleError } from '@api/utils/errors';
 import { describeRoute } from 'hono-openapi';
@@ -13,7 +13,7 @@ import { describeRoute } from 'hono-openapi';
  */
 export const v1OrganizationRouter = new Hono().get(
   '/',
-  automationKeyMiddleware,
+  publicApiAuthMiddleware,
   automationKeyScopesMiddleware(['public_api:*']),
   describeRoute({
     description: 'The organization the API key belongs to',

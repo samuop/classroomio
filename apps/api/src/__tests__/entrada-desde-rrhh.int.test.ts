@@ -16,8 +16,11 @@ import { db, inArray, like, organization, organizationmember, profile, user, ver
 import {
   HANDOFF_TTL_MS,
   HandoffError,
+  actorDelPuente,
   canjearCodigoDeEntrada,
   emitirCodigoDeEntrada,
+  organizacionDelPuente,
+  organizacionesDelPuente,
   type ConfigDelPuente
 } from '@cio/db/auth/rrhh-handoff';
 
@@ -28,13 +31,17 @@ const correo = (quien: string) => `${quien}-${RUN}@test.local`;
 const CONSULTORA = randomUUID();
 const CLIENTE = randomUUID();
 const OTRA = randomUUID();
+// Una cliente que la consultora dio de baja, y una nieta (el árbol tiene un solo nivel).
+const DADA_DE_BAJA = randomUUID();
+const NIETA = randomUUID();
 
 const DEL_EQUIPO = randomUUID();
 const EMPLEADO = randomUUID();
 const DE_OTRA = randomUUID();
 const OPERADOR = randomUUID();
 const BLOQUEADO = randomUUID();
-const PERSONAS = [DEL_EQUIPO, EMPLEADO, DE_OTRA, OPERADOR, BLOQUEADO];
+const DE_LA_BAJA = randomUUID();
+const PERSONAS = [DEL_EQUIPO, EMPLEADO, DE_OTRA, OPERADOR, BLOQUEADO, DE_LA_BAJA];
 
 const config: ConfigDelPuente = { secreto: 'x'.repeat(64), raices: [CONSULTORA] };
 
@@ -48,8 +55,11 @@ async function codigoDeError(promesa: Promise<unknown>): Promise<string> {
 }
 
 async function limpiar() {
-  await db.delete(organizationmember).where(inArray(organizationmember.organizationId, [CONSULTORA, CLIENTE, OTRA]));
-  await db.delete(organization).where(inArray(organization.id, [CLIENTE, OTRA]));
+  await db
+    .delete(organizationmember)
+    .where(inArray(organizationmember.organizationId, [CONSULTORA, CLIENTE, OTRA, DADA_DE_BAJA, NIETA]));
+  await db.delete(organization).where(inArray(organization.id, [NIETA]));
+  await db.delete(organization).where(inArray(organization.id, [CLIENTE, OTRA, DADA_DE_BAJA]));
   await db.delete(organization).where(inArray(organization.id, [CONSULTORA]));
   await db.delete(profile).where(inArray(profile.id, PERSONAS));
   await db.delete(user).where(inArray(user.id, PERSONAS));
@@ -72,7 +82,8 @@ beforeAll(async () => {
     { id: EMPLEADO, name: 'Empleado', email: correo('empleado'), role: 'user' },
     { id: DE_OTRA, name: 'De otra', email: correo('de-otra'), role: 'user' },
     { id: OPERADOR, name: 'Operador', email: correo('operador'), role: PLATFORM_ROLE.ADMIN },
-    { id: BLOQUEADO, name: 'Bloqueado', email: correo('bloqueado'), role: 'user', banned: true }
+    { id: BLOQUEADO, name: 'Bloqueado', email: correo('bloqueado'), role: 'user', banned: true },
+    { id: DE_LA_BAJA, name: 'De la baja', email: correo('de-la-baja'), role: 'user' }
   ]);
   await db.insert(profile).values(
     PERSONAS.map((id, i) => ({ id, fullname: `Persona ${i}`, username: `rrhh-${RUN}-p${i}`, email: `p${i}-${RUN}@test.local` }))
@@ -81,16 +92,28 @@ beforeAll(async () => {
   await db.insert(organization).values([{ id: CONSULTORA, name: `Consultora ${RUN}`, siteName: `rrhh-c-${RUN}` }]);
   await db.insert(organization).values([
     { id: CLIENTE, name: `Cliente ${RUN}`, siteName: `rrhh-h-${RUN}`, parentOrganizationId: CONSULTORA },
-    { id: OTRA, name: `Otra ${RUN}`, siteName: `rrhh-o-${RUN}` }
+    { id: OTRA, name: `Otra ${RUN}`, siteName: `rrhh-o-${RUN}` },
+    {
+      id: DADA_DE_BAJA,
+      name: `De baja ${RUN}`,
+      siteName: `rrhh-b-${RUN}`,
+      parentOrganizationId: CONSULTORA,
+      deletedAt: new Date().toISOString()
+    }
   ]);
+  await db
+    .insert(organization)
+    .values([{ id: NIETA, name: `Nieta ${RUN}`, siteName: `rrhh-n-${RUN}`, parentOrganizationId: CLIENTE }]);
 
   await db.insert(organizationmember).values([
+    // Primero un alumno de la consultora: RRHH actúa a nombre de un administrador, no del primero que llegó.
+    { organizationId: CONSULTORA, profileId: BLOQUEADO, roleId: ROLE.STUDENT, email: correo('bloqueado') },
     { organizationId: CONSULTORA, profileId: DEL_EQUIPO, roleId: ROLE.ADMIN, email: correo('equipo') },
     { organizationId: CLIENTE, profileId: EMPLEADO, roleId: ROLE.STUDENT, email: correo('empleado') },
     { organizationId: OTRA, profileId: DE_OTRA, roleId: ROLE.ADMIN, email: correo('de-otra') },
     // El operador y el bloqueado SON miembros de la consultora: los frena otra cosa.
     { organizationId: CONSULTORA, profileId: OPERADOR, roleId: ROLE.ADMIN, email: correo('operador') },
-    { organizationId: CONSULTORA, profileId: BLOQUEADO, roleId: ROLE.STUDENT, email: correo('bloqueado') }
+    { organizationId: DADA_DE_BAJA, profileId: DE_LA_BAJA, roleId: ROLE.STUDENT, email: correo('de-la-baja') }
   ]);
 });
 
@@ -124,6 +147,39 @@ describe('a quién le da un código', () => {
 
   it('no crea cuentas: un correo sin cuenta no entra', async () => {
     expect(await codigoDeError(emitirCodigoDeEntrada(correo('nadie'), config))).toBe('NO_ACCOUNT');
+  });
+
+  it('a nadie que sólo es de una empresa que la consultora dio de baja', async () => {
+    expect(await codigoDeError(emitirCodigoDeEntrada(correo('de-la-baja'), config))).toBe('NOT_IN_TREE');
+  });
+});
+
+describe('las empresas que RRHH puede conectar', () => {
+  it('la consultora y sus clientes vivos; ni una dada de baja, ni una nieta, ni otra empresa', async () => {
+    const ids = (await organizacionesDelPuente(config)).map((o) => o.id);
+
+    expect(ids).toEqual([CONSULTORA, CLIENTE]);
+  });
+
+  it('una por id: sólo si es del árbol y está viva', async () => {
+    expect(await organizacionDelPuente(CLIENTE, config)).toMatchObject({
+      id: CLIENTE,
+      siteName: `rrhh-h-${RUN}`,
+      parentOrganizationId: CONSULTORA
+    });
+    expect(await organizacionDelPuente(CONSULTORA, config)).toMatchObject({ id: CONSULTORA, parentOrganizationId: null });
+
+    for (const fuera of [OTRA, DADA_DE_BAJA, NIETA, randomUUID(), 'no-es-un-id', '', undefined]) {
+      expect(await organizacionDelPuente(fuera, config)).toBeNull();
+    }
+  });
+
+  it('RRHH actúa a nombre del primer administrador de la consultora, en ella y en sus clientes', async () => {
+    const consultora = await organizacionDelPuente(CONSULTORA, config);
+    const cliente = await organizacionDelPuente(CLIENTE, config);
+
+    expect(await actorDelPuente(consultora!)).toBe(DEL_EQUIPO);
+    expect(await actorDelPuente(cliente!)).toBe(DEL_EQUIPO);
   });
 });
 

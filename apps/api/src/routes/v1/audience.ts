@@ -19,7 +19,7 @@ import {
 import { getAudienceProgressService } from '@api/services/v1/progress';
 
 import { Hono } from '@api/utils/hono';
-import { automationKeyMiddleware } from '@api/middlewares/automation-key';
+import { publicApiAuthMiddleware } from '@api/middlewares/public-api-auth';
 import { automationKeyScopesMiddleware } from '@api/middlewares/automation-key-scopes';
 import { handleError } from '@api/utils/errors';
 import { describeRoute, validator } from 'hono-openapi';
@@ -56,7 +56,7 @@ const AudienceDetailResponse = {
 export const v1AudienceRouter = new Hono()
   .get(
     '/',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'List audience members for the authenticated organization',
@@ -97,7 +97,7 @@ export const v1AudienceRouter = new Hono()
   )
   .post(
     '/',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Create an audience member invitation for the authenticated organization',
@@ -138,7 +138,7 @@ export const v1AudienceRouter = new Hono()
   )
   .post(
     '/assign-courses',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Assign one or more audience members to one or more courses',
@@ -178,7 +178,7 @@ export const v1AudienceRouter = new Hono()
   )
   .post(
     '/progress',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description:
@@ -219,7 +219,7 @@ export const v1AudienceRouter = new Hono()
   )
   .post(
     '/remove',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description:
@@ -261,7 +261,7 @@ export const v1AudienceRouter = new Hono()
   )
   .get(
     '/:memberId',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Get a single audience member by id',
@@ -301,7 +301,7 @@ export const v1AudienceRouter = new Hono()
   )
   .delete(
     '/:memberId',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Remove an audience member by id',
@@ -342,7 +342,7 @@ export const v1AudienceRouter = new Hono()
   )
   .put(
     '/:memberId',
-    automationKeyMiddleware,
+    publicApiAuthMiddleware,
     automationKeyScopesMiddleware(['public_api:*']),
     describeRoute({
       description: 'Update a pending audience member email address',

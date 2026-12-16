@@ -1,7 +1,7 @@
 import { listProgramsService } from '@api/services/v1/program';
 
 import { Hono } from '@api/utils/hono';
-import { automationKeyMiddleware } from '@api/middlewares/automation-key';
+import { publicApiAuthMiddleware } from '@api/middlewares/public-api-auth';
 import { automationKeyScopesMiddleware } from '@api/middlewares/automation-key-scopes';
 import { handleError } from '@api/utils/errors';
 import { describeRoute } from 'hono-openapi';
@@ -17,7 +17,7 @@ const ProgramsListResponse = {
 
 export const v1ProgramsRouter = new Hono().get(
   '/',
-  automationKeyMiddleware,
+  publicApiAuthMiddleware,
   automationKeyScopesMiddleware(['public_api:*']),
   describeRoute({
     description: 'List the active programs of the authenticated organization, each with its courses',

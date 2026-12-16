@@ -1,6 +1,8 @@
 import * as schema from '@db/schema';
 
-import { and, eq, gt, inArray, like, lt, or } from 'drizzle-orm';
+import { ROLE } from '@cio/utils/constants';
+
+import { and, asc, eq, gt, inArray, isNotNull, isNull, like, lt, or } from 'drizzle-orm';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 import { db } from '@db/drizzle';
@@ -27,6 +29,11 @@ import { db } from '@db/drizzle';
  * 5. **Nunca a una cuenta con rol global** (el operador de la plataforma), ni a
  *    una bloqueada. Y no crea cuentas: quien todavía no tiene una entra por la
  *    invitación, como siempre.
+ *
+ * El mismo secreto le abre a RRHH la API pública (`/public-api/v1`) de esas
+ * empresas, sin una clave por empresa (ver `publicApiAuthMiddleware`): conectar
+ * una empresa de RRHH con la suya del Campus es elegirla de una lista. Las
+ * mismas reglas: sólo el árbol del `.env`, sólo empresas que no se dieron de baja.
  */
 
 /** Cuánto vive un código de entrada. Alcanza para una redirección, no para copiarlo y usarlo después. */
@@ -103,6 +110,82 @@ export function destinoSeguro(redirect: string | null | undefined): string {
 const hashDelCodigo = (codigo: string) => createHash('sha256').update(codigo).digest('hex');
 
 /**
+ * Las empresas del árbol del `.env`: una raíz o una hija de una raíz, que no se
+ * dio de baja. El árbol tiene un solo nivel (consultora → clientes): una nieta no
+ * está.
+ */
+const delArbol = (config: ConfigDelPuente) =>
+  and(
+    isNull(schema.organization.deletedAt),
+    or(inArray(schema.organization.id, config.raices), inArray(schema.organization.parentOrganizationId, config.raices))
+  );
+
+/** Una empresa que RRHH puede usar. */
+export interface OrganizacionDelPuente {
+  id: string;
+  name: string;
+  siteName: string | null;
+  parentOrganizationId: string | null;
+}
+
+const COLUMNAS_DE_LA_ORGANIZACION = {
+  id: schema.organization.id,
+  name: schema.organization.name,
+  siteName: schema.organization.siteName,
+  parentOrganizationId: schema.organization.parentOrganizationId
+};
+
+/** Las empresas que RRHH puede conectar: las raíces primero, después sus hijas, por nombre. */
+export async function organizacionesDelPuente(config: ConfigDelPuente): Promise<OrganizacionDelPuente[]> {
+  const filas = await db
+    .select(COLUMNAS_DE_LA_ORGANIZACION)
+    .from(schema.organization)
+    .where(delArbol(config))
+    .orderBy(asc(schema.organization.name));
+
+  return [...filas.filter((o) => !o.parentOrganizationId), ...filas.filter((o) => o.parentOrganizationId)];
+}
+
+/** La empresa de ese id, si es del árbol del `.env` y no se dio de baja. Si no, `null`. */
+export async function organizacionDelPuente(
+  id: string | null | undefined,
+  config: ConfigDelPuente
+): Promise<OrganizacionDelPuente | null> {
+  if (!id || !UUID.test(id)) return null;
+
+  const [fila] = await db
+    .select(COLUMNAS_DE_LA_ORGANIZACION)
+    .from(schema.organization)
+    .where(and(eq(schema.organization.id, id), delArbol(config)))
+    .limit(1);
+
+  return fila ?? null;
+}
+
+/**
+ * En nombre de quién actúa RRHH en esa empresa (quién invita, quién saca a
+ * alguien): el primer administrador que tuvo su consultora, la raíz. Es lo que
+ * hacía la clave de una empresa, que quedaba a nombre del administrador que la
+ * creó. `null` si la raíz no tiene ninguno.
+ */
+export async function actorDelPuente(org: OrganizacionDelPuente): Promise<string | null> {
+  const [fila] = await db
+    .select({ profileId: schema.organizationmember.profileId })
+    .from(schema.organizationmember)
+    .where(
+      and(
+        eq(schema.organizationmember.organizationId, org.parentOrganizationId ?? org.id),
+        eq(schema.organizationmember.roleId, ROLE.ADMIN),
+        isNotNull(schema.organizationmember.profileId)
+      )
+    )
+    .orderBy(asc(schema.organizationmember.createdAt), asc(schema.organizationmember.id))
+    .limit(1);
+
+  return fila?.profileId ?? null;
+}
+
+/**
  * El código de entrada para una persona, si puede entrar. Lo pide RRHH de
  * servidor a servidor, con el secreto.
  */
@@ -130,21 +213,12 @@ export async function emitirCodigoDeEntrada(
     throw new HandoffError('This account cannot enter from RRHH', 'PRIVILEGED_ACCOUNT', 403);
   }
 
-  // Miembro de una empresa raíz o de una hija de una raíz. El árbol tiene un
-  // solo nivel (consultora → clientes): una nieta no entra.
+  // Miembro de una empresa del árbol que no se dio de baja.
   const [miembro] = await db
     .select({ id: schema.organizationmember.id })
     .from(schema.organizationmember)
     .innerJoin(schema.organization, eq(schema.organization.id, schema.organizationmember.organizationId))
-    .where(
-      and(
-        eq(schema.organizationmember.profileId, cuenta.id),
-        or(
-          inArray(schema.organization.id, config.raices),
-          inArray(schema.organization.parentOrganizationId, config.raices)
-        )
-      )
-    )
+    .where(and(eq(schema.organizationmember.profileId, cuenta.id), delArbol(config)))
     .limit(1);
 
   if (!miembro) {
