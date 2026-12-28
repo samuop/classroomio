@@ -34,8 +34,7 @@ vi.mock('$lib/utils/services/api', async () => {
   };
 });
 
-// «Cambiar de cuenta» no se prueba acá, y `logout` arrastra Sentry, que no
-// resuelve fuera de SvelteKit.
+// «Cambiar de cuenta» no se prueba acá.
 vi.mock('$lib/utils/functions/logout', () => ({ logout: vi.fn() }));
 
 const { default: Pagina } = await import('./+page.svelte');

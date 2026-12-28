@@ -8,10 +8,6 @@ import { appInitApi } from '$features/app/init.svelte';
 import { basePath } from '$lib/utils/store/app';
 import { currentOrg } from '$lib/utils/store/org';
 
-// init.svelte.ts arrastra Sentry, que importa `$app/stores` de SvelteKit: acá
-// no existe y no hace falta, porque lo que se prueba es la espera, no el aviso.
-vi.mock('$lib/utils/services/sentry', () => ({ setSentryUser: vi.fn() }));
-
 /**
  * Entrar en frío, con sesión.
  *

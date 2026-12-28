@@ -7,7 +7,6 @@
     AiTutorSection,
     AutomationBand,
     MultiAcademySection,
-    Testimonial,
     PageSignupCTA
   } from '$lib/components';
 </script>
@@ -32,8 +31,6 @@
 <AutomationBand />
 
 <MultiAcademySection />
-
-<Testimonial />
 
 <PageSignupCTA
   header="Stop forwarding help articles."

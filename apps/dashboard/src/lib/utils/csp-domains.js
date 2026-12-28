@@ -21,7 +21,6 @@ const requiredEverywhere = {
 
 const saasDefaults = {
   scriptSrc: [
-    'https://assets.cdn.clsrio.com',
     'https://cdnjs.cloudflare.com',
     'https://www.youtube.com',
     'https://youtube.com',
@@ -32,18 +31,9 @@ const saasDefaults = {
   styleSrc: [
     'https://cdn.plyr.io',
     'https://unpkg.com/katex@0.12.0/dist/katex.min.css',
-    'https://assets.cdn.clsrio.com/eqneditor_1.css',
     'https://fonts.googleapis.com'
   ],
   connectSrc: [
-    'https://*.classroomio.com',
-    'https://classroomio.com',
-    'https://app.classroomio.com',
-    'https://api.classroomio.com',
-    'https://pgrest.classroomio.com',
-    'https://play.classroomio.com',
-    'wss://*.classroomio.com',
-    'https://assets.cdn.clsrio.com',
     'https://cdn.plyr.io',
     'https://*.r2.cloudflarestorage.com',
     'https://*.ytimg.com',

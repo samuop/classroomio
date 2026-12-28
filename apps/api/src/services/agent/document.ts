@@ -22,7 +22,6 @@ import { agentDocumentKey, computeContentHash } from '@api/utils/redis/key-gener
 import { encolarResumen, leerResumenesGuardados, type ConsumoDelResumen } from '@api/services/agent/resumenes-de-fuentes';
 import { fetchDocumentationUrl, PLAZO_DE_LECTURA_A_MANO_MS } from '@api/services/agent/fetch-url';
 import { diagnosticarFuente, errorDePaginaSinContenido, esNombreDeMuro } from '@api/services/agent/pagina-sin-contenido';
-import { trackAgentEvent, AgentEvent } from '@api/utils/tinybird';
 import type { RedisClient } from '@api/utils/redis/redis';
 import {
   actualizarLecturaDeFuente,
@@ -538,16 +537,6 @@ export async function parseAndStoreDocument(
   // `resumenes-de-fuentes` a partir del curso.
   encolarResumen({ documentId, contentHash, texto: extractedText, redis, consumo: { userId, courseId } });
 
-  trackAgentEvent(AgentEvent.DOCUMENT_UPLOADED, {
-    orgId,
-    userId,
-    courseId,
-    mimeType,
-    fileSize: file.size,
-    wordCount,
-    truncated
-  });
-
   return {
     documentId,
     fileName: file.name,
@@ -764,16 +753,6 @@ export async function storeUrlDocument(params: {
   // El resumen nace con la fuente, en segundo plano: el índice del próximo
   // turno lo encuentra hecho en vez de pedirlo él.
   encolarResumen({ documentId, contentHash, texto: text, redis, consumo: { userId, courseId } });
-
-  trackAgentEvent(AgentEvent.DOCUMENT_UPLOADED, {
-    orgId,
-    userId,
-    courseId,
-    mimeType: URL_SOURCE_MIME_TYPE,
-    fileSize: text.length,
-    wordCount,
-    truncated
-  });
 
   return {
     documentId,

@@ -35,7 +35,6 @@ vi.mock('@api/services/lesson/lesson', () => ({ getLesson: falso.getLesson }));
 vi.mock('@api/services/exercise/exercise', () => ({ getExercise: falso.getExercise }));
 
 // Para las herramientas del tutor.
-vi.mock('@api/utils/tinybird', () => ({ AgentEvent: { TOOL_CALLED: 'a', TOOL_COMPLETED: 'b' }, trackAgentEvent: vi.fn() }));
 vi.mock('@api/services/agent/chat-context', () => ({
   verifyLessonBelongsToCourse: vi.fn(async () => {}),
   verifyExerciseBelongsToCourse: vi.fn(async () => {})

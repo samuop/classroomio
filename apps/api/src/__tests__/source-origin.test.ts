@@ -43,11 +43,6 @@ vi.mock('@api/services/agent/resumenes-de-fuentes', () => ({
   leerResumenesGuardados: vi.fn(async () => new Map())
 }));
 
-vi.mock('@api/services/analytics/agent-events', () => ({
-  trackAgentEvent: vi.fn(),
-  AgentEvent: { DOCUMENT_UPLOADED: 'document_uploaded' }
-}));
-
 const { storeUrlDocument, storeDraftDocument, promoteDraftDocuments } = await import(
   '@api/services/agent/document'
 );

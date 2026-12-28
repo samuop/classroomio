@@ -11,7 +11,7 @@ import type { OrganizationWithMemberAndPlans } from '@cio/db/queries/organizatio
 import { ROLE } from '@cio/utils/constants';
 import type { TProfile } from '@cio/db/types';
 import { env } from '@api/config/env';
-import { getLicenseStatus } from '@api/services/license';
+import { getLicensedFeatures } from '@api/services/license';
 import { attachOrgBrands, type TOrgBrand } from '@api/services/organization/org-brand';
 
 export type GetAccountDataResult = {
@@ -28,11 +28,7 @@ export type GetAccountDataResult = {
  * @returns Account data with profile and organizations
  */
 export async function getAccountData(userId: string): Promise<GetAccountDataResult> {
-  let [profile, organizations, licenseStatus] = await Promise.all([
-    getProfileById(userId),
-    getOrganizationByProfileId(userId),
-    getLicenseStatus()
-  ]);
+  let [profile, organizations] = await Promise.all([getProfileById(userId), getOrganizationByProfileId(userId)]);
 
   if (!profile) {
     throw new AppError(`Account not found for user ID: ${userId}`, ErrorCodes.ACCOUNT_NOT_FOUND, 404);
@@ -63,7 +59,7 @@ export async function getAccountData(userId: string): Promise<GetAccountDataResu
     // Con qué marca se muestra cada empresa: la de la consultora para el cliente
     // que así lo pidió (ver `org-brand.ts`).
     organizations: await attachOrgBrands(organizations),
-    licenseFeatures: licenseStatus.features
+    licenseFeatures: getLicensedFeatures()
   };
 }
 

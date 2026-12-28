@@ -124,7 +124,6 @@ import {
 import { createModel, pickAnyConfiguredProvider, resolveModelName } from '@cio/ai-assistant/providers';
 import { providerConfigForOrg } from '@api/services/platform/settings';
 import { buildSystemPrompt, buildContextMessage } from '@cio/ai-assistant/prompt';
-import { trackAgentEvent, AgentEvent } from '@api/utils/tinybird';
 import { redis } from '@api/utils/redis/redis';
 import { db } from '@cio/db';
 import * as schema from '@cio/db/schema';
@@ -1365,15 +1364,6 @@ const agentCoreRouter = new Hono()
         sourcesAsIndex: !!sourceIndex?.text,
         existingSectionCount: existingSections.length
       };
-
-      trackAgentEvent(AgentEvent.CHAT_STARTED, {
-        orgId,
-        userId: user.id,
-        courseId,
-        role,
-        hasDocument: !!documentText,
-        messageCount: messages.length
-      });
 
       const startTime = Date.now();
       const model = createModel(providerConfig);
@@ -2821,7 +2811,6 @@ const agentCoreRouter = new Hono()
           // De corrido: el `steps` del SDK es sólo el de este tramo.
           completedStepCount = pasosDeTramosAnteriores + steps.length;
           finishReason = resultFinishReason;
-          const durationMs = Date.now() - startTime;
 
           // What the model actually DID this round. Without this, a turn where
           // it narrates an action ("voy a generar el plan") and then stops
@@ -2940,16 +2929,6 @@ const agentCoreRouter = new Hono()
           if (role === AgentRole.STUDENT) {
             await incrementStudentTutorCount(orgId, user.id, courseId);
           }
-
-          trackAgentEvent(AgentEvent.CHAT_COMPLETED, {
-            orgId,
-            userId: user.id,
-            courseId,
-            inputTokens,
-            outputTokens,
-            model: modeloReal,
-            durationMs
-          });
         }
       });
 
@@ -3231,12 +3210,6 @@ const agentCoreRouter = new Hono()
 
       return respuesta;
     } catch (error) {
-      trackAgentEvent(AgentEvent.CHAT_ERROR, {
-        orgId,
-        userId: user?.id,
-        errorMessage: error instanceof Error ? error.message : 'Unknown error'
-      });
-
       // El detalle para la auditoría, como lo deja `handleError` en las demás
       // rutas. Esta arma su respuesta a mano y no lo dejaba: los rechazos del
       // chat quedaban como incidencias sin código (medido el 2026-11-11), y no

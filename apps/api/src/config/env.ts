@@ -55,8 +55,6 @@ const envSchema = z.object({
   AUTH_BEARER_TOKEN: z.string().optional(),
   /** When 'true', instance runs in self-hosted mode: single org, auto-enroll as student, no org switching */
   PUBLIC_IS_SELFHOSTED: z.string().optional(),
-  /** License key for enterprise features (SSO, token-auth, etc.) */
-  LICENSE_KEY: z.string().optional(),
   /** Dashboard origin for invite/email links (e.g. https://app.yourdomain.com). When set, all email links point here instead of app.classroomio.com. Required for self-hosted. */
   DASHBOARD_ORIGIN: z.string().optional(),
   /**
@@ -119,10 +117,6 @@ const envSchema = z.object({
     .transform((v) => positiveNumber(v, 365)),
   /** '1' apaga la purga diaria del registro de auditoría. */
   AUDIT_PURGE_DISABLED: z.string().optional(),
-  /** Sentry error tracking (server-side). Leave SENTRY_DSN unset to disable. */
-  SENTRY_DSN: z.string().optional(),
-  SENTRY_ENVIRONMENT: z.string().optional(),
-  SENTRY_TRACES_SAMPLE_RATE: z.string().optional(),
   /** Max fetch_documentation_url calls per org per UTC day (default 500). */
   AGENT_MAX_FETCHES_PER_ORG_PER_DAY: z
     .string()

@@ -83,6 +83,13 @@ describe('lo que no se abre por arreglar esto', () => {
     expect(aceptaria(buildTrustedOrigins(SIN_CABECERA), 'https://learn.impostor.com.ar')).toBe(false);
   });
 
+  it('no confia en los dominios del proyecto original, que no son nuestros', () => {
+    for (const ajeno of ['https://app.classroomio.com', 'https://empresa-demo.myclassroomio.com']) {
+      expect(aceptaria(buildTrustedOrigins(SIN_CABECERA), ajeno)).toBe(false);
+      expect(aceptaria(buildTrustedOrigins(ajeno), ajeno)).toBe(false);
+    }
+  });
+
   it('verificar un dominio no habilita a sus hermanos', () => {
     // El dominio propio entra EXACTO, no como comodin: que el cliente pruebe
     // que controla `learn.cliente.com` no dice nada sobre lo que cuelgue de

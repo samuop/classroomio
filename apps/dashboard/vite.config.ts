@@ -92,19 +92,3 @@ function getServer(params) {
     allowedHosts: []
   };
 }
-
-// function getSentryConfig(params: any) {
-//   const { VITE_SENTRY_AUTH_TOKEN, VITE_SENTRY_ORG_NAME, VITE_SENTRY_PROJECT_NAME } = params || {};
-//   if (VITE_SENTRY_AUTH_TOKEN === 'true') {
-//     return {
-//       url: 'https://sentry.io',
-//       authToken: VITE_SENTRY_AUTH_TOKEN,
-//       org: VITE_SENTRY_ORG_NAME,
-//       project: VITE_SENTRY_PROJECT_NAME,
-//       options: {
-//         telemetry: false,
-//       }
-//     };
-//   }
-//   return {};
-// }

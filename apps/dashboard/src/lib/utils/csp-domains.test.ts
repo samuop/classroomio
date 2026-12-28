@@ -12,7 +12,7 @@ import { getCspDomains } from './csp-domains.js';
 
 describe('getCspDomains', () => {
   const selfHosted = () => getCspDomains(true, undefined, 'learn-files.tensor.com.ar');
-  const saas = () => getCspDomains(false, 'https://api.classroomio.com', undefined);
+  const saas = () => getCspDomains(false, 'https://api.example.com', undefined);
 
   it('lets a self-hosted build load the fonts the product itself requests', () => {
     expect(selfHosted().styleSrc).toContain('https://fonts.googleapis.com');

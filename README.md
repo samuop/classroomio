@@ -122,7 +122,6 @@ The repository also contains shared packages under `packages/` (for example `pac
    - Populate them with required values (at minimum):
      - `apps/api/.env`: `DATABASE_URL`, `REDIS_URL`, `AUTH_BEARER_TOKEN`, `BETTER_AUTH_SECRET`
      - `apps/dashboard/.env`: `PUBLIC_SERVER_URL`, `PRIVATE_SERVER_KEY`, `PUBLIC_IS_SELFHOSTED`
-   - Optional for self-hosted Enterprise-only features (SSO, token-auth): set `LICENSE_KEY` in `apps/api/.env`
 
 6. Start local infrastructure for API (Postgres + Redis) and seed the DB:
 
@@ -193,7 +192,6 @@ ANTHROPIC_API_KEY=sk-ant-... # supported in code; not currently in the picker UI
 Notes:
 - The `GET /agent/status` endpoint flips to `enabled: true` as soon as any of those keys is set, which is what the dashboard checks before showing the AI button on a course.
 - Each chat request sends the user-selected `model` (persisted in `localStorage` as `classroomio-ai-chat-model`). The API resolves the provider for that model (`packages/utils/src/agent-models`) and returns 503 `AI_NOT_CONFIGURED` if that provider's key is missing.
-- Optional Tinybird observability: set `TINYBIRD_TOKEN` (and optionally `TINYBIRD_BASE_URL`) in `apps/api/.env`. Events are silently skipped when the token is absent.
 - More detail on architecture, tools, and routes lives in [`prd/ai-course-assistant [DONE]/README.md`](prd/ai-course-assistant%20[DONE]/README.md).
 
 ### Docker Compose (Full Stack)

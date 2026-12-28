@@ -48,7 +48,7 @@ const HIPAA_EXERCISE_ID = '7e000000-5000-4000-8000-000000000001';
 const SOC2_EXERCISE_ID = '7e000000-5000-4000-8000-000000000002';
 
 // 20 stable learner profile UUIDs
-const LEARNER_PROFILES: Array<{ id: string; fullname: string; username: string; email: string; avatarUrl: string }> = [
+const LEARNER_PROFILES: Array<{ id: string; fullname: string; username: string; email: string }> = [
   {
     id: '7e000000-9000-4000-8000-000000000001',
     fullname: 'Ada Lovelace',
@@ -169,10 +169,7 @@ const LEARNER_PROFILES: Array<{ id: string; fullname: string; username: string; 
     username: 'vint.cerf',
     email: 'vint.cerf@coursera-test.demo'
   }
-].map((p) => ({
-  ...p,
-  avatarUrl: `https://api.dicebear.com/9.x/notionists/svg?seed=${encodeURIComponent(p.username)}`
-}));
+];
 
 // ---------- Helpers ----------
 
@@ -420,7 +417,6 @@ export async function seedCompliance({ enterpriseOrgId }: SeedComplianceArgs) {
     fullname: p.fullname,
     username: p.username,
     email: p.email,
-    avatarUrl: p.avatarUrl,
     canAddCourse: false,
     isEmailVerified: true
   }));

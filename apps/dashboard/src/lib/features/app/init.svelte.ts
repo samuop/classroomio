@@ -15,7 +15,6 @@ import { licenseApi } from '$features/license/api/license.svelte';
 import { logout } from '$lib/utils/functions/logout';
 import { page } from '$app/state';
 import { resolve } from '$app/paths';
-import { setSentryUser } from '$lib/utils/services/sentry';
 import { setTheme } from '$lib/utils/functions/theme';
 import shouldRedirectOnAuth from '$lib/utils/functions/routes/shouldRedirectOnAuth';
 
@@ -97,7 +96,6 @@ class AppInitApi extends BaseApi {
         this.data = data;
         licenseApi.setFeatures(data.licenseFeatures);
         this.setupStores(params);
-        this.setUserAnalytics();
         this.routeUserToNextPage(params);
       },
       onError: () => {
@@ -317,19 +315,6 @@ class AppInitApi extends BaseApi {
     const selectedOrg = get(currentOrg);
 
     goto(resolve(`/org/${selectedOrg.siteName}`, {}));
-  }
-
-  setUserAnalytics() {
-    const profileStore = get(profile);
-
-    if (!profileStore?.id) return;
-
-    setSentryUser({
-      id: profileStore.id,
-      username: profileStore.username,
-      email: profileStore.email,
-      fullname: profileStore.fullname
-    });
   }
 
   reset() {

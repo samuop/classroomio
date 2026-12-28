@@ -2,7 +2,6 @@ import { tool, type ToolSet } from 'ai';
 import type { z } from 'zod';
 import { CoursePlanSchema } from '@cio/ai-assistant';
 import { AppError } from '@api/utils/errors';
-import { trackAgentEvent, AgentEvent } from '@api/utils/tinybird';
 import { getCourseContentItems } from '@cio/db/queries/course/content';
 import { getCourseLessonContents } from '@cio/db/queries/lesson/language';
 import { getExerciseSectionsByExerciseId } from '@cio/db/queries/exercise';
@@ -1059,12 +1058,6 @@ async function executeAgentTool<TArgs, TResult>(
   params: { orgId: string; userId: string; courseId: string; args?: TArgs },
   execute: () => Promise<TResult>
 ): Promise<TResult | AgentToolFailure> {
-  trackAgentEvent(AgentEvent.TOOL_CALLED, {
-    orgId: params.orgId,
-    userId: params.userId,
-    courseId: params.courseId,
-    toolName
-  });
   logAgentToolDebug('start', toolName, {
     courseId: params.courseId,
     userId: params.userId,
@@ -1074,13 +1067,6 @@ async function executeAgentTool<TArgs, TResult>(
   try {
     const result = await execute();
 
-    trackAgentEvent(AgentEvent.TOOL_COMPLETED, {
-      orgId: params.orgId,
-      userId: params.userId,
-      courseId: params.courseId,
-      toolName,
-      success: true
-    });
     logAgentToolDebug('success', toolName, {
       courseId: params.courseId,
       userId: params.userId,
@@ -1095,14 +1081,6 @@ async function executeAgentTool<TArgs, TResult>(
       userId: params.userId,
       args: params.args,
       error
-    });
-
-    trackAgentEvent(AgentEvent.TOOL_COMPLETED, {
-      orgId: params.orgId,
-      userId: params.userId,
-      courseId: params.courseId,
-      toolName,
-      success: false
     });
 
     // Logged at error level even though it is no longer thrown — a failure the
@@ -4813,10 +4791,6 @@ export function buildAgentTools(
           const reglasDelPlan = reglasQueDijoLaDocente(reglasDeclaradas, textosEscritosDeLaRonda);
           const avisoDeReglas = avisoDeReglasDescartadas(reglasDelPlan.descartadas);
           const plan = CoursePlanSchema.parse({ ...planDeclarado, teacherRules: reglasDelPlan.aceptadas });
-          const sectionCount = plan.sections.length;
-          const itemCount = plan.sections.reduce((sum, section) => sum + section.items.length, 0);
-
-          trackAgentEvent(AgentEvent.PLAN_GENERATED, { orgId, userId, courseId, sectionCount, itemCount });
 
           /**
            * Un plan de cambios nombra piezas que ya existen: se resuelven ACÁ.

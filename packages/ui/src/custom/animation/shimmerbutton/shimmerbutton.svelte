@@ -70,7 +70,6 @@
     {href}
     {target}
     {rel}
-    data-rewardful
   >
     {@render shimmerContent()}
   </a>

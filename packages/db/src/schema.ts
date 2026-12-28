@@ -3826,8 +3826,7 @@ export const mediaTranscript = pgTable(
 
 /**
  * `dead_letter_job` — terminal failure record after BullMQ exhausts attempts
- * or a domain explicitly dead-letters a run. Drives the admin retry/replay UI
- * and Tinybird/Slack alerting.
+ * or a domain explicitly dead-letters a run. Drives the admin retry/replay UI.
  */
 export const deadLetterJob = pgTable(
   'dead_letter_job',

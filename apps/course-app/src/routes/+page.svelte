@@ -200,33 +200,6 @@
 </section>
 <!-- Features End -->
 
-<!-- <Separator class="my-5 md:my-20" />
-
-<section class="my-5 w-full">
-  <div class="mx-auto flex max-w-4xl flex-col items-center">
-    <blockquote class="twitter-tweet">
-      <p lang="en" dir="ltr">
-        so cool to see an ecosystem evolving around <a
-          href="https://twitter.com/calcom?ref_src=twsrc%5Etfw">@calcom</a
-        ><br /><br />my dream is one day people will have &quot;<a href="https://t.co/Cc8su8YPuu"
-          >https://t.co/Cc8su8YPuu</a
-        >
-        engineer&quot; as a job description, the same way you find &quot;Wordpress engineer&quot; on
-        indeed<br /><br />&quot;<a href="https://t.co/j2iMUvRyYq">https://t.co/j2iMUvRyYq</a>
-        university&quot; built by
-        <a href="https://twitter.com/rotimi_best?ref_src=twsrc%5Etfw">@rotimi_best</a>
-        starts with… <a href="https://t.co/u7bXZyIn2b">https://t.co/u7bXZyIn2b</a>
-        <a href="https://t.co/xEJshHO3zT">pic.twitter.com/xEJshHO3zT</a>
-      </p>
-      &mdash; Peer Richelsen — oss/acc (@peer_rich)<a
-        href="https://twitter.com/peer_rich/status/1861090126098571690?ref_src=twsrc%5Etfw"
-        >November 25, 2024</a
-      >
-    </blockquote>
-    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-  </div>
-</section> -->
-
 <Separator class="my-5 md:my-20" />
 
 <!-- Home CTA -->

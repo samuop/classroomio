@@ -1,8 +1,6 @@
 /**
- * License-gated feature identifiers.
- * Add new features here to make them require a license key.
- *
- * Expected from external license API response: { valid: boolean, features: string[] }
+ * Feature identifiers the original project sells as Enterprise. Whether they are
+ * on is decided by the API itself (apps/api/src/services/license.ts).
  */
 export const LICENSE_FEATURE = {
   SSO: 'sso',

@@ -11,7 +11,6 @@ import { getExercise } from '@api/services/exercise/exercise';
 import { listCourseSections } from '@api/services/course/section';
 import { isLocked } from '@api/services/course/locked-content';
 import { AppError } from '@api/utils/errors';
-import { AgentEvent, trackAgentEvent } from '@api/utils/tinybird';
 import { verifyExerciseBelongsToCourse, verifyLessonBelongsToCourse } from './chat-context';
 import { semanticSearchCourse } from './embeddings';
 import { contenidoEnIdioma } from './lesson-content-locale';
@@ -79,23 +78,10 @@ async function executeStudentTool<T>(
   ctx: { orgId: string; userId: string; courseId: string; args?: unknown },
   execute: () => Promise<T>
 ): Promise<T> {
-  trackAgentEvent(AgentEvent.TOOL_CALLED, {
-    orgId: ctx.orgId,
-    userId: ctx.userId,
-    courseId: ctx.courseId,
-    toolName
-  });
   logToolEvent('start', toolName, ctx);
 
   try {
     const result = await execute();
-    trackAgentEvent(AgentEvent.TOOL_COMPLETED, {
-      orgId: ctx.orgId,
-      userId: ctx.userId,
-      courseId: ctx.courseId,
-      toolName,
-      success: true
-    });
     logToolEvent('success', toolName, ctx);
 
     return result;

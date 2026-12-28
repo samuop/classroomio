@@ -24,9 +24,9 @@
 
 Un administrador estaba revisando el avance de los alumnos, la pantalla se rompió
 y no se pudo volver a reproducir. No quedó rastro en ningún lado: la API había
-respondido 200 y quedó tan contenta, el navegador se comió el error, y Sentry
-está apagado en esta instalación (`instrument.ts` y `hooks.client.ts` sólo lo
-inicializan con `SENTRY_DSN` **y** `PUBLIC_IS_SELFHOSTED !== 'true'`).
+respondido 200 y quedó tan contenta, el navegador se comió el error, y no había
+ningún otro registro de errores. Tampoco lo hay hoy: la auditoría es el único, y
+queda en nuestra base (esta instalación no manda errores a un servicio externo).
 
 La única forma de cubrir eso es no tener que anticipar qué se va a romper.
 

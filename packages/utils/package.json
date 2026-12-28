@@ -21,10 +21,6 @@
       "types": "./dist/plans/index.d.ts",
       "default": "./dist/plans/index.js"
     },
-    "./senja": {
-      "types": "./dist/senja/index.d.ts",
-      "default": "./dist/senja/index.js"
-    },
     "./agent-models": {
       "types": "./dist/agent-models/index.d.ts",
       "default": "./dist/agent-models/index.js"

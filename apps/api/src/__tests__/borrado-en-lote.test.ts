@@ -15,11 +15,6 @@ vi.mock('isomorphic-dompurify', () => ({
   default: new Proxy({}, { get: () => (valor: unknown) => valor })
 }));
 
-vi.mock('@api/utils/tinybird', () => ({
-  trackAgentEvent: vi.fn(),
-  AgentEvent: new Proxy({}, { get: (_, clave) => String(clave) })
-}));
-
 vi.mock('@api/services/lesson/lesson', async (original) => ({
   ...(await original<typeof import('@api/services/lesson/lesson')>()),
   getLesson: vi.fn(async (id: string) => ({ id, title: `Lección ${id}` })),

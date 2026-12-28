@@ -20,7 +20,7 @@ export const publicApiCors = cors({
 
 /**
  * Cookie/session routes (dashboard RPC, Better Auth, org dashboards).
- * Allowed origins: configured `TRUSTED_ORIGINS`, `*.classroomio.com`, verified custom domains.
+ * Allowed origins: configured `TRUSTED_ORIGINS`, the tenant root domain, verified custom domains.
  */
 export const sessionCors = cors({
   ...sharedCorsOptions,

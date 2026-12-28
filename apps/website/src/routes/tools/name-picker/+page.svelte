@@ -7,8 +7,6 @@
   let numNames = $state(0);
   let wordCount = $state(0);
   let selectedNames: string[] = $state([]);
-  let avatarUrls: string[] = $state([]);
-  let avatarUrlsFetched = $state(false);
 
   // function to shuffle an array
   const shuffleArray = (array: string[]) => {
@@ -45,7 +43,7 @@
     namesInput = unsortedNames.join(', ');
   };
 
-  const selectName = async () => {
+  const selectName = () => {
     const namesArray = namesInput.split(',').map((name) => name.trim());
 
     if (numNames > namesArray.length) {
@@ -57,48 +55,7 @@
     const shuffledNames = shuffleArray(namesArray);
 
     selectedNames = shuffledNames.slice(0, numNames);
-    avatarUrls = []; // reset avatar URLs
-    avatarUrlsFetched = false; // reset avatarUrlsFetched flag
-
-    try {
-      // set loading state
-      avatarUrlsFetched = false;
-
-      // generate avatar for each selected name
-      for (const name of selectedNames) {
-        const avatarUrl = await generateRandomAvatar('pixel-art');
-        if (avatarUrl) {
-          avatarUrls.push(avatarUrl);
-        }
-      }
-
-      // set avatarUrlsFetched to true after avatars are fetched
-      avatarUrlsFetched = true;
-    } catch (error) {
-      console.error('Error fetching avatars:', error);
-      avatarUrlsFetched = true;
-    }
   };
-
-  // function to generate a random avatar
-  async function generateRandomAvatar(styleName: string, format = 'svg') {
-    const baseUrl = 'https://api.dicebear.com/8.x/';
-    const randomSeed = Math.random().toString(36).substring(7);
-
-    try {
-      const apiUrl = `${baseUrl}${styleName}/svg?seed=${randomSeed}`;
-      const response = await fetch(apiUrl);
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch avatar');
-      }
-
-      return response.url;
-    } catch (error) {
-      console.error('Error generating random avatar:', error);
-      return null;
-    }
-  }
 
   run(() => {
     wordCount = namesInput?.split(',').filter((name) => name.trim())?.length ?? 0;
@@ -204,21 +161,13 @@
         {/if}
       </div>
 
-      <!-- loading state -->
-      {#if selectedNames.length > 0 && !avatarUrlsFetched}
-        <div class="flex w-full items-center justify-center">
-          <p class="font-bold">Loading...</p>
-        </div>
-      {/if}
-
       <!-- generated name -->
-      {#if selectedNames.length > 0 && avatarUrlsFetched}
+      {#if selectedNames.length > 0}
         <div>
           <ul>
-            {#each selectedNames as name, index}
+            {#each selectedNames as name}
               <li class="border-b py-2">
                 <div class="item-center flex justify-center gap-3 md:gap-5">
-                  <img src={avatarUrls[index]} alt="" class="w-7" />
                   <p class="flex items-center justify-center text-sm font-medium md:text-base">
                     {name}
                   </p>

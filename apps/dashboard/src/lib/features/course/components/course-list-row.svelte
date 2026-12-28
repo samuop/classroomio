@@ -13,11 +13,11 @@
   import { copyCourseModal, deleteCourseModal } from '$features/course/utils/store';
   import { copyPublicCoursePageUrl, openCoursePreview } from '$features/course/utils/course-preview';
   import { currentOrgDomain } from '$lib/utils/store/org';
-  import { buildCoursePlaceholderAvatarUrl } from '$features/course/utils/course-list-row-utils';
   import CourseContentIcon from './course-content-icon.svelte';
   import CoursePublicBadge from './course-public-badge.svelte';
   import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
   import CopyIcon from '@lucide/svelte/icons/copy';
+  import UserIcon from '@lucide/svelte/icons/user';
   import { formatDisplayDate } from '$lib/utils/functions/date';
 
   interface Tag {
@@ -61,7 +61,6 @@
     isLMS = false
   }: Props = $props();
 
-  const titleInitial = $derived(title.trim().charAt(0).toUpperCase() || 'C');
 
   const bannerImage = $derived(logo?.trim() ? logo : '/images/course-img-template.jpg');
 
@@ -74,13 +73,6 @@
       ? '7rem minmax(0, 2fr) 5.5rem minmax(0, 2fr) 4.5rem 6rem 2.5rem'
       : '7rem minmax(0, 2fr) 5.5rem minmax(0, 2fr) 4.5rem 6rem'
   );
-
-  const studentPlaceholderAvatarUrls = $derived.by(() => [
-    buildCoursePlaceholderAvatarUrl(`${id}:student:0`),
-    buildCoursePlaceholderAvatarUrl(`${id}:student:1`)
-  ]);
-
-  const emptyStateAvatarUrl = $derived(buildCoursePlaceholderAvatarUrl(`${id}:student:empty`));
 
   const typeLabel = $derived(type ? $t(`course.navItem.settings.${type.toLowerCase()}`) : null);
 
@@ -127,6 +119,13 @@
     await copyPublicCoursePageUrl(slug, $currentOrgDomain);
   }
 </script>
+
+<!-- Un alumno, sin foto: se dibuja acá y no se le pide a un servicio de avatares. -->
+{#snippet personaSinFoto()}
+  <Avatar.Fallback aria-hidden="true">
+    <UserIcon class="ui:text-muted-foreground size-3.5" />
+  </Avatar.Fallback>
+{/snippet}
 
 <ResourceListRow.Root
   variant="default"
@@ -210,21 +209,15 @@
         {#if totalStudents < 3}
           <div class="flex items-center gap-1">
             <Avatar.Root class="ui:border-background size-6 border-2">
-              <Avatar.Image src={studentPlaceholderAvatarUrls[0]} alt="" loading="lazy" decoding="async" />
-              <Avatar.Fallback aria-hidden="true">
-                {titleInitial}
-              </Avatar.Fallback>
+              {@render personaSinFoto()}
             </Avatar.Root>
             <p class="text-xs tabular-nums">{totalStudents}</p>
           </div>
         {:else}
           <div class="flex -space-x-2">
-            {#each studentPlaceholderAvatarUrls as avatarUrl, slotIndex (slotIndex)}
+            {#each [0, 1] as lugar (lugar)}
               <Avatar.Root class="ui:border-background size-6 border-2">
-                <Avatar.Image src={avatarUrl} alt="" loading="lazy" decoding="async" />
-                <Avatar.Fallback aria-hidden="true">
-                  {titleInitial}
-                </Avatar.Fallback>
+                {@render personaSinFoto()}
               </Avatar.Root>
             {/each}
             <Avatar.Root class="ui:border-background size-6 border-2">
@@ -234,10 +227,7 @@
         {/if}
       {:else}
         <Avatar.Root class="size-6">
-          <Avatar.Image src={emptyStateAvatarUrl} alt="" loading="lazy" decoding="async" />
-          <Avatar.Fallback aria-hidden="true">
-            {titleInitial}
-          </Avatar.Fallback>
+          {@render personaSinFoto()}
         </Avatar.Root>
         <p class="text-xs">0</p>
       {/if}

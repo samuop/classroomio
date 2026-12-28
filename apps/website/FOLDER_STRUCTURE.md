@@ -29,10 +29,8 @@ src/lib/
 │   ├── not-found.svelte
 │   ├── page-header.svelte
 │   ├── page-signup-cta.svelte
-│   ├── senja-embed.svelte
 │   ├── student-dashboard.svelte
 │   ├── success.svelte
-│   ├── testimonial.svelte
 │   ├── timeline.svelte
 │   ├── tools-header.svelte
 │   └── upload-widget.svelte
@@ -191,7 +189,6 @@ src/lib/
 ├── Modal/Modal.svelte
 ├── PageHeader/PageHeader.svelte
 ├── PageSignupCTA/index.svelte
-├── Senja/Embed.svelte
 ├── Timeline/Timeline.svelte
 ├── ToolsHeader/ToolsHeader.svelte
 ├── UploadWidget/UploadWidget.svelte
