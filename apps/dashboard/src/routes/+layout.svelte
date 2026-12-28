@@ -11,7 +11,6 @@
   // barrel would poison every server-rendered page.
   import Snackbar from '$features/ui/snackbar/snackbar.svelte';
   import { appInitApi } from '$features/app/init.svelte';
-  import { setupCloudAnalytics } from '$lib/utils/functions/appSetup';
   import { globalStore } from '$lib/utils/store/app';
   import { currentOrg, currentOrgBrand, mergeAccountOrgFromServer, orgBrand } from '$lib/utils/store/org';
   import { user } from '$lib/utils/store/user';
@@ -49,11 +48,6 @@
     if (loadingIndicator) {
       loadingIndicator.style.display = 'none';
     }
-
-    const sessionUser = data?.locals?.user;
-    setupCloudAnalytics(
-      sessionUser ? { id: sessionUser.id, email: sessionUser.email, name: sessionUser.name } : undefined
-    );
 
     if (data?.locals?.user) {
       user.set({

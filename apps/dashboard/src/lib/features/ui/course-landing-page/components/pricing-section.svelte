@@ -9,7 +9,6 @@
   import HTMLRender from '$features/ui/html-render.svelte';
   import PaymentModal from './payment-modal.svelte';
   import type { Course } from '$features/course/utils/types';
-  import { capturePosthogEvent } from '$lib/utils/services/posthog';
   import { t } from '$lib/utils/functions/translations';
 
   interface Props {
@@ -39,13 +38,6 @@
 
   async function handleJoinCourse() {
     if (editMode || !$currentOrg.siteName) return;
-
-    capturePosthogEvent('join_course', {
-      course_id: courseData.id,
-      course_title: courseData.title,
-      course_cost: courseData.cost,
-      course_free: isFree
-    });
 
     if (isFree) {
       goto(`/course/${courseData.slug}/enroll`);

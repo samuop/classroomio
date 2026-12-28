@@ -7,7 +7,6 @@
 export const LICENSE_FEATURE = {
   SSO: 'sso',
   TOKEN_AUTH: 'token-auth',
-  NO_TRACKING: 'no-tracking',
   CUSTOM_DOMAIN: 'custom-domain',
   CUSTOM_BRANDING: 'custom-branding'
 } as const;

@@ -9,8 +9,6 @@ import { authClient } from '$lib/utils/services/auth/client';
 import { get } from 'svelte/store';
 import { goto } from '$app/navigation';
 import { handleLocaleChange } from '$lib/utils/functions/translations';
-import { identifyPosthogUser } from '$lib/utils/services/posthog';
-import { identifyUserJotUser } from '$lib/utils/services/userjot';
 import { isOrgStudent } from '$lib/utils/store/app';
 import { isPublicRoute } from '$lib/utils/functions/routes/isPublicRoute';
 import { licenseApi } from '$features/license/api/license.svelte';
@@ -19,7 +17,6 @@ import { page } from '$app/state';
 import { resolve } from '$app/paths';
 import { setSentryUser } from '$lib/utils/services/sentry';
 import { setTheme } from '$lib/utils/functions/theme';
-import { setupAnalyticsBasedOnLicense } from '$lib/utils/functions/appSetup';
 import shouldRedirectOnAuth from '$lib/utils/functions/routes/shouldRedirectOnAuth';
 
 type AppSetupParams = {
@@ -99,9 +96,6 @@ class AppInitApi extends BaseApi {
       onSuccess: (data) => {
         this.data = data;
         licenseApi.setFeatures(data.licenseFeatures);
-        setupAnalyticsBasedOnLicense(
-          data.profile?.id ? { id: data.profile.id, email: data.profile.email, name: data.profile.fullname } : undefined
-        );
         this.setupStores(params);
         this.setUserAnalytics();
         this.routeUserToNextPage(params);
@@ -335,18 +329,6 @@ class AppInitApi extends BaseApi {
       username: profileStore.username,
       email: profileStore.email,
       fullname: profileStore.fullname
-    });
-
-    identifyPosthogUser(profileStore.id, {
-      email: profileStore.email,
-      name: profileStore.fullname
-    });
-
-    identifyUserJotUser({
-      id: profileStore.id,
-      email: profileStore.email,
-      fullname: profileStore.fullname,
-      avatarUrl: profileStore.avatarUrl
     });
   }
 

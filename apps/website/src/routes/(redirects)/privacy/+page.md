@@ -132,8 +132,6 @@ Where we process your Personal Data to provide a product or service, we do so be
 We use these third party tools and subprocessors to operate our services and store or process information where applicable:
 
 - **Supabase** (database and authentication infrastructure for our application)
-- **PostHog** (product analytics on our server and, where implemented, in our applications)
-- **Umami** (privacy-focused website analytics on our marketing site)
 
 This list may change as we update our vendors; material changes will be reflected in this Policy when practical.
 

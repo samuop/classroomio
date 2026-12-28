@@ -1,13 +1,6 @@
-import { client } from '$lib/utils/posthog';
-
 export const prerender = false;
 
-export const load = async ({ request }) => {
-  client.capture({
-    distinctId: request.headers.get('x-forwarded-for') || new Date().getTime().toString(),
-    event: 'terms of service page visited'
-  });
-
+export const load = async () => {
   return {
     pageMetaTags: {
       title: 'Terms of Service | ClassroomIO',

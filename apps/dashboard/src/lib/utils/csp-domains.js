@@ -23,8 +23,6 @@ const saasDefaults = {
   scriptSrc: [
     'https://assets.cdn.clsrio.com',
     'https://cdnjs.cloudflare.com',
-    'https://*.posthog.com',
-    'https://umami.hz.oncws.com',
     'https://www.youtube.com',
     'https://youtube.com',
     'https://google.com',
@@ -47,8 +45,6 @@ const saasDefaults = {
     'wss://*.classroomio.com',
     'https://assets.cdn.clsrio.com',
     'https://cdn.plyr.io',
-    'https://*.posthog.com',
-    'https://umami.hz.oncws.com',
     'https://*.r2.cloudflarestorage.com',
     'https://*.ytimg.com',
     'https://noembed.com',

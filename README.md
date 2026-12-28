@@ -122,7 +122,7 @@ The repository also contains shared packages under `packages/` (for example `pac
    - Populate them with required values (at minimum):
      - `apps/api/.env`: `DATABASE_URL`, `REDIS_URL`, `AUTH_BEARER_TOKEN`, `BETTER_AUTH_SECRET`
      - `apps/dashboard/.env`: `PUBLIC_SERVER_URL`, `PRIVATE_SERVER_KEY`, `PUBLIC_IS_SELFHOSTED`
-   - Optional for self-hosted Enterprise-only features (SSO, token-auth, no-tracking): set `LICENSE_KEY` in `apps/api/.env`
+   - Optional for self-hosted Enterprise-only features (SSO, token-auth): set `LICENSE_KEY` in `apps/api/.env`
 
 6. Start local infrastructure for API (Postgres + Redis) and seed the DB:
 

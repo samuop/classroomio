@@ -10,7 +10,6 @@
   import { t } from '$lib/utils/functions/translations';
   import { profile } from '$lib/utils/store/user';
   import { snackbar } from '$features/ui/snackbar/store';
-  import { capturePosthogEvent } from '$lib/utils/services/posthog';
   import { resolve } from '$app/paths';
 
   let { data } = $props();
@@ -87,13 +86,6 @@
       if (!result?.data) {
         return;
       }
-
-      capturePosthogEvent('student_joined_course', {
-        course_name: data.course?.title,
-        student_id: $profile.id,
-        student_email: $profile.email,
-        already_joined: result.data.alreadyJoined
-      });
 
       // need to force page reload to avoid cache issues
       window.location.href = result.data.redirectTo || '/lms';

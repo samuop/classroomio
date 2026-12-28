@@ -64,9 +64,10 @@ jobs:
           # API por /proxy del MISMO origen (ver getRequestBaseUrl), que es lo
           # que permite cookies de origen propio en el dominio de cada cliente.
           # Efectos colaterales revisados: la licencia deja de restringir (no al
-          # revés), la analítica de terceros no tiene claves configuradas, y los
-          # planes ya no se cortocircuitan — por eso toda organización necesita
-          # una fila activa en organization_plan (db:plans-backfill).
+          # revés), los medidores de terceros no existen más en este fork (ver
+          # sin-medidores-de-terceros.test.ts), y los planes ya no se
+          # cortocircuitan — por eso toda organización necesita una fila activa
+          # en organization_plan (db:plans-backfill).
           PUBLIC_IS_SELFHOSTED: 'false'
           # Horneado en el bundle del dashboard en build-time (envPrefix incluye
           # PUBLIC_): así los subdominios de empresa salen como <site>.tensor.com.ar

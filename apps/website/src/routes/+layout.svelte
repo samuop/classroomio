@@ -1,20 +1,12 @@
 <script>
-  import { dev } from '$app/environment';
   import { page } from '$app/state';
   import { Footer, Navigation, NotFound } from '$lib/components';
   import extend from 'just-extend';
-  import { onMount } from 'svelte';
   import { MetaTags } from 'svelte-meta-tags';
 
   import '../app.css';
 
   let { children, data } = $props();
-
-  onMount(() => {
-    if (dev) {
-      localStorage.setItem('umami.disabled', '1');
-    }
-  });
 
   let metaTags = $derived(extend(true, {}, data.baseMetaTags, page.data.pageMetaTags));
 </script>

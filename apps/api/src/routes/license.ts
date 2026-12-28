@@ -7,7 +7,7 @@ export const licenseRouter = new Hono()
   /**
    * GET /license/features
    * Returns the list of licensed features for the current instance.
-   * Used by the dashboard to gate UI (PostHog, Senja, SSO, token-auth, etc.).
+   * Used by the dashboard to gate UI (SSO, token-auth, etc.).
    * Accepts: User session OR API key (for server-side layout load)
    */
   .get('/features', authOrApiKeyMiddleware, async (c) => {
