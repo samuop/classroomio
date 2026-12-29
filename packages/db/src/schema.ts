@@ -3941,7 +3941,7 @@ export const auditIncident = pgTable(
   'audit_incident',
   {
     id: uuid().defaultRandom().primaryKey().notNull(),
-    /** BACKEND_ERROR | FRONTEND_ERROR | REQUEST_FAILED | SLOW_REQUEST */
+    /** BACKEND_ERROR | FRONTEND_ERROR | REQUEST_FAILED | SLOW_REQUEST | ASSISTANT_ROUND_FAILED | ASSISTANT_TOOL_FAILED */
     kind: text().notNull(),
     /** BACKEND | FRONTEND — quién la reportó, no dónde nació el problema. */
     source: text().notNull(),

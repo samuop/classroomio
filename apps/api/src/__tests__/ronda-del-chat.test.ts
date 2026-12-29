@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { APICallError } from 'ai';
 import { MockLanguageModelV4, simulateReadableStream } from 'ai/test';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -38,6 +39,12 @@ vi.mock('@api/utils/redis/redis', async () => {
 // veces corre (una por ronda, no una por tramo).
 vi.mock('@api/services/agent/auditoria-del-asistente', () => ({
   auditarCambiosDeLaRonda: vi.fn(async () => {})
+}));
+
+// Lo que salió mal, sin base: se mira qué fila habría quedado.
+vi.mock('@api/services/audit', async (original) => ({
+  ...(await original<typeof import('@api/services/audit')>()),
+  recordIncident: vi.fn(async () => {})
 }));
 
 vi.mock('@api/services/agent/usage', async (original) => ({
@@ -243,6 +250,8 @@ vi.mock('@api/services/course/go-live-readiness', async (original) => ({
 }));
 
 const { agentRouter } = await import('@api/routes/agent/agent');
+const { recordIncident } = await import('@api/services/audit');
+const { listCourseSections } = await import('@api/services/course/section');
 const { redis } = await import('@api/utils/redis/redis');
 const { recordTokenUsage, enforceTokenBalance, cupoAgotado } = await import('@api/services/agent/usage');
 const { updateCourseSectionService } = await import('@api/services/course/section');
@@ -512,6 +521,89 @@ describe('una sola ronda viva por conversación', () => {
 
     expect(redis.set).not.toHaveBeenCalled();
     expect(saveChatMessages).not.toHaveBeenCalled();
+  });
+});
+
+describe('lo que sale mal en la ronda queda en la auditoría', () => {
+  const filas = () => vi.mocked(recordIncident).mock.calls.map(([fila]) => fila);
+  /** Lee la respuesta hasta el final: los fallos pasan mientras se transmite. */
+  const ronda = async (conversationId: string) => {
+    const respuesta = await chat({ conversationId });
+
+    return { status: respuesta.status, texto: await respuesta.text() };
+  };
+
+  it('el proveedor no contesta: la respuesta dice 200, y queda quién lo sufrió y por qué', async () => {
+    const conversationId = conversacionNueva();
+    vi.mocked(createModel).mockImplementation(
+      () =>
+        new MockLanguageModelV4({
+          doStream: async () => {
+            throw new APICallError({
+              message: 'This model is currently experiencing high demand.',
+              url: 'https://proveedor.example.com',
+              requestBodyValues: {},
+              statusCode: 503,
+              isRetryable: false
+            });
+          }
+        }) as never
+    );
+
+    expect((await ronda(conversationId)).status).toBe(200);
+    expect(filas()).toHaveLength(1);
+    expect(filas()[0]).toMatchObject({
+      kind: 'ASSISTANT_ROUND_FAILED',
+      message: 'This model is currently experiencing high demand.',
+      orgId: EMPRESA,
+      userId: DOCENTE.id,
+      userLabel: DOCENTE.email,
+      metadata: { courseId: CURSO, conversationId, rol: 'docente', estadoDelProveedor: 503 }
+    });
+  });
+
+  it('una herramienta no pudo: queda cuál y la causa, y la ronda termina igual', async () => {
+    const modelo = modeloDeDosPasos();
+    const contestar = modelo.doStream;
+
+    // La base se cae recién cuando el modelo pide la herramienta, no antes.
+    modelo.doStream = async (opciones) => {
+      if (promptsRecibidos.length === 0) {
+        vi.mocked(listCourseSections).mockRejectedValueOnce(
+          Object.assign(new Error('Failed query: select 1\nparams: dato-privado'), {
+            cause: new Error('connection terminated')
+          })
+        );
+      }
+
+      return contestar(opciones);
+    };
+    vi.mocked(createModel).mockImplementation(() => modelo as never);
+
+    expect((await ronda(conversacionNueva())).texto).toContain(RESPUESTA_FINAL);
+    expect(filas()).toHaveLength(1);
+    expect(filas()[0]).toMatchObject({
+      kind: 'ASSISTANT_TOOL_FAILED',
+      metadata: { herramienta: 'get_course_structure', causa: expect.stringContaining('connection terminated') }
+    });
+    expect(JSON.stringify(filas())).not.toContain('dato-privado');
+  });
+
+  it('el modelo inventa una herramienta: una fila, con el nombre que inventó', async () => {
+    vi.mocked(createModel).mockImplementation(() => modeloDeDosPasos('herramienta_inventada') as never);
+
+    await ronda(conversacionNueva());
+
+    expect(filas()).toHaveLength(1);
+    expect(filas()[0]).toMatchObject({
+      kind: 'ASSISTANT_TOOL_FAILED',
+      metadata: { herramienta: 'herramienta_inventada' }
+    });
+  });
+
+  it('una ronda sin fallos no deja nada', async () => {
+    expect((await ronda(conversacionNueva())).texto).toContain(RESPUESTA_FINAL);
+    expect(filas()).toEqual([]);
   });
 });
 

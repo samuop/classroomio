@@ -151,6 +151,7 @@ import {
   type PlanProgress
 } from '@api/services/agent/chat-context';
 import { conElPlanPendiente } from '@api/services/agent/plan-antes-de-publicar';
+import { conCausa } from '@api/services/agent/fallos-del-asistente';
 import {
   addQuestionsParam,
   analyzeSourceChangesParam,
@@ -1089,7 +1090,8 @@ async function executeAgentTool<TArgs, TResult>(
     const failure = sanitizeToolError(toolName, error);
     console.error(`[agent-tool:failed] ${toolName}: ${failure.message}`);
 
-    return { ok: false, error: failure.message };
+    // La causa real va aparte, para la auditoría: el modelo sólo lee el mensaje.
+    return conCausa<AgentToolFailure>({ ok: false, error: failure.message }, error);
   }
 }
 

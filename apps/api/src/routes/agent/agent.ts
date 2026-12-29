@@ -198,6 +198,7 @@ import { crearEscritorDePreguntas } from '@api/services/agent/question-writer';
 import { crearAnalistaDeCambios } from '@api/services/agent/cambios-de-fuente';
 import { atarPlanDeCambios, estadoDelContenido } from '@api/services/agent/plan-de-cambios';
 import { auditarCambiosDeLaRonda, type IdentidadDelPedido } from '@api/services/agent/auditoria-del-asistente';
+import { conRegistroDeFallos, crearRegistroDeFallos } from '@api/services/agent/fallos-del-asistente';
 import {
   dejarAuditoriaPendiente,
   quitarAuditoriaPendiente,
@@ -1784,6 +1785,15 @@ const agentCoreRouter = new Hono()
         userAgent: clienteDelPedido.userAgent
       };
 
+      /** Lo que sale mal, también a la auditoría: el request ya respondió 200. */
+      const fallosDeLaRonda = crearRegistroDeFallos({
+        identidad: identidadDelPedido,
+        courseId,
+        conversationId,
+        rol: role === AgentRole.STUDENT ? 'alumno' : 'docente',
+        paso: () => presupuestoDePasos.paso
+      });
+
       /**
        * Lo mismo, pero para el MODELO y paso por paso: qué ya cambió, qué le
        * negaron y qué lecturas quedaron viejas. Lo lee `prepareStep`. Ver
@@ -1791,7 +1801,7 @@ const agentCoreRouter = new Hono()
        */
       const bitacora = bitacoraVacia();
 
-      const herramientasSinBitacora =
+      const herramientas =
         role === AgentRole.STUDENT
           ? buildStudentAgentTools(orgId, user.id, courseId, studentPolicy!.settings, agentContext.locale as TLocale)
           : buildAgentTools(orgId, user.id, courseId, messages, {
@@ -1883,6 +1893,8 @@ const agentCoreRouter = new Hono()
               // se permite o se niega.
               accionPorLeccion
             });
+
+      const herramientasSinBitacora = conRegistroDeFallos(herramientas, fallosDeLaRonda);
 
       // Sólo la ronda del docente: la del alumno no cambia el curso y su techo
       // es chico.
@@ -3042,6 +3054,8 @@ const agentCoreRouter = new Hono()
         // both the browser console and the API log. Log it in full here; it is
         // the only place the real error still exists.
         onError: (error) => {
+          fallosDeLaRonda.enLaRespuesta(error);
+
           // InvalidToolInputError carries the RAW JSON the model emitted plus the
           // validation cause. Without printing both, "invalid input for tool X"
           // says nothing about WHICH property the model got wrong — and the model

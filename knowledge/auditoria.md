@@ -37,7 +37,7 @@ Definidas en `packages/db/src/schema.ts`, al final del archivo.
 | Tabla | Qué guarda |
 | --- | --- |
 | `audit_event` | Una acción: cualquier escritura, o una lectura declarada en el mapa. Trae `action`, `entity`/`entity_id`, `user_label`, `user_role`, `org_role`, `org_id`, `session_id`, `ip`, `device`, `browser`, `user_agent`, `method`, `route`, `status`, `duration_ms`. |
-| `audit_incident` | Algo que salió mal o tardó de más. `kind`: `BACKEND_ERROR`, `FRONTEND_ERROR`, `REQUEST_FAILED`, `SLOW_REQUEST`. `source`: `BACKEND` o `FRONTEND`. Trae `message`, `stack`, `code`, y los mismos datos de identidad y cliente. |
+| `audit_incident` | Algo que salió mal o tardó de más. `kind`: `BACKEND_ERROR`, `FRONTEND_ERROR`, `REQUEST_FAILED`, `SLOW_REQUEST`, `ASSISTANT_ROUND_FAILED`, `ASSISTANT_TOOL_FAILED`. `source`: `BACKEND` o `FRONTEND`. Trae `message`, `stack`, `code`, y los mismos datos de identidad y cliente. |
 
 ### Por qué no tienen claves foráneas
 
@@ -98,6 +98,31 @@ llamada. Reporta **sólo lo que el servidor no puede ver por su cuenta**:
 
 Los 4xx **no** se reportan desde el navegador: la API ya los registró con más
 contexto y duplicarlos sólo ensucia la tabla.
+
+### Asistente — dentro de la ronda
+
+Una ronda es un request que responde 200 apenas empieza a contestar: para el
+middleware siempre salió bien. Por eso el asistente escribe por su cuenta.
+
+- **Lo que cambió**: una fila de `audit_event` por cambio (`ASISTENTE_…`), al
+  cerrar la ronda. Ver `services/agent/auditoria-del-asistente.ts`.
+- **Lo que falló**: una fila de `audit_incident` en el momento. Ver
+  `services/agent/fallos-del-asistente.ts`.
+
+| `kind` | Qué pasó | ¿Lo vio la persona? |
+| --- | --- | --- |
+| `ASSISTANT_ROUND_FAILED` | La respuesta se cortó (el proveedor de IA no contestó, por ejemplo). `metadata.estadoDelProveedor` trae con qué estado. | Sí, un error en el chat. |
+| `ASSISTANT_TOOL_FAILED` | Una herramienta devolvió un error. `metadata`: `herramienta`, `paso`, `ids` y, si al modelo se le dijo otra cosa, la `causa` real. | Casi nunca: el modelo lo lee y se corrige. |
+
+Un `ASSISTANT_TOOL_FAILED` suelto no es un problema. Lo es si se repite en la
+misma `conversationId`, o si después no hay ningún `ASISTENTE_…` en
+`audit_event` para esa conversación.
+
+No se guarda el contenido: ni lo que se le pidió a la herramienta ni lo que
+escribió la persona. Hay un tope de 25 filas por ronda.
+
+Quedan afuera los trabajos en segundo plano (resumir una fuente, indexar): no son
+parte de una ronda y siguen sólo en el log.
 
 ## Trampas conocidas
 

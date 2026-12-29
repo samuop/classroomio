@@ -41,7 +41,14 @@ const MAX_STACK = 8000;
 const MAX_ROUTE = 1000;
 const MAX_CODE = 100;
 
-export type IncidentKind = 'BACKEND_ERROR' | 'FRONTEND_ERROR' | 'REQUEST_FAILED' | 'SLOW_REQUEST';
+export type IncidentKind =
+  | 'BACKEND_ERROR'
+  | 'FRONTEND_ERROR'
+  | 'REQUEST_FAILED'
+  | 'SLOW_REQUEST'
+  // Los fallos del asistente. Ver `services/agent/fallos-del-asistente.ts`.
+  | 'ASSISTANT_ROUND_FAILED'
+  | 'ASSISTANT_TOOL_FAILED';
 export type IncidentSource = 'BACKEND' | 'FRONTEND';
 
 export interface RecordEventParams {
