@@ -1,5 +1,5 @@
 import { get } from 'svelte/store';
-import { render, waitFor } from '@testing-library/svelte';
+import { render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 
 import { page } from '$app/state';
@@ -15,7 +15,12 @@ import { profile } from '$lib/utils/store/user';
  * invitado y la invitación sigue vigente.
  */
 
-const falso = vi.hoisted(() => ({ accept: vi.fn() }));
+const falso = vi.hoisted(() => ({ accept: vi.fn(), goto: vi.fn(async () => {}) }));
+
+vi.mock('$app/navigation', async (original) => ({
+  ...(await original<typeof import('$app/navigation')>()),
+  goto: falso.goto
+}));
 
 vi.mock('$lib/utils/services/api', async () => {
   const constantes = await vi.importActual<typeof import('$lib/utils/services/api/constants')>(
@@ -113,5 +118,58 @@ describe('volver de crear la cuenta', () => {
     await tick();
 
     expect(falso.accept).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * Hay quien entra al Campus por el correo de la invitación, aunque la haya
+ * aceptado hace meses. Ya con la sesión iniciada, la página le seguía ofreciendo
+ * iniciarla: en producción (2026-12-28) un alumno puso la contraseña dos veces.
+ */
+describe('volver con la invitación ya aceptada', () => {
+  const ofreceIniciarSesion = () => screen.queryByRole('link', { name: 'Iniciar sesión' });
+
+  it('con la sesión iniciada va derecho a sus cursos', async () => {
+    volverA('/invite/token-de-prueba?aceptar=1', 'ana@ejemplo.test');
+
+    render(Pagina, { props: { data: datos('ACCEPTED') as never } });
+
+    await waitFor(() => expect(falso.goto).toHaveBeenCalledWith('/lms'));
+    expect(falso.goto).toHaveBeenCalledTimes(1);
+    expect(falso.accept).not.toHaveBeenCalled();
+    expect(ofreceIniciarSesion()).toBeNull();
+  });
+
+  it('también si la sesión llega después de montar', async () => {
+    volverA('/invite/token-de-prueba');
+
+    render(Pagina, { props: { data: datos('ACCEPTED') as never } });
+    await tick();
+    expect(falso.goto).not.toHaveBeenCalled();
+
+    profile.set({ ...PERFIL_VACIO, id: 'persona-1', email: 'ana@ejemplo.test' });
+
+    await waitFor(() => expect(falso.goto).toHaveBeenCalledWith('/lms'));
+  });
+
+  it('sin sesión, ofrece iniciarla', async () => {
+    volverA('/invite/token-de-prueba');
+
+    render(Pagina, { props: { data: datos('ACCEPTED') as never } });
+    await tick();
+
+    expect(falso.goto).not.toHaveBeenCalled();
+    expect(ofreceIniciarSesion()).not.toBeNull();
+  });
+
+  it('con la sesión de OTRA persona no la manda a ningún lado: le dice de quién es y la deja cambiar', async () => {
+    volverA('/invite/token-de-prueba', 'otra@ejemplo.test');
+
+    render(Pagina, { props: { data: datos('ACCEPTED') as never } });
+    await tick();
+
+    expect(falso.goto).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Cerrar sesión y continuar' })).toBeInTheDocument();
+    expect(ofreceIniciarSesion()).toBeNull();
   });
 });

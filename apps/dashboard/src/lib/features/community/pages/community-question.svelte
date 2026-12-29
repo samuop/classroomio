@@ -220,7 +220,7 @@
           {#if communityApi.isEditMode}
             <div class="my-2">
               <TextEditor
-                placeholder="Give an answer"
+                placeholder={$t('community.answer_placeholder')}
                 content={communityApi.editContent.body}
                 onChange={(content) => (communityApi.editContent.body = content)}
               />
@@ -268,7 +268,7 @@
 
         <div class="mt-4">
           <TextEditor
-            placeholder="Give an answer"
+            placeholder={$t('community.answer_placeholder')}
             class="h-48!"
             content={communityApi.comment}
             onChange={(content) => (communityApi.comment = content)}

@@ -5,6 +5,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import postgres from 'postgres';
 
+import { unSoloIdioma } from './un-solo-idioma';
+
 const connectionString = process.env.DATABASE_URL ?? process.env.PRIVATE_DATABASE_URL ?? '';
 const shouldSeed = process.argv.includes('--seed') || process.argv.includes('-s');
 const shouldSyncSchema = !process.argv.includes('--skip-schema-sync');
@@ -100,6 +102,18 @@ async function dbSetup() {
 
     if (shouldSyncSchema) {
       await runSchemaSync();
+    }
+
+    // Las lecciones guardadas en otro idioma pasan a español. No corta la puesta
+    // a punto si falla: nada se pierde, y sin esto el servidor igual tiene que subir.
+    try {
+      const pasadas = await unSoloIdioma(sql);
+      console.log(`✓ lecciones en un solo idioma (${pasadas} pasadas a español)`);
+    } catch (error) {
+      console.warn(
+        '⚠ No se pudieron pasar a español las lecciones guardadas en otro idioma: se van a ver vacías.',
+        error instanceof Error ? error.message : error
+      );
     }
 
     // ANN index for semantic search. drizzle push does not manage HNSW indexes,

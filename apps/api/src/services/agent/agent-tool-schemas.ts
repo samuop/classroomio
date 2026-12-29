@@ -29,9 +29,7 @@ const piezaPorManija = (que: string) =>
  *
  * Lo elegía el modelo con un `default('en')`, y así dos lecciones de un curso en
  * español se guardaron en inglés: contenido que el editor no muestra y que la
- * búsqueda no encuentra. Ahora lo pone el servidor con el de la ronda
- * (`buildAgentTools(..., { locale })`), que es el del curso que el docente tiene
- * abierto. No hay forma de pedir otro.
+ * búsqueda no encuentra. Hay uno solo (`IDIOMA`) y no hay forma de pedir otro.
  */
 
 export const lessonReadParam = z.object({ lessonId: z.string().describe(piezaPorManija('lesson to read')) });

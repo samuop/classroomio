@@ -477,6 +477,11 @@ Trade-off to keep in mind: stickiness raises the floor to ~110k input per turn
 
 ## 6. i18n gotchas (`es.json`)
 
+> **No longer applies (2026-12-29).** The platform has ONE language: `IDIOMA`, in
+> `@cio/utils/constants`. There is no fallback, so a missing key renders raw;
+> `translations/claves-en-uso.test.ts` keeps that from happening. The section
+> below stays for the day there is more than one again.
+
 ### ⚠️ `fallbackLocale` goes INSIDE the config object — `new i18n()` takes one argument
 
 **This is the bug that cost us two sessions, including one where we shipped a

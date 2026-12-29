@@ -87,7 +87,7 @@
       {#if lesson.body}
         <SafeHtmlContent content={lesson.body} />
       {:else}
-        <p class="ui:text-muted-foreground">No content yet.</p>
+        <p class="ui:text-muted-foreground">Todavía no hay contenido.</p>
       {/if}
     </div>
 

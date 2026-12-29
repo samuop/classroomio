@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import { Separator } from '@cio/ui/base/separator';
   import * as Sidebar from '@cio/ui/base/sidebar';
   import BellIcon from '@lucide/svelte/icons/bell';
@@ -53,8 +54,8 @@
             <Empty.Media variant="icon">
               <BellIcon />
             </Empty.Media>
-            <Empty.Title>No Notifications</Empty.Title>
-            <Empty.Description>You're all caught up. New notifications will appear here.</Empty.Description>
+            <Empty.Title>{$t('common.no_notifications')}</Empty.Title>
+            <Empty.Description>{$t('common.no_notifications_hint')}</Empty.Description>
           </Empty.Header>
           <Empty.Content>
             <Button variant="outline" size="sm">

@@ -86,7 +86,7 @@
     downloadingDocuments = downloadingDocuments;
 
     if (!doc.key) {
-      snackbar.error('Document not loaded correctly');
+      snackbar.error('snackbar.materials.document_failed');
       return;
     }
 
@@ -143,7 +143,7 @@
       viewingPDF = document;
       pdfViewerOpen = true;
       isLoading = true;
-      error = 'Loading PDF viewer...';
+      error = t.get('common.loading_pdf');
 
       await checkPDFJS();
     }
@@ -155,7 +155,7 @@
 
     try {
       if (!document.key) {
-        snackbar.error('Document not loaded correctly');
+        snackbar.error('snackbar.materials.document_failed');
         return;
       }
 

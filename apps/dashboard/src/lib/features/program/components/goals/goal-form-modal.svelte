@@ -202,7 +202,7 @@
       <div class="flex flex-col gap-1.5">
         <Label>{$t('programs.goals.modal.courses_label')} *</Label>
         {#if availableCourses.length === 0}
-          <p class="ui:text-muted-foreground text-sm">No courses in this program yet.</p>
+          <p class="ui:text-muted-foreground text-sm">{$t('programs.goals.modal.no_courses')}</p>
         {:else}
           <div class="flex flex-col gap-2 rounded-md border p-3">
             {#each availableCourses as item (item.courseId)}

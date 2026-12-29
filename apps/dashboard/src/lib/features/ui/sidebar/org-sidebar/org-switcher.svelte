@@ -168,7 +168,7 @@
         <div class="flex size-6 items-center justify-center rounded-md border bg-transparent">
           <PlusIcon class="size-4" />
         </div>
-        <div class="ui:text-muted-foreground ui:font-normal">Add Organization</div>
+        <div class="ui:text-muted-foreground ui:font-normal">{$t('common.add_organization')}</div>
 
         <ComingSoon />
       </DropdownMenu.Item>
@@ -253,7 +253,7 @@
             <div class="flex size-6 items-center justify-center rounded-md border bg-transparent">
               <PlusIcon class="size-4" />
             </div>
-            <div class="ui:text-muted-foreground ui:font-normal">Add Organization</div>
+            <div class="ui:text-muted-foreground ui:font-normal">{$t('common.add_organization')}</div>
 
             <ComingSoon />
           </DropdownMenu.Item>

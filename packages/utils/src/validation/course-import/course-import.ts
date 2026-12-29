@@ -2,8 +2,8 @@ import * as z from 'zod';
 
 import { ZComplianceSettings, ZCourseMetadata } from '../course/course';
 import { ZExerciseQuestionTypeId } from '../exercise/exercise';
+import { ZIdioma } from '../idioma';
 
-const ZSupportedLocale = z.enum(['en', 'hi', 'fr', 'pt', 'de', 'vi', 'ru', 'es', 'pl', 'da']);
 const LESSON_BODY_HTML_DESCRIPTION =
   'Lesson body HTML only. Do not include the lesson title. Do not use h1 or h2 anywhere in lessonLanguages[].content. Start headings at h3 because that is the highest heading level allowed in lesson content.';
 
@@ -27,7 +27,7 @@ export const ZCourseImportDraftCourse = z
     title: z.string().min(1),
     description: z.string().min(1),
     type: z.enum(['LIVE_CLASS', 'SELF_PACED', 'COMPLIANCE']),
-    locale: ZSupportedLocale.default('en'),
+    locale: ZIdioma,
     metadata: ZCourseMetadata.optional(),
     compliance: ZComplianceSettings.optional()
   })
@@ -56,7 +56,7 @@ export type TCourseImportDraftLesson = z.infer<typeof ZCourseImportDraftLesson>;
 
 export const ZCourseImportDraftLessonLanguage = z.object({
   lessonExternalId: z.string().min(1),
-  locale: ZSupportedLocale,
+  locale: ZIdioma,
   content: z.string().min(1).describe(LESSON_BODY_HTML_DESCRIPTION)
 });
 export type TCourseImportDraftLessonLanguage = z.infer<typeof ZCourseImportDraftLessonLanguage>;

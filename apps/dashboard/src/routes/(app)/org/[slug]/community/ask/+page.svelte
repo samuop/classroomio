@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-  <title>Ask the Community - {brandName}</title>
+  <title>{$t('page_titles.community_ask')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="mx-auto w-[90%]!">

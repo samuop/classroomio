@@ -225,6 +225,7 @@ not a legacy path awaiting removal.
 - **Per-locale content.** `lesson_language` stores one version per locale. If a
   teacher drops an image while editing Spanish, does it appear in English? The
   proposal is yes — the media is shared, the prose is not — but it is a decision,
-  and the marker lives inside per-locale text.
+  and the marker lives inside per-locale text. *Settled 2026-12-29: there is one
+  language (`IDIOMA`), so a lesson has one text.*
 - **Two ways to do one thing** during Phases 2–6, while both the tabs and the
   document can position media. Time-boxed by finishing Phase 6.

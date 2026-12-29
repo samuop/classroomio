@@ -1,5 +1,7 @@
 import * as z from 'zod';
 
+import { ZIdioma } from '../idioma';
+
 export const ZLessonLanguageGetParam = z.object({
   courseId: z.uuid(),
   lessonId: z.uuid()
@@ -10,13 +12,13 @@ export type TLessonLanguageGetParam = z.infer<typeof ZLessonLanguageGetParam>;
 export const ZLessonLanguageGetByLocaleParam = z.object({
   courseId: z.uuid(),
   lessonId: z.uuid(),
-  locale: z.enum(['en', 'hi', 'fr', 'pt', 'de', 'vi', 'ru', 'es', 'pl', 'da'])
+  locale: ZIdioma
 });
 
 export type TLessonLanguageGetByLocaleParam = z.infer<typeof ZLessonLanguageGetByLocaleParam>;
 
+/** Sin idioma: el texto de una lección se guarda siempre en `IDIOMA`. */
 export const ZLessonLanguageCreate = z.object({
-  locale: z.enum(['en', 'hi', 'fr', 'pt', 'de', 'vi', 'ru', 'es', 'pl', 'da']),
   content: z.string().optional(),
   /**
    * La huella (SHA-256, hex) del texto que el editor tenía cargado cuando se

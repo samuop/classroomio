@@ -36,7 +36,6 @@ export interface AgentContext {
   courseDescription?: string;
   userId: string;
   role: AgentRole;
-  locale: string;
   lessonId?: string;
   lessonTitle?: string;
   lessonContent?: string;

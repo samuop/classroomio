@@ -22,6 +22,7 @@ import {
 } from 'drizzle-orm/pg-core';
 
 import type { AnswerData } from '@cio/question-types';
+import type { IDIOMA } from '@cio/utils/constants';
 import type {
   TCertificateBrand,
   TCertificateDocument,
@@ -442,7 +443,7 @@ export const profile = pgTable(
     telegramChatId: bigint('telegram_chat_id', { mode: 'number' }),
     isEmailVerified: boolean('is_email_verified').default(false),
     verifiedAt: timestamp('verified_at', { withTimezone: true, mode: 'string' }),
-    locale: locale().default('es'),
+    locale: locale().$type<typeof IDIOMA>().default('es'),
     isRestricted: boolean('is_restricted').default(false).notNull()
   },
   (table) => [
@@ -1851,7 +1852,9 @@ export const lessonLanguage = pgTable(
     }),
     content: text(),
     lessonId: uuid('lesson_id').defaultRandom(),
-    locale: locale().default('en')
+    // Un solo idioma, y también por defecto: el 'en' que había acá es por donde
+    // las lecciones en español terminaban guardadas como inglés. Ver `IDIOMA`.
+    locale: locale().$type<typeof IDIOMA>().default('es')
   },
   (table) => [
     foreignKey({
@@ -1905,7 +1908,7 @@ export const lessonEmbedding = pgTable(
     }),
     lessonId: uuid('lesson_id').notNull(),
     courseId: uuid('course_id').notNull(),
-    locale: locale().default('en').notNull(),
+    locale: locale().$type<typeof IDIOMA>().default('es').notNull(),
     chunkIndex: integer('chunk_index').notNull(),
     content: text().notNull(),
     embedding: vector('embedding').notNull(),
@@ -2871,7 +2874,7 @@ export const courseImportDraft = pgTable(
     sourceType: courseImportSourceType('source_type').notNull(),
     status: courseImportDraftStatus('status').default('DRAFT').notNull(),
     title: varchar().notNull(),
-    locale: locale().default('en').notNull(),
+    locale: locale().$type<typeof IDIOMA>().default('es').notNull(),
     idempotencyKey: varchar('idempotency_key'),
     summary: jsonb().default({}).notNull().$type<Record<string, unknown>>(),
     draft: jsonb().notNull().$type<Record<string, unknown>>(),

@@ -28,7 +28,8 @@
 import { db } from '@cio/db';
 import * as schema from '@cio/db/schema';
 import { getExercisesByCourseId, getQuestionsByExerciseIds } from '@cio/db/queries/exercise/exercise';
-import { eq } from 'drizzle-orm';
+import { IDIOMA } from '@cio/utils/constants';
+import { and, eq } from 'drizzle-orm';
 
 import { textoDeLeccion } from '@api/services/agent/grounding';
 import { esEvidenciaBuscable, verificarEvidencias } from '@api/services/agent/evidencia-de-preguntas';
@@ -109,19 +110,17 @@ export function preguntasSinFundamento(params: {
 }
 
 /**
- * El texto de cada lección del curso, en TODOS sus idiomas.
+ * El texto de cada lección del curso: el que lee el alumno.
  *
- * Con un solo idioma —el de la pantalla de la docente— una lección traducida al
- * inglés en un curso escrito en castellano dejaba como único texto ese inglés,
- * y todas las preguntas con su frase en castellano quedaban a revisar. La frase
- * de una pregunta está en el idioma en que se escribió; se busca en todos.
+ * Una frase que sólo está en un texto viejo de otro idioma no respalda nada: esa
+ * versión no la ve nadie. Ver `IDIOMA`.
  */
 async function textosDeLasLecciones(courseId: string): Promise<string[]> {
   const filas = await db
     .select({ content: schema.lessonLanguage.content })
     .from(schema.lessonLanguage)
     .innerJoin(schema.lesson, eq(schema.lessonLanguage.lessonId, schema.lesson.id))
-    .where(eq(schema.lesson.courseId, courseId));
+    .where(and(eq(schema.lesson.courseId, courseId), eq(schema.lessonLanguage.locale, IDIOMA)));
 
   return filas.map((fila) => textoDeLeccion(fila.content ?? ''));
 }

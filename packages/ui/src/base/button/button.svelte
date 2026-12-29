@@ -136,11 +136,11 @@
         <Spinner class="custom ui:size-4" />
       </div>
     </div>
-    <span class="ui:sr-only">Loading</span>
+    <span class="ui:sr-only">Cargando</span>
   {/if}
 
   {#if loading && size.includes('icon')}
-    <span class="ui:sr-only">Loading</span>
+    <span class="ui:sr-only">Cargando</span>
   {:else}
     {@render children?.()}
   {/if}

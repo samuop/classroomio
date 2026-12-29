@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import { Button } from '@cio/ui/base/button';
   import { MonitorIcon, SunIcon, MoonIcon } from '@lucide/svelte';
   import { userPrefersMode, resetMode, setMode } from '@cio/ui/base/dark-mode';
@@ -27,7 +28,7 @@
 </script>
 
 <div class="flex items-center justify-between gap-8">
-  <p>Theme</p>
+  <p>{$t('settings.organization.organization_profile.theme.heading')}</p>
 
   <div class="flex items-center gap-1 rounded-md backdrop-blur-sm">
     {#each themes as theme (theme.mode)}

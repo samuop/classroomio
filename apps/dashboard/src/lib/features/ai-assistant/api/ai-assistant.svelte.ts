@@ -364,7 +364,7 @@ class AiAssistantApi extends BaseApiWithErrors {
         ? t.get('ai_assistant.error_timeout')
         : code === 'SOURCE_LIMIT_REACHED'
           ? t.get('course.sources.error_source_limit')
-          : (detalle ?? (error instanceof Error ? error.message : 'Failed to research the topic'));
+          : (detalle ?? (error instanceof Error ? error.message : t.get('course.creator.guide.research.failed')));
     }
 
     return null;

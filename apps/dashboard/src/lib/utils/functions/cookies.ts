@@ -17,7 +17,8 @@ export function getHasCioCookies(cookies: Cookies): boolean {
 
   if (cioCookies.length === 0) return false;
 
-  // check if the cookies doesn't includ ONLY classroomio_locale
+  // `classroomio_locale` ya no se escribe, pero vive un año en los navegadores que
+  // eligieron idioma alguna vez: tener sólo esa no es tener una sesión.
   const onlyLocaleCookie = cioCookies.every((c) => c.name === 'classroomio_locale');
 
   return !onlyLocaleCookie;

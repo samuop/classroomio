@@ -466,7 +466,7 @@
         <div class="relative w-fit">
           <img
             style="min-width:280px; min-height:200px"
-            alt="Course cover"
+            alt={$t('courses.course_card.cover_alt')}
             src={$settings.logo ? $settings.logo : '/images/course-img-template.jpg'}
             class="relative mt-2 h-[200px] w-[280px] rounded-md md:mt-0"
           />

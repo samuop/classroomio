@@ -6,46 +6,25 @@ export const AI_COURSE_CHAT_MIN_WIDTH = 320;
 export const AI_COURSE_CHAT_MAX_WIDTH = 1100;
 export const AI_COURSE_CHAT_STORAGE_KEY = 'classroomio-ai-course-chat-width';
 
-/** Display via `$t(entry.key)`; `prompt` is sent to the model (English). */
-export const AI_ASSISTANT_QUICK_ACTION_ENTRIES = [
-  {
-    key: 'ai_assistant.quick_action.upload_document_course',
-    prompt: 'Upload a document to create a course'
-  },
-  {
-    key: 'ai_assistant.quick_action.draft_lesson',
-    prompt: 'Draft a lesson'
-  },
-  {
-    key: 'ai_assistant.quick_action.generate_questions_from_lesson',
-    prompt: 'Generate questions from this lesson'
-  },
-  {
-    key: 'ai_assistant.quick_action.summarize_lesson',
-    prompt: 'Summarize this lesson'
-  },
-  {
-    key: 'ai_assistant.quick_action.publish_course',
-    prompt: 'Help me publish this course'
-  }
+/**
+ * Los atajos del chat vacío. Lo que se manda es lo que el botón DICE.
+ *
+ * Mandaban un pedido aparte, en inglés: el botón decía «Redactar una lección», al
+ * modelo le llegaba «Draft a lesson», y la docente recibía la lección en inglés y
+ * tenía que gastar otra ronda en pedirla en español (producción, 2026-12-18).
+ */
+export const AI_ASSISTANT_QUICK_ACTIONS = [
+  'ai_assistant.quick_action.upload_document_course',
+  'ai_assistant.quick_action.draft_lesson',
+  'ai_assistant.quick_action.generate_questions_from_lesson',
+  'ai_assistant.quick_action.summarize_lesson',
+  'ai_assistant.quick_action.publish_course'
 ] as const;
 
-/** Student-facing quick-action chips. Display via `$t(entry.key)`; `prompt` is sent to the model (English). */
-export const STUDENT_QUICK_ACTION_ENTRIES = [
-  {
-    key: 'ai_assistant.student_quick_action.explain_lesson',
-    prompt: 'Explain this lesson'
-  },
-  {
-    key: 'ai_assistant.student_quick_action.quiz_me',
-    prompt: 'Quiz me on this'
-  },
-  {
-    key: 'ai_assistant.student_quick_action.summarize_section',
-    prompt: 'Summarize this section'
-  },
-  {
-    key: 'ai_assistant.student_quick_action.what_to_review',
-    prompt: 'What should I review next?'
-  }
+/** Los del alumno. Igual que los de arriba: se manda lo que dice el botón. */
+export const STUDENT_QUICK_ACTIONS = [
+  'ai_assistant.student_quick_action.explain_lesson',
+  'ai_assistant.student_quick_action.quiz_me',
+  'ai_assistant.student_quick_action.summarize_section',
+  'ai_assistant.student_quick_action.what_to_review'
 ] as const;

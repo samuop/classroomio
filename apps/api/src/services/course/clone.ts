@@ -22,9 +22,8 @@ import {
   updateExerciseSection
 } from '@db/queries';
 
-import { ROLE } from '@cio/utils/constants';
+import { IDIOMA, ROLE } from '@cio/utils/constants';
 import { QUESTION_TYPE_IDS } from '@cio/question-types';
-import type { TLocale } from '@db/types';
 import { reindexLessonLanguageInBackground } from '@api/services/agent/embeddings';
 
 async function cloneLessonLanguages(newLessons: TLesson[], oldLessons: TLesson[]): Promise<void> {
@@ -47,7 +46,6 @@ async function cloneLessonLanguages(newLessons: TLesson[], oldLessons: TLesson[]
   // Map lesson languages to new lesson IDs
   const newLessonLanguages = oldLessonLanguages.map((lang) => ({
     content: lang.content,
-    locale: lang.locale,
     lessonId: lessonIdMap.get(lang.lessonId!)!
   }));
 
@@ -62,7 +60,7 @@ async function cloneLessonLanguages(newLessons: TLesson[], oldLessons: TLesson[]
     reindexLessonLanguageInBackground({
       lessonId: lang.lessonId,
       courseId: courseIdByLessonId.get(lang.lessonId),
-      locale: (lang.locale ?? 'en') as TLocale,
+      locale: IDIOMA,
       content: lang.content
     });
   }

@@ -3,19 +3,6 @@ export const ONBOARDING_STEPS = {
   USER_METADATA: 2
 } as const;
 
-export const DROPDOWN_ITEMS = [
-  { id: 'de', text: 'German' },
-  { id: 'en', text: 'English' },
-  { id: 'es', text: 'Spanish' },
-  { id: 'fr', text: 'French' },
-  { id: 'hi', text: 'Hindi' },
-  { id: 'pl', text: 'Polish' },
-  { id: 'pt', text: 'Portuguese' },
-  { id: 'ru', text: 'Russian' },
-  { id: 'vi', text: 'Vietnamese' },
-  { id: 'da', text: 'Danish' }
-];
-
 export const GOALS = [
   {
     label: 'onboarding.sell',

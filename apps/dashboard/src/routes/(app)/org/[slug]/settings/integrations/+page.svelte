@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-  <title>Integrations - {brandName}</title>
+  <title>{$t('page_titles.integrations')} - {brandName}</title>
 </svelte:head>
 
 <Page.Header>

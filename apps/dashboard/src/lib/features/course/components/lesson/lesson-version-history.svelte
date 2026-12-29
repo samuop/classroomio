@@ -13,13 +13,11 @@
   import { formatDisplayDateTime, instanteDelServidor } from '$lib/utils/functions/date';
 
   import { snackbar } from '$features/ui/snackbar/store';
-  import type { TLocale } from '@cio/db/types';
 
   interface LessonHistory {
     new_content: string;
     old_content: string;
     timestamp: Date;
-    locale: TLocale;
     lesson_id: string;
   }
 
@@ -34,7 +32,6 @@
     new_content: '',
     old_content: '',
     timestamp: new Date(),
-    locale: 'en',
     lesson_id: ''
   };
   let selectedVersionIndex = $state(0);
@@ -94,7 +91,7 @@
     });
   }
 
-  function fetchLessonHistory(lessonId: string, locale: TLocale, endRange: number) {
+  function fetchLessonHistory(lessonId: string, endRange: number) {
     untrack(async () => {
       try {
         isMoreHistoryLoading = true;
@@ -103,7 +100,7 @@
           throw new Error('Course ID not available');
         }
 
-        const response = await lessonApi.getHistory(courseApi.course?.id, lessonId, locale, endRange);
+        const response = await lessonApi.getHistory(courseApi.course?.id, lessonId, endRange);
 
         if (!response || !lessonApi.success || !response.data) {
           throw new Error('Failed to fetch lesson history');
@@ -116,7 +113,6 @@
           new_content: item.newContent ?? '',
           // Como UTC: leída con `new Date`, la hora del servidor quedaba 3 horas corrida.
           timestamp: item.timestamp ? instanteDelServidor(item.timestamp) : new Date(),
-          locale: (item.locale as TLocale) ?? 'en',
           lesson_id: item.lessonId ?? ''
         });
 
@@ -133,7 +129,7 @@
         }
       } catch (error) {
         console.error(error);
-        snackbar.error('Failed to fetch history');
+        snackbar.error('snackbar.lessons.history_failed');
       } finally {
         isMoreHistoryLoading = false;
       }
@@ -178,14 +174,13 @@
       await lessonApi.upsertLanguage(
         courseApi.course.id,
         selectedVersion.lesson_id,
-        selectedVersion.locale,
         selectedVersion.new_content,
         // Restaurar una versión es pisar a propósito lo que hay.
         { forzar: true }
       );
     } catch (error) {
       console.error(error);
-      snackbar.error('Failed to restore');
+      snackbar.error('snackbar.lessons.restore_failed');
     } finally {
       contentRestoreLoading = false;
       dispatch('restore');
@@ -200,7 +195,7 @@
     scrollLock(open);
   });
   $effect(() => {
-    fetchLessonHistory(lessonId, lessonApi.currentLocale, versionsToFetch);
+    fetchLessonHistory(lessonId, versionsToFetch);
   });
 </script>
 

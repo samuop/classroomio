@@ -11,11 +11,6 @@
   import type { AiAssistantMessage, AiAssistantMessageMetadata } from '$features/ai-assistant/utils/types';
   import type { CourseTemplateId, TemplateFormField } from '@cio/ai-assistant';
 
-  interface QuickActionOption {
-    key: string;
-    prompt: string;
-  }
-
   /** Cuándo ofrecer «Continuar»: la ronda se cortó con trabajo pendiente. */
   interface ResumeState {
     isStopped: boolean;
@@ -29,7 +24,8 @@
     isStudent: boolean;
     courseId: string;
     resumeState: ResumeState | null;
-    quickActions: QuickActionOption[];
+    /** Las claves de los textos: lo que dice el botón es lo que se manda. */
+    quickActions: readonly string[];
     onQuickAction: (action: string) => void;
     latestPlanId: string | null;
     onOpenPlan: (plan: PlanMostrado) => void;
@@ -181,13 +177,13 @@
       </div>
 
       <div class="flex flex-col gap-1.5">
-        {#each quickActions as option (option.key)}
+        {#each quickActions as clave (clave)}
           <button
             type="button"
-            onclick={() => onQuickAction(option.prompt)}
+            onclick={() => onQuickAction($t(clave))}
             class="group/sugerencia flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors hover:bg-(--muted)"
           >
-            <span class="min-w-0">{$t(option.key)}</span>
+            <span class="min-w-0">{$t(clave)}</span>
             <ArrowUpRightIcon
               size={14}
               class="ui:text-muted-foreground shrink-0 transition-transform group-hover/sugerencia:translate-x-0.5 group-hover/sugerencia:-translate-y-0.5"

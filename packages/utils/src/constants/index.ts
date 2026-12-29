@@ -4,3 +4,4 @@ export * from './content';
 export * from './domains';
 export * from './error-codes';
 export * from './agent';
+export * from './idioma';

@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-  <title>Landing Page Settings - {brandName}</title>
+  <title>{$t('page_titles.landing_page')} - {brandName}</title>
 </svelte:head>
 
 <Page.Header isSticky>

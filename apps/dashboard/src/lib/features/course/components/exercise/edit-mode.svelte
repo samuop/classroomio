@@ -183,8 +183,18 @@
   function makeTrueFalseOptions(correctValue = true) {
     const ts = Date.now();
     return [
-      { id: `${ts}-true-form`, label: 'True', value: 'true', isCorrect: correctValue },
-      { id: `${ts}-false-form`, label: 'False', value: 'false', isCorrect: !correctValue }
+      {
+        id: `${ts}-true-form`,
+        label: t.get('course.navItem.lessons.exercises.all_exercises.shared_question.true_false.true_label'),
+        value: 'true',
+        isCorrect: correctValue
+      },
+      {
+        id: `${ts}-false-form`,
+        label: t.get('course.navItem.lessons.exercises.all_exercises.shared_question.true_false.false_label'),
+        value: 'false',
+        isCorrect: !correctValue
+      }
     ];
   }
 

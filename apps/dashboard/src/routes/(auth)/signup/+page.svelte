@@ -165,7 +165,7 @@
 </script>
 
 <svelte:head>
-  <title>Join {brandName}</title>
+  <title>{$t('page_titles.signup')} - {brandName}</title>
 </svelte:head>
 
 {#if signupRestricted}

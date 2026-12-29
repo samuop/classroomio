@@ -7,4 +7,4 @@
   let { class: className, ...restProps }: ComponentProps<typeof LoaderIcon> = $props();
 </script>
 
-<LoaderIcon role="status" aria-label="Loading" class={cn('ui:size-4 ui:animate-spin', className)} {...restProps} />
+<LoaderIcon role="status" aria-label="Cargando" class={cn('ui:size-4 ui:animate-spin', className)} {...restProps} />

@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-  <title>Community - {brandName}</title>
+  <title>{$t('page_titles.community')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="w-full">

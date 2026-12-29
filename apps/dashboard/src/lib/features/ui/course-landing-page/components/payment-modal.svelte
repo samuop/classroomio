@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import { preventDefault } from '$lib/utils/functions/svelte';
   import { coursePaymentValidation } from '$lib/utils/functions/validator';
   import { courseApi } from '$features/course/api/course.svelte';
@@ -60,24 +61,24 @@
 <Dialog.Root bind:open>
   <Dialog.Content class="w-96">
     <Dialog.Header>
-      <Dialog.Title>Process course payment</Dialog.Title>
+      <Dialog.Title>{$t('course.navItem.landing_page.payment.title')}</Dialog.Title>
     </Dialog.Header>
     {#if step === STEPS.STEP_1}
       <form onsubmit={preventDefault(onSubmit)}>
         <InputField
-          label="Your Fullname"
+          label={$t('course.navItem.landing_page.payment.fullname')}
           bind:value={fields.fullname}
           autoFocus={true}
-          placeholder="John Doe"
+          placeholder="Ana Pérez"
           className="mb-4"
           isRequired={true}
           autoComplete={false}
           errorMessage={errors.fullname}
         />
         <InputField
-          label="Your Email"
+          label={$t('course.navItem.landing_page.payment.email')}
           bind:value={fields.email}
-          placeholder="johndoe@email.com"
+          placeholder="ana@ejemplo.com"
           className="mb-4"
           isRequired={true}
           autoComplete={false}
@@ -86,15 +87,15 @@
 
         <div class="mt-5 flex flex-row-reverse items-center">
           <Button type="submit">
-            {paymentLink ? 'Next' : 'Finish'}
+            {paymentLink ? $t('app.next') : $t('course.navItem.people.invite_modal.finish')}
           </Button>
         </div>
       </form>
     {:else if step === STEPS.STEP_2}
-      <p>You will now be taken to a payment page, once you've paid send a proof of payment to the course admin</p>
+      <p>{$t('course.navItem.landing_page.payment.instructions')}</p>
       <div class="mt-5 flex flex-row-reverse items-center">
         <a href={paymentLink} target="_blank" onclick={onClickPaymentLink} class="text-sm font-semibold"
-          >Go to payment</a
+          >{$t('course.navItem.landing_page.payment.go')}</a
         >
       </div>
     {/if}

@@ -71,13 +71,13 @@ const PARTICIPIO =
 
 const EN_INGLES = 'updated|changed|fixed|corrected|added|rewrote|rewritten|edited|replaced|removed|deleted';
 
-const VERBO_DE_CAMBIO = new RegExp(
+export const VERBO_DE_CAMBIO = new RegExp(
   `${ANTES}(?:${PRIMERA_PERSONA}|${IMPERSONAL}|${PARTICIPIO}|${EN_INGLES})${DESPUES}`,
   'giu'
 );
 
 /** Lo que nombra preguntas en general, sin decir cuáles. */
-const PALABRAS_DE_PREGUNTAS = new RegExp(
+export const PALABRAS_DE_PREGUNTAS = new RegExp(
   `${ANTES}(?:preguntas?|cuestionarios?|evaluaci[oó]n(?:es)?|ex[aá]men(?:es)?|quiz(?:zes)?|questions?)${DESPUES}`,
   'iu'
 );
@@ -85,7 +85,7 @@ const PALABRAS_DE_PREGUNTAS = new RegExp(
 /** Palabras que, hasta tres antes del verbo o de lo nombrado, lo niegan. «No sólo» no niega. */
 const NEGACION = /(?:^|\s)(?:no(?! s[oó]lo)|ni|nunca|jam[aá]s|tampoco|not|never|\p{L}+n[’']t)(?=\s|$)/iu;
 
-function negado(texto: string, hasta: number): boolean {
+export function negado(texto: string, hasta: number): boolean {
   return NEGACION.test(` ${palabrasAntes(texto, hasta, 3)}`);
 }
 
@@ -105,7 +105,7 @@ const OTRA_RONDA = new RegExp(
 );
 
 /** Lo que separa dos afirmaciones dentro de una frase. */
-const SEPARADOR = /;|\s+—\s+|,?\s+(?:pero|aunque|sin embargo|mientras que|en cambio|but|although|however)\s+/iu;
+export const SEPARADOR = /;|\s+—\s+|,?\s+(?:pero|aunque|sin embargo|mientras que|en cambio|but|although|however)\s+/iu;
 
 /** Los enlaces que escribe el modelo: `@[Título](lesson:S2.L3)`. */
 const ENLACE = /@\[([^\]]+)\]\([^)]*\)/g;
@@ -145,7 +145,7 @@ export function normalizar(texto: string): string {
  * El texto en frases. Los enlaces se cambian antes por una marca sin puntos ni
  * espacios, para que un título con puntos no parta la frase.
  */
-function frases(texto: string): { frases: string[]; enlaces: string[] } {
+export function frases(texto: string): { frases: string[]; enlaces: string[] } {
   const enlaces: string[] = [];
   const marcado = texto.replace(ENLACE, (_entero, titulo: string) => {
     enlaces.push(titulo.trim());
@@ -162,9 +162,9 @@ function frases(texto: string): { frases: string[]; enlaces: string[] } {
   };
 }
 
-const MARCA_DE_ENLACE = /⟦(\d+)⟧/g;
+export const MARCA_DE_ENLACE = /⟦(\d+)⟧/g;
 
-function esPregunta(frase: string): boolean {
+export function esPregunta(frase: string): boolean {
   return frase.startsWith('¿') || /\?\s*\p{P}*$/u.test(frase);
 }
 

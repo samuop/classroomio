@@ -18,10 +18,9 @@
   interface Props {
     courseId: string;
     exerciseId: string;
-    locale: string;
   }
 
-  let { courseId, exerciseId, locale }: Props = $props();
+  let { courseId, exerciseId }: Props = $props();
 
   interface PreguntaARevisar {
     exerciseId: string;
@@ -35,14 +34,13 @@
   $effect(() => {
     const curso = courseId;
     const ejercicio = exerciseId;
-    const idioma = locale;
     let vigente = true;
 
     preguntas = [];
 
     (async () => {
       try {
-        const respuesta = await classroomio.agent['questions-to-review'].$get({ query: { courseId: curso, locale: idioma } });
+        const respuesta = await classroomio.agent['questions-to-review'].$get({ query: { courseId: curso } });
         const resultado = (await respuesta.json()) as { success?: boolean; data?: { questions?: PreguntaARevisar[] } };
 
         if (!vigente || !resultado?.success) return;

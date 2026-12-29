@@ -2,7 +2,6 @@
   import { brandName } from '$lib/utils/branding';
   import { currentOrgBrand } from '$lib/utils/store/org';
   import OrgLogo from '$features/ui/org-logo.svelte';
-  import * as Select from '@cio/ui/base/select';
   import { Input } from '@cio/ui/base/input';
   import { DomainInput } from '@cio/ui/custom/domain-input';
   import * as Field from '@cio/ui/base/field';
@@ -12,15 +11,14 @@
   import { onboardingApi } from '$features/onboarding/api/onboarding.svelte';
   import { generateSitename } from '$lib/utils/functions/org';
   import { t } from '$lib/utils/functions/translations';
-  import { GOALS, ONBOARDING_STEPS, SOURCES, DROPDOWN_ITEMS } from '$features/onboarding/utils/constants';
+  import { GOALS, ONBOARDING_STEPS, SOURCES } from '$features/onboarding/utils/constants';
   import type { OnboardingField } from '$features/onboarding/utils/types';
   import { untrack } from 'svelte';
 
   let fields: OnboardingField = $state({
     fullname: '',
     orgName: '',
-    siteName: '',
-    locale: 'en'
+    siteName: ''
   });
   let isSiteNameTouched = $state(false);
 
@@ -156,21 +154,6 @@
                     {onboardingApi.errors.source}
                   </p>
                 {/if}
-              </div>
-
-              <!-- Language Picker -->
-              <div class="mt-10">
-                <span class="dark:text-white">{$t('content.toggle_label')}: </span>
-                <Select.Root type="single" bind:value={fields.locale}>
-                  <Select.Trigger class="w-full">
-                    <p>{DROPDOWN_ITEMS.find((item) => item.id === fields.locale)?.text}</p>
-                  </Select.Trigger>
-                  <Select.Content>
-                    {#each DROPDOWN_ITEMS as item}
-                      <Select.Item value={item.id}>{item.text}</Select.Item>
-                    {/each}
-                  </Select.Content>
-                </Select.Root>
               </div>
             </div>
           </div>

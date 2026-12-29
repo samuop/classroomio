@@ -2,6 +2,7 @@
 // This file contains all TypeScript types for the database
 // Naming convention: T prefix for types
 
+import type { IDIOMA } from '@cio/utils/constants';
 import * as schema from './schema';
 
 export type TUser = typeof schema.user.$inferSelect;
@@ -194,7 +195,15 @@ export type TNewCourseImportDraft = typeof schema.courseImportDraft.$inferInsert
 
 export type TCourseType = (typeof schema.courseType.enumValues)[number];
 
-export type TLocale = (typeof schema.locale.enumValues)[number];
+/**
+ * El único idioma que la aplicación escribe y lee. El tipo es un solo valor a
+ * propósito: pasar otro no compila. Ver `IDIOMA` en `@cio/utils/constants`.
+ *
+ * El enum de la base conserva los diez que traía el proyecto original porque
+ * sacarle valores a un enum de Postgres obliga a rehacer la columna, y no cambia
+ * nada: ninguna consulta usa los otros.
+ */
+export type TLocale = typeof IDIOMA;
 
 export type TPlan = (typeof schema.plan.enumValues)[number];
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { brandName } from '$lib/utils/branding';
+  import { t } from '$lib/utils/functions/translations';
   import { goto } from '$app/navigation';
   import { ROUTE } from '$lib/utils/constants/routes';
   import AuthUI from '$features/ui/auth-ui.svelte';
@@ -14,7 +16,7 @@
 </script>
 
 <svelte:head>
-  <title>Recuperar contraseña</title>
+  <title>{$t('page_titles.forgot')} - {brandName}</title>
 </svelte:head>
 
 <AuthUI handleSubmit={() => forgotApi.submit(fields)} showOnlyContent={true} showLogo={!forgotApi.success}>

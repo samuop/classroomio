@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/svelte';
+import { fireEvent, render, screen } from '@testing-library/svelte';
 import type { ComponentProps } from 'svelte';
 import { get } from 'svelte/store';
 
@@ -115,6 +115,59 @@ describe('los gestos del docente se ven como fichas', () => {
 
     expect(container.textContent).toContain('Armá un curso de caja para sucursales');
     expect(container.querySelector('[data-control]')).toBeNull();
+  });
+});
+
+/**
+ * Producción, 2026-12-18: pidieron diez preguntas, el asistente reescribió cinco
+ * lecciones ya corregidas y contestó sólo lo de las preguntas. El servidor manda
+ * las que no contó en `unreportedRewrites`.
+ */
+describe('las lecciones que reescribió y el mensaje no cuenta', () => {
+  const callada = (metadata: Record<string, unknown>) =>
+    ({
+      id: 'a4',
+      role: 'assistant',
+      parts: [{ type: 'step-start' }, { type: 'text', text: 'Agregué las 10 preguntas al cuestionario.' }],
+      metadata
+    }) as unknown as AiAssistantMessage;
+
+  it('se dicen, una por una, con cómo volver atrás', async () => {
+    const mensaje = callada({
+      unreportedRewrites: [
+        { id: 'leccion-1', title: 'Abrir la caja' },
+        { id: 'leccion-2', title: 'Cerrar la caja' }
+      ]
+    });
+    const ir = vi.fn();
+
+    dibujar(mensaje, [pedido, mensaje], { onMentionClick: ir });
+
+    const aviso = screen.getByRole('note');
+
+    expect(aviso).toHaveTextContent('También se reescribieron enteras 2 lecciones que ya tenían contenido');
+    expect(aviso).toHaveTextContent('la versión anterior está en el historial de la lección');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Cerrar la caja' }));
+    expect(ir).toHaveBeenCalledWith(expect.stringContaining('leccion-2'));
+  });
+
+  it('una sola, en singular', () => {
+    const mensaje = callada({ unreportedRewrites: [{ id: 'leccion-1', title: 'Abrir la caja' }] });
+
+    dibujar(mensaje, [pedido, mensaje]);
+
+    expect(screen.getByRole('note')).toHaveTextContent('También se reescribió entera una lección que ya tenía contenido');
+  });
+
+  it('si no hay ninguna, o llega algo que no es una lista, no se dibuja nada', () => {
+    const sinNada = callada({ unreportedRewrites: [] });
+    const roto = callada({ unreportedRewrites: 'Abrir la caja' });
+
+    dibujar(sinNada, [pedido, sinNada]);
+    dibujar(roto, [pedido, roto]);
+
+    expect(screen.queryByRole('note')).toBeNull();
   });
 });
 

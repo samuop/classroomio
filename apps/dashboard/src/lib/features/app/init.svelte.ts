@@ -8,7 +8,6 @@ import type { TUser } from '@cio/db/types';
 import { authClient } from '$lib/utils/services/auth/client';
 import { get } from 'svelte/store';
 import { goto } from '$app/navigation';
-import { handleLocaleChange } from '$lib/utils/functions/translations';
 import { isOrgStudent } from '$lib/utils/store/app';
 import { isPublicRoute } from '$lib/utils/functions/routes/isPublicRoute';
 import { logout } from '$lib/utils/functions/logout';
@@ -144,7 +143,6 @@ class AppInitApi extends BaseApi {
     }));
 
     profile.set(this.data.profile);
-    handleLocaleChange(this.data.profile.locale ?? 'en');
 
     this.setOrgStore(params);
   }

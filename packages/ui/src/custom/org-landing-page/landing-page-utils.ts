@@ -20,22 +20,22 @@ export function getCourseTypeLandingMeta(
 
   const known: Record<string, { label: string; icon: Component; iconClass?: string }> = {
     LIVE_CLASS: {
-      label: 'Live class',
+      label: 'Clase en vivo',
       icon: CircleDotIcon,
       iconClass: 'custom ui:size-3.5 ui:shrink-0 ui:text-red-700'
     },
     SELF_PACED: {
-      label: 'Self-paced',
+      label: 'A tu ritmo',
       icon: UserIcon,
       iconClass: 'custom ui:size-3.5 ui:shrink-0 ui:text-primary'
     },
     COMPLIANCE: {
-      label: 'Compliance',
+      label: 'Cumplimiento',
       icon: ShieldCheckIcon,
       iconClass: 'custom ui:size-3.5 ui:shrink-0 ui:text-emerald-700'
     },
     PUBLIC: {
-      label: 'Public',
+      label: 'Público',
       icon: GlobeIcon,
       iconClass: 'custom ui:size-3.5 ui:shrink-0 ui:text-primary'
     }

@@ -128,7 +128,7 @@
 </script>
 
 <svelte:head>
-  <title>Landing Page Editor - {brandName}</title>
+  <title>{$t('page_titles.landing_page_editor')} - {brandName}</title>
 </svelte:head>
 
 <div

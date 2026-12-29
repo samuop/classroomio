@@ -28,7 +28,7 @@
 
   $effect(() => {
     if (grade && grade > gradeMax) {
-      snackbar.error('grade cant be more than max value');
+      snackbar.error('snackbar.submissions.error.grade_max');
       grade = gradeMax;
     }
   });

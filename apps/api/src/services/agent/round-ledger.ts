@@ -46,6 +46,12 @@ export interface EntidadDelCambio {
 export interface CambioDeRonda {
   accion:
     | 'escribio'
+    /**
+     * Escribió entera una lección que YA tenía contenido. Aparte de `escribio`
+     * porque para la docente no es lo mismo: esto reemplazó algo suyo. Con las
+     * dos juntas, cinco lecciones pisadas se leían como cinco lecciones hechas.
+     */
+    | 'reescribio'
     | 'edito'
     | 'creo'
     | 'borro'
@@ -120,6 +126,27 @@ export function anotarCambio(
   }
 }
 
+/**
+ * Anota que una lección se escribió entera.
+ *
+ * Es una reescritura sólo si lo que había ANTES DE LA RONDA tenía algo: el
+ * rebote del escritor guarda la misma lección dos veces, y la segunda encuentra
+ * el contenido de la primera. Contarla como reescritura le avisaría a la docente
+ * de un reemplazo que no hubo.
+ */
+export function anotarEscritura(
+  registro: RegistroDeRonda,
+  leccion: { id: string; title: string },
+  yaTeniaContenido: boolean
+): void {
+  const previa = registro.cambios.find(
+    (c) => (c.accion === 'escribio' || c.accion === 'reescribio') && c.entidad?.id === leccion.id
+  );
+  const accion = previa?.accion ?? (yaTeniaContenido ? 'reescribio' : 'escribio');
+
+  anotarCambio(registro, accion, leccion.title, { entidad: { tipo: 'Lesson', id: leccion.id } });
+}
+
 /** Hasta cuántas reescrituras se nombran en un renglón; el resto se cuenta. */
 const REESCRITURAS_A_LA_VISTA = 5;
 
@@ -143,6 +170,7 @@ function detalleDePreguntas(preguntas: NonNullable<CambioDeRonda['preguntas']>):
 
 const COMO_SE_DICE: Record<CambioDeRonda['accion'], string> = {
   escribio: 'Escribió',
+  reescribio: 'Reescribió',
   edito: 'Editó',
   creo: 'Creó',
   borro: 'Borró',

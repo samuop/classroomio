@@ -1,4 +1,5 @@
 <script>
+  import { t } from '$lib/utils/functions/translations';
   import { page } from '$app/state';
   import { Button } from '@cio/ui/base/button';
   import SearchXIcon from '@lucide/svelte/icons/search-x';
@@ -13,12 +14,12 @@
 </script>
 
 <Empty
-  title={isOrg ? "Organization doesn't exist!" : 'Page not found'}
-  description="The page you are looking for doesn't exist or has been moved. Please go back to the homepage."
+  title={isOrg ? $t('error_pages.not_found.org') : $t('error_pages.not_found.title')}
+  description={$t('error_pages.not_found.description')}
   icon={SearchXIcon}
   variant="page"
   layout="full-page"
   showLogo={true}
 >
-  <Button onclick={handleClick}>Back to Safety</Button>
+  <Button onclick={handleClick}>{$t('error_pages.go_home')}</Button>
 </Empty>

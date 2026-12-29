@@ -182,6 +182,16 @@ vi.mock('@api/services/lesson/lesson', () => ({
   deleteLessonService: vi.fn()
 }));
 
+vi.mock('@api/services/lesson-language', async (original) => ({
+  ...(await original<typeof import('@api/services/lesson-language')>()),
+  upsertLessonLanguageService: vi.fn(async () => ({}))
+}));
+
+vi.mock('@cio/db/queries/lesson', async (original) => ({
+  ...(await original<typeof import('@cio/db/queries/lesson')>()),
+  updateLesson: vi.fn(async () => undefined)
+}));
+
 vi.mock('@api/services/exercise/exercise', () => ({
   createExercise: vi.fn(),
   getExercise: vi.fn(),
@@ -338,8 +348,12 @@ const RESPUESTA_FINAL = 'Revisé la estructura: el curso tiene una sección y un
 /** Lo que el proveedor recibió en cada paso, como texto, para buscar qué viajó. */
 let promptsRecibidos: string[] = [];
 
-/** Paso 1: llama a una herramienta sin argumentos (la estructura del curso). Paso 2: contesta. */
-function modeloDeDosPasos(herramienta = 'get_course_structure', textoFinal = RESPUESTA_FINAL) {
+/** Paso 1: llama a una herramienta (la estructura del curso, si no se dice otra). Paso 2: contesta. */
+function modeloDeDosPasos(
+  herramienta = 'get_course_structure',
+  textoFinal = RESPUESTA_FINAL,
+  argumentos: Record<string, unknown> = {}
+) {
   let paso = 0;
 
   return new MockLanguageModelV4({
@@ -351,7 +365,12 @@ function modeloDeDosPasos(herramienta = 'get_course_structure', textoFinal = RES
         paso === 1
           ? [
               { type: 'stream-start' as const, warnings: [] },
-              { type: 'tool-call' as const, toolCallId: 'llamada-1', toolName: herramienta, input: '{}' },
+              {
+                type: 'tool-call' as const,
+                toolCallId: 'llamada-1',
+                toolName: herramienta,
+                input: JSON.stringify(argumentos)
+              },
               { type: 'finish' as const, finishReason: { unified: 'tool-calls' as const, raw: 'tool_use' }, usage: uso(1000, 50) }
             ]
           : [
@@ -1597,6 +1616,63 @@ describe('el relato del modelo contra el registro de la ronda', () => {
     const { partes } = await leerPartes(await chat({ conversationId: conversacionNueva() }));
 
     expect(metadataDelCierre(partes)).not.toHaveProperty('unverifiedClaims');
+  });
+
+  /**
+   * Producción, 2026-12-18: una docente pidió diez preguntas, el asistente
+   * reescribió cinco lecciones que ella ya había corregido y contestó sólo lo de
+   * las preguntas.
+   */
+  describe('reescribir una lección', () => {
+    const ABIERTA = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const CORREGIDA = '<p>Lo que la docente ya corrigió.</p>';
+
+    const reescribe = (textoFinal: string) =>
+      modeloDeDosPasos('update_lesson_content', textoFinal, { lessonId: 'S1.L1', content: '<p>Otra cosa.</p>' }) as never;
+
+    beforeEach(() => {
+      vi.mocked(getLesson).mockImplementation(
+        async (id: string) =>
+          ({
+            id,
+            title: id === ABIERTA ? 'Cerrar la caja' : 'Abrir la caja',
+            lessonLanguages: [{ locale: 'es', content: id === ABIERTA ? '' : CORREGIDA }]
+          }) as never
+      );
+    });
+
+    it('sin contarlo, sale en el cierre con su nombre', async () => {
+      vi.mocked(createModel).mockImplementation(() => reescribe('Agregué las diez preguntas al cuestionario.'));
+
+      const { partes } = await leerPartes(await chat({ conversationId: conversacionNueva() }));
+
+      expect(metadataDelCierre(partes)).toMatchObject({
+        roundChanges: ['Reescribió «Abrir la caja»'],
+        unreportedRewrites: [{ id: ITEMS[0].id, title: 'Abrir la caja' }]
+      });
+    });
+
+    it('contándolo, el cierre no repite nada', async () => {
+      vi.mocked(createModel).mockImplementation(() => reescribe('Reescribí @[Abrir la caja](lesson:S1.L1), más breve.'));
+
+      const { partes } = await leerPartes(await chat({ conversationId: conversacionNueva() }));
+
+      expect(metadataDelCierre(partes)).toMatchObject({ roundChanges: ['Reescribió «Abrir la caja»'] });
+      expect(metadataDelCierre(partes)).not.toHaveProperty('unreportedRewrites');
+    });
+
+    it('con OTRA lección abierta y vacía no la pisa, y el modelo sabe cuál es «esta lección»', async () => {
+      vi.mocked(createModel).mockImplementation(() => reescribe('Listo.'));
+
+      const { partes } = await leerPartes(
+        await chat({ conversationId: conversacionNueva(), context: { lessonId: ABIERTA } })
+      );
+
+      expect(promptsRecibidos[0]).toContain('means THIS one, never the last lesson you worked on');
+      expect(promptsRecibidos[0]).toContain('It is EMPTY');
+      expect(promptsRecibidos[1]).toContain('This call would REPLACE');
+      expect(metadataDelCierre(partes)).toMatchObject({ roundChanges: [] });
+    });
   });
 });
 

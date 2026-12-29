@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import { onMount } from 'svelte';
   import { logout } from '$lib/utils/functions/logout';
 
@@ -8,5 +9,5 @@
 </script>
 
 <div class="flex min-h-screen w-full items-center justify-center">
-  <div>Logging you out...</div>
+  <div>{$t('common.logging_out')}</div>
 </div>

@@ -91,8 +91,8 @@
   {/if}
 {:else if hasSetupError && !isLoggedIn}
   <Empty
-    title="Something Went Wrong"
-    description="We encountered an unexpected error. Please reload the page or contact us for support."
+    title={$t('error_pages.unexpected.title')}
+    description={$t('error_pages.unexpected.description')}
     icon={FrownIcon}
     variant="page"
     layout="full-page"
@@ -100,8 +100,8 @@
   >
     <p class="my-2 text-red-500">{appInitApi.error}</p>
     <div class="flex gap-2">
-      <Button variant="secondary" onclick={() => window.location.reload()}>Reload Page</Button>
-      <Button variant="default" href="https://classroomio.com/contact">Contact Us</Button>
+      <Button variant="secondary" onclick={() => window.location.reload()}>{$t('error_pages.unexpected.reload')}</Button
+      >
     </div>
   </Empty>
 {:else}

@@ -19,7 +19,7 @@
 </script>
 
 <svelte:head>
-  <title>Settings - {brandName}</title>
+  <title>{$t('page_titles.settings')} - {brandName}</title>
 </svelte:head>
 
 <Page.Header isSticky>

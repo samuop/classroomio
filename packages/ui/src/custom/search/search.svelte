@@ -40,7 +40,7 @@
   <InputGroup.Input {placeholder} bind:value oninput={handleInput} />
   {#if value}
     <InputGroup.Addon align="inline-end">
-      <InputGroup.Button aria-label="Clear search" onclick={clearValue}>
+      <InputGroup.Button aria-label="Borrar la búsqueda" onclick={clearValue}>
         <XIcon />
       </InputGroup.Button>
     </InputGroup.Addon>

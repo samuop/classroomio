@@ -389,15 +389,14 @@ export async function upsertLessonCompletionService(lessonId: string, profileId:
 }
 
 /**
- * Gets lesson version history for a lesson and locale
+ * Gets lesson version history for a lesson
  * @param lessonId Lesson ID
- * @param locale Locale
  * @param endRange End range for pagination (0-indexed, inclusive)
  * @returns Array of lesson version history entries
  */
-export async function getLessonHistoryService(lessonId: string, locale: string, endRange: number) {
+export async function getLessonHistoryService(lessonId: string, endRange: number) {
   try {
-    return getLessonVersionHistory(lessonId, locale, endRange);
+    return getLessonVersionHistory(lessonId, endRange);
   } catch (error) {
     throw new AppError(
       error instanceof Error ? error.message : 'Failed to get lesson history',

@@ -1,3 +1,4 @@
+import { t } from '$lib/utils/functions/translations';
 import { DEFAULT_QUESTION_TYPE, QUESTION_TEMPLATE } from '$features/ui/question/constants';
 import type {
   AnswerData,
@@ -275,7 +276,7 @@ export function handleAddSection() {
     nextSectionId = sectionId;
     const nextSection: ExerciseSectionState = {
       id: sectionId,
-      title: `Section ${nextSectionDisplayNumber}`,
+      title: `${t.get('course.navItem.lessons.exercises.all_exercises.section.fallback_title')} ${nextSectionDisplayNumber}`,
       description: null,
       order: nextSectionOrder,
       colorTheme: 'blue',

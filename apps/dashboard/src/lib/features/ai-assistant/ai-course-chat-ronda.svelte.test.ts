@@ -84,7 +84,7 @@ vi.mock('$features/ai-assistant/api/ai-assistant.svelte', () => ({ aiAssistantAp
 vi.mock('$features/ai-assistant/api/sources.svelte', () => ({ sourcesApi: falso.sourcesApi }));
 vi.mock('$features/course/api', () => ({
   courseApi: { course: null, refreshCourse: vi.fn() },
-  lessonApi: { get: vi.fn(), currentLocale: 'es' }
+  lessonApi: { get: vi.fn() }
 }));
 vi.mock('$features/course/utils/exercise-page-utils', () => ({ refreshExercisePageData: vi.fn() }));
 
@@ -241,6 +241,23 @@ beforeEach(() => {
   falso.sourcesApi.sources = [{ id: 'src-1', fileName: 'Manual de caja.pdf' }];
   falso.sourcesApi.listSources.mockResolvedValue(undefined);
   falso.sourcesApi.reconcileSources.mockResolvedValue(null);
+});
+
+/**
+ * Producción, 2026-12-18: el botón decía «Redactar una lección» y mandaba «Draft
+ * a lesson». La lección volvió en inglés y hubo que pedirla de nuevo en español.
+ */
+describe('los atajos del chat vacío', () => {
+  it('mandan lo que dice el botón, y el pedido no lleva idioma', async () => {
+    responder(() => respuestaSse(sse(rondaCompleta('Listo.'))));
+
+    render(AiCourseChat);
+    await fireEvent.click(await screen.findByRole('button', { name: 'Redactar una lección' }));
+    await screen.findByText('Listo.');
+
+    expect(cuerpos[0].message).toMatchObject({ role: 'user', parts: [{ type: 'text', text: 'Redactar una lección' }] });
+    expect(cuerpos[0].context).not.toHaveProperty('locale');
+  });
 });
 
 describe('una ronda que termina bien', () => {

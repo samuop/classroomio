@@ -80,7 +80,7 @@
 {#if prev || next}
   <nav
     class={cn('ui:mt-12 ui:flex ui:flex-col ui:gap-3 ui:border-t ui:border-border ui:pt-6 ui:sm:flex-row', className)}
-    aria-label="Lesson navigation"
+    aria-label="Ir de una lección a otra"
   >
     {#if prev}
       {#if prevHref}

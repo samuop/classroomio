@@ -30,7 +30,8 @@ import { getCourseById, isCourseSlugTaken, updateCourseSlug } from '@cio/db/quer
 import { getLessonLanguagesByLessonIds } from '@cio/db/queries/lesson';
 import { getOrganizationById } from '@cio/db/queries/organization';
 import { getCourseTagsForOrganization } from '@cio/db/queries/tag';
-import type { TCourse, TCourseImportDraft, TLessonLanguage, TLocale, TOrganization } from '@db/types';
+import type { TCourse, TCourseImportDraft, TOrganization } from '@db/types';
+import { IDIOMA } from '@cio/utils/constants';
 import {
   type TCourseImportDraftCreate,
   type TCourseImportDraftCreateFromCourse,
@@ -228,25 +229,10 @@ async function getCourseRecord(orgId: string, courseId: string): Promise<TCourse
   return course;
 }
 
-function inferDraftLocale(languages: TLessonLanguage[]): TLocale {
-  const locale = languages[0]?.locale;
-  return (locale ?? 'en') as TLocale;
-}
-
 function getPrimaryLessonContent(
   lessonExternalId: string,
-  lessonLanguages: TCourseImportDraftPayload['lessonLanguages'],
-  preferredLocale: TLocale
+  lessonLanguages: TCourseImportDraftPayload['lessonLanguages']
 ) {
-  const localized = lessonLanguages.find(
-    (lessonLanguage) =>
-      lessonLanguage.lessonExternalId === lessonExternalId && lessonLanguage.locale === preferredLocale
-  );
-
-  if (localized) {
-    return localized.content;
-  }
-
   return lessonLanguages.find((lessonLanguage) => lessonLanguage.lessonExternalId === lessonExternalId)?.content;
 }
 
@@ -342,7 +328,6 @@ async function buildCourseStructureSnapshot(orgId: string, courseId: string): Pr
 
   const lessonIds = lessons.map((lesson) => lesson.id);
   const lessonLanguages = await getLessonLanguagesByLessonIds(lessonIds);
-  const fallbackLocale = inferDraftLocale(lessonLanguages);
   const warnings: TCourseImportDraftPayload['warnings'] = [];
   const normalizedSections = [...sections]
     .sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0))
@@ -394,7 +379,7 @@ async function buildCourseStructureSnapshot(orgId: string, courseId: string): Pr
       const validLocalized = localized
         .map((lessonLanguage) => ({
           lessonExternalId: lesson.id,
-          locale: lessonLanguage.locale as TLocale,
+          locale: IDIOMA,
           content: lessonLanguage.content?.trim() ?? ''
         }))
         .filter((lessonLanguage) => lessonLanguage.content.length > 0);
@@ -416,7 +401,7 @@ async function buildCourseStructureSnapshot(orgId: string, courseId: string): Pr
     if (lesson.note?.trim()) {
       normalizedLessonLanguages.push({
         lessonExternalId: lesson.id,
-        locale: fallbackLocale,
+        locale: IDIOMA,
         content: lesson.note
       });
       warnings.push(
@@ -444,7 +429,7 @@ async function buildCourseStructureSnapshot(orgId: string, courseId: string): Pr
       title: course.title,
       description: course.description,
       type: course.type,
-      locale: fallbackLocale,
+      locale: IDIOMA,
       metadata: course.metadata,
       compliance: course.compliance ?? undefined
     },
@@ -740,7 +725,7 @@ export async function publishCourseImportDraftService(
       const createdLesson = await createLesson(courseId, {
         courseId,
         title: lesson.title,
-        note: getPrimaryLessonContent(lesson.externalId, draft.lessonLanguages, draft.course.locale as TLocale),
+        note: getPrimaryLessonContent(lesson.externalId, draft.lessonLanguages),
         sectionId,
         order: lesson.order,
         isUnlocked: lesson.isUnlocked,
@@ -756,10 +741,7 @@ export async function publishCourseImportDraftService(
         throw new AppError('Referenced lesson was not created', ErrorCodes.VALIDATION_ERROR, 400);
       }
 
-      await upsertLessonLanguageService(lessonId, {
-        locale: lessonLanguage.locale as TLocale,
-        content: lessonLanguage.content
-      });
+      await upsertLessonLanguageService(lessonId, { content: lessonLanguage.content });
     }
 
     let createdExercises = 0;
@@ -829,7 +811,6 @@ export async function publishCourseImportDraftToExistingCourseService(
     const courseType = overrides.type ?? draft.course.type;
     const courseMetadata = overrides.metadata ?? draft.course.metadata;
     const courseCompliance = overrides.compliance ?? draft.course.compliance;
-    const preferredLocale = draft.course.locale as TLocale;
     const bannerImageUrl = resolvePublishBannerImage(overrides);
 
     await updateCourse(course.id, {
@@ -886,7 +867,7 @@ export async function publishCourseImportDraftToExistingCourseService(
         throw new AppError(`Lesson "${lesson.title}" references an unknown section`, ErrorCodes.VALIDATION_ERROR, 400);
       }
 
-      const note = getPrimaryLessonContent(lesson.externalId, draft.lessonLanguages, preferredLocale);
+      const note = getPrimaryLessonContent(lesson.externalId, draft.lessonLanguages);
 
       if (existingLessonIds.has(lesson.externalId)) {
         const updatedLesson = await updateLessonService(lesson.externalId, {
@@ -932,17 +913,14 @@ export async function publishCourseImportDraftToExistingCourseService(
 
       const languageKey = `${lessonId}:${lessonLanguage.locale}`;
       if (existingLessonLanguageMap.has(languageKey)) {
-        await updateLessonLanguageService(lessonId, lessonLanguage.locale as TLocale, {
+        await updateLessonLanguageService(lessonId, IDIOMA, {
           content: lessonLanguage.content
         });
         updatedLessonLanguages += 1;
         continue;
       }
 
-      await upsertLessonLanguageService(lessonId, {
-        locale: lessonLanguage.locale as TLocale,
-        content: lessonLanguage.content
-      });
+      await upsertLessonLanguageService(lessonId, { content: lessonLanguage.content });
       createdLessonLanguages += 1;
     }
 
@@ -1012,7 +990,7 @@ export async function publishCourseImportDraftToExistingCourseService(
           continue;
         }
 
-        await deleteLessonLanguageService(lessonId, lessonLanguage.locale as TLocale);
+        await deleteLessonLanguageService(lessonId, IDIOMA);
         deletedLessonLanguages += 1;
       }
 

@@ -45,7 +45,7 @@
   </Button>
   <Button
     variant="ghost"
-    title="Remove Link"
+    title="Quitar el enlace"
     size="icon"
     onclick={() => editor.chain().focus().extendMarkRange('link').unsetLink().run()}
   >

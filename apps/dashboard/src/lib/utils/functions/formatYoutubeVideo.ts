@@ -1,3 +1,4 @@
+import { t } from '$lib/utils/functions/translations';
 import { lessonApi } from '$features/course/api';
 import type { LessonMediaRef } from '@cio/utils/functions/lesson-media-id';
 import { snackbar } from '$features/ui/snackbar/store';
@@ -20,7 +21,7 @@ export function formatYoutubeVideo(url: string, errors: Record<string, string>) 
   // https://www.youtube.com/watch?v=qajK1J1neAM
   const splitedUrl = url.split('watch');
   if (splitedUrl.length !== 2) {
-    errors.video = 'Not a valid youtube link';
+    errors.video = t.get('validations.generic.youtube_link');
     return;
   }
 
@@ -60,10 +61,10 @@ export function getVideoUrls(urls = '') {
 export async function copyToClipboard(text: string) {
   try {
     await navigator.clipboard.writeText(text);
-    snackbar.success('Copied to clipboard');
+    snackbar.success('snackbar.people.success.copied');
   } catch (err) {
     console.error('Failed to copy:', err);
-    snackbar.error('Failed to copy');
+    snackbar.error('snackbar.generic.copy_failed');
   }
 }
 

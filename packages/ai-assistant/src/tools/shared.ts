@@ -17,8 +17,7 @@ export const getLessonContentSchema = {
     'Get the HTML content of a specific lesson. Use this to read existing lesson text before updating it or to understand the writing style.',
   parameters: z.object({
     courseId: z.string().describe('The course ID'),
-    lessonId: z.string().describe('The lesson ID to read'),
-    locale: z.string().default('en').describe('The locale to read content in')
+    lessonId: z.string().describe('The lesson ID to read')
   })
 };
 

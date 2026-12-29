@@ -1,6 +1,7 @@
 import { AppError, ErrorCodes } from '@api/utils/errors';
 import { sanitizeOptionalHtml } from '@api/utils/sanitize-html';
 import type { TLessonLanguage, TLocale, TNewLessonLanguage } from '@db/types';
+import { IDIOMA } from '@cio/utils/constants';
 import {
   deleteLessonLanguage,
   getLessonLanguageByLessonIdAndLocale,
@@ -74,7 +75,7 @@ export async function upsertLessonLanguageService(
 
     // Leido ANTES de escribir: una vez hecho el upsert la version anterior ya no
     // existe en ningun lado, y es justo la que alguien va a querer de vuelta.
-    const previous = await getLessonLanguageByLessonIdAndLocale(lessonId, (data.locale ?? 'en') as TLocale);
+    const previous = await getLessonLanguageByLessonIdAndLocale(lessonId, IDIOMA);
     const contenido = sanitizeOptionalHtml(data.content);
 
     // Otro guardó esta lección desde que el editor la cargó: no se pisa en
@@ -103,7 +104,7 @@ export async function upsertLessonLanguageService(
     reindexLessonLanguageInBackground({
       lessonId,
       courseId: lesson.courseId,
-      locale: (language.locale ?? 'en') as TLocale,
+      locale: IDIOMA,
       content: language.content
     });
 

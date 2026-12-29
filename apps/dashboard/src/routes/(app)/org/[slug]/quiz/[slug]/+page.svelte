@@ -237,7 +237,7 @@
 </script>
 
 <svelte:head>
-  <title>Quiz</title>
+  <title>{$t('page_titles.quizzes')}</title>
 </svelte:head>
 
 <DeleteModal onDelete={deleteQuestion} />

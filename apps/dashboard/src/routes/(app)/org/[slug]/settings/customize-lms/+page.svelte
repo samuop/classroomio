@@ -19,7 +19,7 @@
 </script>
 
 <svelte:head>
-  <title>Customize LMS - {brandName}</title>
+  <title>{$t('page_titles.customize_lms')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="w-full md:max-w-4xl lg:mx-auto">

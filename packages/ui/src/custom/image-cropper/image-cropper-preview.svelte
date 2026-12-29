@@ -17,7 +17,7 @@
     <Avatar.Image src={previewState.rootState.src} />
     <Avatar.Fallback>
       <UploadIcon class="ui:size-4" />
-      <span class="ui:sr-only">Upload image</span>
+      <span class="ui:sr-only">Subir imagen</span>
     </Avatar.Fallback>
   </Avatar.Root>
 {/if}

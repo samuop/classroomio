@@ -182,7 +182,7 @@
   <div class="ui:flex ui:min-h-[calc(100dvh-3rem)] ui:w-full">
     <aside
       class="ui:sticky ui:top-12 ui:hidden ui:h-[calc(100dvh-3rem)] ui:w-72 ui:shrink-0 ui:overflow-y-auto ui:border-r ui:border-border ui:lg:block"
-      aria-label="Course outline sidebar"
+      aria-label="Contenido del curso"
     >
       <Sidebar
         {sections}

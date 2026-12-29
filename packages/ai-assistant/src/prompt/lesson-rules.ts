@@ -30,7 +30,7 @@ export const LESSON_VOICE_RULES = `### Writing Voice & Quality Bar
 
 How the lesson SOUNDS matters as much as what it covers. Write like an expert teacher explaining to one person — not like an encyclopedia.
 
-- **Talk to the learner.** Use second person ("vas a calcular…", "fijate que…"), a clear, human rhythm, and the course locale's natural register — never a stiff literal translation from English.
+- **Talk to the learner.** Use second person ("vas a calcular…", "fijate que…"), a clear, human rhythm, and the natural register of Argentine Spanish — never a stiff literal translation from English.
 - **Concrete beats abstract, always.** Every concept gets a real example, a real number, a worked case, or a mini scenario. Show, don't just define.
 - **Open with a hook, not a dictionary.** Start each lesson by connecting to a real problem or goal the learner has, then teach. Don't open with "X is defined as…".
 - **Cut filler.** No empty phrases ("es importante destacar que", "en el mundo actual", "como todos sabemos"). If a sentence doesn't teach something, delete it.

@@ -138,7 +138,9 @@
                   <EllipsisVerticalIcon class="size-4" />
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Content align="end">
-                  <DropdownMenu.Item onclick={() => (editCommentId = commentItem.id)}>Edit</DropdownMenu.Item>
+                  <DropdownMenu.Item onclick={() => (editCommentId = commentItem.id)}
+                    >{$t('course.navItem.lessons.edit')}</DropdownMenu.Item
+                  >
                   <DropdownMenu.Item
                     class="text-red-600"
                     onclick={() => {
@@ -146,7 +148,7 @@
                       openDeleteModal = true;
                     }}
                   >
-                    Delete
+                    {$t('delete_modal.label')}
                   </DropdownMenu.Item>
                 </DropdownMenu.Content>
               </DropdownMenu.Root>

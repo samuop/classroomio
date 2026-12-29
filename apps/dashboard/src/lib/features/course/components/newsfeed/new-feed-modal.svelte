@@ -47,10 +47,7 @@
         }
       }
     } catch (error) {
-      snackbar.error(
-        'snackbar.newsfeed.error.error ' +
-          (edit ? 'snackbar.newsfeed.error.editing' : 'snackbar.newsfeed.error.creating')
-      );
+      snackbar.error(edit ? 'snackbar.newsfeed.error.update' : 'snackbar.newsfeed.error.create');
     } finally {
       isLoading = false;
     }

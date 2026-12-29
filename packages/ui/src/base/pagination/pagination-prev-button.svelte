@@ -14,12 +14,12 @@
 
 {#snippet Fallback()}
   <ChevronLeftIcon class="ui:size-4" />
-  <span>Previous</span>
+  <span>Anterior</span>
 {/snippet}
 
 <PaginationPrimitive.PrevButton
   bind:ref
-  aria-label="Go to previous page"
+  aria-label="Ir a la página anterior"
   class={cn(
     buttonVariants({
       size: 'default',

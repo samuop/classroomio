@@ -19,5 +19,5 @@
   {...restProps}
 >
   <EllipsisIcon class="ui:size-4" />
-  <span class="sr-only">More</span>
+  <span class="sr-only">Más</span>
 </span>

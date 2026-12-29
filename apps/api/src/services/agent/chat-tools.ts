@@ -23,7 +23,7 @@ import { lasEscribioLaDocente } from '@api/services/agent/plan-vivo';
 import { avisoDeReglasDescartadas, reglasQueDijoLaDocente } from '@api/services/agent/reglas-del-plan';
 import { listCourseSources } from '@cio/db/queries/agent/chat-document';
 import { incrustarTextos, semanticSearchCourse, semanticSearchDocument } from '@api/services/agent/embeddings';
-import type { TLocale } from '@cio/db/types';
+import { IDIOMA } from '@cio/utils/constants';
 import type { TCourseLandingPageUpdate } from '@cio/utils/validation/course';
 import {
   listCourseSections,
@@ -127,7 +127,7 @@ import {
 } from '@api/services/agent/step-budget';
 import { buscarEnLeccionesConResto } from '@api/services/agent/lesson-search';
 import { frasesFueraDelPlan, ubicarFrases, type FraseUbicada } from '@api/services/agent/ubicar-frases';
-import { anotarCambio, registroVacio, type RegistroDeRonda } from '@api/services/agent/round-ledger';
+import { anotarCambio, anotarEscritura, registroVacio, type RegistroDeRonda } from '@api/services/agent/round-ledger';
 import { cambiosDePreguntas, resumenDeAgregadas } from '@api/services/agent/resumen-de-preguntas';
 import {
   calcularImpacto,
@@ -277,7 +277,7 @@ function escapeHtmlAttribute(value: string): string {
 }
 
 /**
- * El cuerpo que esta lección tiene guardado AHORA en ese idioma, o vacío.
+ * El cuerpo que esta lección tiene guardado AHORA, o vacío.
  *
  * Sin `catch`, a propósito. Tenía uno que devolvía vacío ante cualquier falla,
  * y con `antes` vacío la guardia de conservación no hace nada: una caída
@@ -291,12 +291,12 @@ function escapeHtmlAttribute(value: string): string {
  * conservar es la PRIMERA versión recién guardada, no la de antes del escritor
  * (ver el test del rebote en `conservacion-al-escribir.test.ts`).
  */
-async function contenidoGuardado(lessonId: string, locale: string): Promise<string> {
+async function contenidoGuardado(lessonId: string): Promise<string> {
   const actual = (await getLesson(lessonId)) as {
     lessonLanguages?: Array<{ locale: string; content: string | null }>;
   } | null;
 
-  return actual?.lessonLanguages?.find((ll) => ll.locale === locale)?.content ?? '';
+  return actual?.lessonLanguages?.find((ll) => ll.locale === IDIOMA)?.content ?? '';
 }
 
 /**
@@ -319,13 +319,13 @@ async function contenidoGuardado(lessonId: string, locale: string): Promise<stri
  * ignora los `data-block-id` justamente por esto — ver `hashDeContenido` en
  * `plan-de-cambios.ts`.
  */
-async function asegurarIdsDeBloque(lessonId: string, locale: string, contenido: string): Promise<string> {
+async function asegurarIdsDeBloque(lessonId: string, contenido: string): Promise<string> {
   const conIds = asignarIdsDeBloque(contenido);
 
   if (conIds === contenido) return contenido;
 
   try {
-    await upsertLessonLanguageService(lessonId, { locale: locale as 'en', content: conIds });
+    await upsertLessonLanguageService(lessonId, { locale: IDIOMA, content: conIds });
   } catch (error) {
     // Una LECTURA no puede fallar porque el estampado no se pudo guardar. Y se
     // devuelve el contenido viejo a propósito: entregar ids que no están en la
@@ -418,7 +418,6 @@ async function tokensDeLaLeccion(params: {
 async function writeLessonBody(params: {
   lessonId: string;
   lessonTitle: string;
-  locale: string;
   content: string;
   /** Sólo una construcción completa pide una ilustración — ver `buildAgentTools`. */
   isBuilding?: boolean;
@@ -451,6 +450,8 @@ async function writeLessonBody(params: {
   avisosDeFundamento?: RegistroDeAvisos;
 }): Promise<{
   normalizedContent: string;
+  /** Si pisó un texto que la lección ya tenía. */
+  reemplazo: boolean;
   svgWarnings: string[];
   mathWarnings: string[];
   visualWarnings: string[];
@@ -466,6 +467,7 @@ async function writeLessonBody(params: {
   tokenWarnings: HallazgoDeToken[];
 }> {
   const normalizedContent = normalizarCuerpo(params.content, params.lessonTitle);
+  const antes = await contenidoGuardado(params.lessonId);
 
   /**
    * La guardia de conservación, en el ÚNICO punto que guarda un cuerpo entero.
@@ -476,7 +478,7 @@ async function writeLessonBody(params: {
    */
   negarPerdidaEstructural({
     alcance: 'lesson',
-    antes: await contenidoGuardado(params.lessonId, params.locale),
+    antes,
     despues: normalizedContent,
     // Una escritura de cuerpo entero nunca es un borrado declarado: para vaciar
     // una lección está `delete_lesson`, y para sacar un bloque, un reemplazo
@@ -484,16 +486,15 @@ async function writeLessonBody(params: {
     esBorrado: false
   });
 
-  await upsertLessonLanguageService(params.lessonId, {
-    locale: params.locale as 'en',
-    content: normalizedContent
-  });
+  await upsertLessonLanguageService(params.lessonId, { locale: IDIOMA, content: normalizedContent });
+
+  const reemplazo = textoDeLeccion(antes).length > 0;
 
   // Anotado DESPUÉS de guardar, nunca antes: el registro dice lo que pasó, no
   // lo que se intentó. Si el guardado falla, esto no se ejecuta y la ronda no
   // reclama un cambio que no existe.
   if (params.registro) {
-    anotarCambio(params.registro, 'escribio', params.lessonTitle, { entidad: { tipo: 'Lesson', id: params.lessonId } });
+    anotarEscritura(params.registro, { id: params.lessonId, title: params.lessonTitle }, reemplazo);
   }
 
   // El chequeo de fundamento sale a la red, así que arranca ANTES de las
@@ -641,6 +642,7 @@ async function writeLessonBody(params: {
 
   return {
     normalizedContent,
+    reemplazo,
     svgWarnings,
     mathWarnings: validateLessonMath(normalizedContent),
     // Sólo durante una construcción: un docente que edita una lección a mano
@@ -673,6 +675,24 @@ async function writeLessonBody(params: {
  */
 const NOTA_DATOS_PARA_LA_DOCENTE =
   'Some names or numbers could not be matched to the sources; they are listed in the lesson report for the teacher to review. Do not edit the lesson for this — move on.';
+
+/**
+ * Lo que tiene que saber quien acaba de pisar una lección que ya estaba escrita.
+ *
+ * En producción (2026-12-18) el asistente reescribió cinco lecciones para poder
+ * armar un cuestionario, y en la respuesta sólo contó las diez preguntas. Si aun
+ * así no lo dice, lo dice el panel: ver `reescriturasSinDecir`.
+ */
+function avisoDeReemplazo(reemplazo: boolean): Record<string, unknown> {
+  if (!reemplazo) return {};
+
+  return {
+    replacedExistingContent: true,
+    tellTheTeacher:
+      'This lesson already had content and you have just REPLACED all of it. Say so in your reply, naming the ' +
+      'lesson, even if the teacher asked for something else.'
+  };
+}
 
 /** The `note` that goes with whatever came back broken, or nothing. */
 function contentWarningFields(warnings: {
@@ -1147,15 +1167,8 @@ export function buildAgentTools(
      * construir. Ver `plan-antes-de-publicar.ts`.
      */
     progresoDelPlan?: () => PlanProgress | undefined;
-    /**
-     * El idioma del curso, resuelto por la ronda.
-     *
-     * Se pasa en vez de dejarlo en los argumentos con default `'en'`, que es la
-     * trampa que ya cobró una corrida entera: un curso en español buscado con
-     * locale `en` no encuentra su propio contenido y el resultado vacío se lee
-     * como "eso no está en el curso".
-     */
-    locale?: string;
+    /** La lección que la docente tiene abierta en la pantalla. Ver `confirmarQueLeccionEs`. */
+    leccionAbierta?: string;
     /**
      * Las lecciones que la orden de trabajo de esta ronda manda editar.
      *
@@ -1206,7 +1219,8 @@ export function buildAgentTools(
   const escribirLeccion = _options?.escribirLeccion;
   const escribirPreguntas = _options?.escribirPreguntas;
   const analizarCambios = _options?.analizarCambios;
-  const locale = _options?.locale ?? 'en';
+  const leccionAbierta = _options?.leccionAbierta;
+  const locale = IDIOMA;
   // Sin registro provisto, se anota en uno propio que nadie lee: asi las
   // llamadas a `anotarCambio` no tienen que preguntar si existe.
   const registro = _options?.registro ?? registroVacio();
@@ -1281,6 +1295,42 @@ export function buildAgentTools(
       );
     }
   }
+
+  /** Las lecciones sobre las que ya se preguntó en esta ronda. Ver `confirmarQueLeccionEs`. */
+  const reescriturasConsultadas = new Set<string>();
+
+  /**
+   * «Esta lección» es la que la docente tiene abierta.
+   *
+   * Con una lección recién creada y vacía en pantalla, el modelo entiende «esta
+   * lección» como la última que escribió ÉL, y le pisa el contenido. Medido el
+   * 2026-12-28, repitiendo la sesión de una docente: de cuatro lecciones nuevas,
+   * dos terminaron escritas encima de la anterior y la abierta quedó vacía —
+   * aunque el contexto de la ronda dice cuál está abierta y que está vacía.
+   *
+   * Se niega UNA vez por lección, y antes de pagar el escritor: si de verdad le
+   * pidieron reescribir la otra, repetir la llamada alcanza. No corre al construir
+   * un plan ni sobre lo que el plan manda tocar: ahí la orden no es «esta».
+   */
+  async function confirmarQueLeccionEs(leccion: { id: string; title: string }): Promise<void> {
+    if (!leccionAbierta || leccion.id === leccionAbierta || isBuilding) return;
+    if (accionPorLeccion?.has(leccion.id) || reescriturasConsultadas.has(leccion.id)) return;
+    if (textoDeLeccion(await contenidoGuardado(leccion.id)).length === 0) return;
+
+    const abierta = await getLesson(leccionAbierta);
+
+    if (textoDeLeccion(abierta.lessonLanguages?.find((ll) => ll.locale === IDIOMA)?.content ?? '').length > 0) return;
+
+    reescriturasConsultadas.add(leccion.id);
+
+    throw new Error(
+      `Nothing was written. The teacher has "${abierta.title}" (${await manijas.manijaDe(abierta.id)}) open and it is ` +
+        `EMPTY: "this lesson" means that one. This call would REPLACE "${leccion.title}", which already has content. ` +
+        `If she is asking for the open lesson, call this again with its lessonId. Only if her message names ` +
+        `"${leccion.title}" and asks to rewrite it, repeat this same call.`
+    );
+  }
+
   /**
    * Lecciones que ya se rechequearon por orden de trabajo en esta ronda.
    *
@@ -2007,7 +2057,7 @@ export function buildAgentTools(
   async function textosParaEvidencia(
     objetivo: readonly LeccionObjetivo[]
   ): Promise<{ textos: string[]; lecciones: LeccionObjetivo[] }> {
-    const contenidos = await getCourseLessonContents(courseId, locale as TLocale);
+    const contenidos = await getCourseLessonContents(courseId, locale);
     const ids = new Set(objetivo.map((leccion) => leccion.id));
     const elegidas = ids.size > 0 ? contenidos.filter((fila) => ids.has(fila.id)) : contenidos;
 
@@ -2345,7 +2395,7 @@ export function buildAgentTools(
       inputSchema: searchLessonsParam,
       execute: async (args) => {
         return executeAgentTool('search_lessons', { orgId, userId, courseId, args }, async () => {
-          const lecciones = await getCourseLessonContents(courseId, locale as TLocale);
+          const lecciones = await getCourseLessonContents(courseId, locale);
           const { coincidencias: literal, sinMostrar } = buscarEnLeccionesConResto({
             lecciones: lecciones.map((l) => ({
               id: l.id,
@@ -2382,7 +2432,7 @@ export function buildAgentTools(
           const semantico = await semanticSearchCourse({
             courseId,
             query: args.query,
-            locale: locale as TLocale,
+            locale,
             limit: 6
           }).catch((error) => {
             console.warn('[search_lessons] la búsqueda semántica falló, se devuelve sólo el literal:', error);
@@ -2429,7 +2479,7 @@ export function buildAgentTools(
       execute: async (args) => {
         return executeAgentTool('find_statements_in_course', { orgId, userId, courseId, args }, async () => {
           const [contenidos, mapa] = await Promise.all([
-            getCourseLessonContents(courseId, locale as TLocale),
+            getCourseLessonContents(courseId, locale),
             manijas.mapa()
           ]);
           const ubicadas = await ubicarFrases({
@@ -2501,7 +2551,7 @@ export function buildAgentTools(
           // lectura, y recién entonces se listan sus bloques: si no, el diagrama
           // que el modelo tiene que corregir no aparece en la lista y no hay
           // forma de nombrarlo. Ver `asegurarIdsDeBloque`.
-          const content = guardado ? await asegurarIdsDeBloque(lessonId, locale, guardado) : null;
+          const content = guardado ? await asegurarIdsDeBloque(lessonId, guardado) : null;
           // The ids are already in the HTML above; listing them separately saves
           // the model from parsing them out, and is cheap — id plus a short
           // preview, not the block bodies again.
@@ -2564,7 +2614,7 @@ export function buildAgentTools(
 
             usados += texto.length;
 
-            lessons.push({ id, title: item.title, text: texto || '(This lesson has no content in this locale yet.)' });
+            lessons.push({ id, title: item.title, text: texto || '(This lesson has no content yet.)' });
           }
 
           return {
@@ -2754,7 +2804,6 @@ export function buildAgentTools(
                   registro,
                   lessonId: leccion.id,
                   lessonTitle: leccion.title,
-                  locale,
                   content: args.content,
                   isBuilding,
                   verificarFundamento,
@@ -2775,6 +2824,7 @@ export function buildAgentTools(
                 ? {
                     contentWritten: true,
                     contentLength: written.normalizedContent.length,
+                    ...avisoDeReemplazo(written.reemplazo),
                     ...contentWarningFields(written)
                   }
                 : {
@@ -2793,7 +2843,6 @@ export function buildAgentTools(
             registro,
             lessonId: leccion.id,
             lessonTitle: leccion.title,
-            locale,
             content: args.content,
             isBuilding,
             verificarFundamento,
@@ -2838,6 +2887,7 @@ export function buildAgentTools(
             // esta reescritura no se va a guardar, así que tampoco se paga.
             negarReescrituraBajoOrden(lessonId, 'write_lesson');
             const existente = await getLesson(lessonId);
+            await confirmarQueLeccionEs(existente);
             leccion = { id: lessonId, title: existente.title, order: existente.order, reused: false };
           } else if (args.sectionId && args.title && args.order !== undefined) {
             const encontrada = await crearOReusarLeccion({
@@ -2941,7 +2991,6 @@ export function buildAgentTools(
               registro: extra.parche ? undefined : registro,
               lessonId: leccion.id,
               lessonTitle: leccion.title,
-              locale,
               content: contenido,
               // El escritor es un paso de construcción por naturaleza, en cualquier
               // fase: el texto no lo dictó el docente, lo redactó un modelo a
@@ -2983,6 +3032,10 @@ export function buildAgentTools(
                 'delete it first with replace_lesson_block (its blockId, html: "") and then call write_lesson again.'
             );
           }
+
+          // El de la PRIMERA vez que se guardó: en el rebote y en el parche, lo que
+          // hay es lo que esta misma llamada acaba de escribir.
+          const { reemplazo } = written;
 
           /**
            * El rebote por AVISOS DEL JUEZ: vuelve el escritor, UNA vez, y su
@@ -3178,6 +3231,7 @@ export function buildAgentTools(
             locale,
             ...(leccion.reused ? { reused: true } : {}),
             contentWritten: true,
+            ...avisoDeReemplazo(reemplazo),
             contentLength: written.normalizedContent.length,
             sourcesUsed: escrito.fuentesUsadas,
             ...(escrito.fuentesNoEncontradas.length > 0 ? { sourcesNotFound: escrito.fuentesNoEncontradas } : {}),
@@ -3234,7 +3288,7 @@ export function buildAgentTools(
 
     update_lesson_content: tool({
       description:
-        'Update the text content of a lesson in this course. Replaces full lesson HTML for the given locale. For lesson HTML, put only the lesson body in the content. Do not include the lesson title. Do not use h1 or h2 anywhere in lesson HTML. Start headings at h3 because that is the highest heading level allowed in lesson content. To write or rewrite a whole lesson from the course material, use write_lesson instead: it writes against the sources and its result is checked against them. Use this tool for text the teacher dictated or pasted, or when write_lesson has failed twice.',
+        'Update the text content of a lesson in this course. Replaces full lesson HTML. For lesson HTML, put only the lesson body in the content. Do not include the lesson title. Do not use h1 or h2 anywhere in lesson HTML. Start headings at h3 because that is the highest heading level allowed in lesson content. To write or rewrite a whole lesson from the course material, use write_lesson instead: it writes against the sources and its result is checked against them. Use this tool for text the teacher dictated or pasted, or when write_lesson has failed twice.',
       inputSchema: updateContentParam,
       execute: async (args) => {
         return executeAgentTool('update_lesson_content', { orgId, userId, courseId, args }, async () => {
@@ -3242,12 +3296,12 @@ export function buildAgentTools(
           await verifyLessonBelongsToCourse(lessonId, courseId);
           negarReescrituraBajoOrden(lessonId, 'update_lesson_content');
           const lesson = await getLesson(lessonId);
+          await confirmarQueLeccionEs(lesson);
 
           const written = await writeLessonBody({
             registro,
             lessonId,
             lessonTitle: lesson.title,
-            locale,
             content: args.content,
             isBuilding,
             verificarFundamento,
@@ -3266,6 +3320,7 @@ export function buildAgentTools(
             locale,
             contentLength: written.normalizedContent.length,
             updated: true,
+            ...avisoDeReemplazo(written.reemplazo),
             ...contentWarningFields(written)
           };
         });
@@ -3309,7 +3364,7 @@ export function buildAgentTools(
 
           if (!current) {
             throw new Error(
-              `This lesson has no content in locale "${locale}" yet. Use write_lesson to write the initial content.`
+              'This lesson has no content yet. Use write_lesson to write the initial content.'
             );
           }
 
@@ -3362,7 +3417,7 @@ export function buildAgentTools(
           const updated = asignarIdsDeBloque(quitarDiagramasDuplicados(empalmado, lesson.title));
 
           await upsertLessonLanguageService(lessonId, {
-            locale: locale as 'en',
+            locale,
             content: updated
           });
 
@@ -3436,7 +3491,7 @@ export function buildAgentTools(
 
           if (!current) {
             throw new Error(
-              `This lesson has no content in locale "${locale}" yet. Use write_lesson to write the initial content instead of edit_lesson_content.`
+              'This lesson has no content yet. Use write_lesson to write the initial content instead of edit_lesson_content.'
             );
           }
 
@@ -3494,7 +3549,7 @@ export function buildAgentTools(
           const updated = asignarIdsDeBloque(quitarDiagramasDuplicados(reemplazado, lesson.title));
 
           await upsertLessonLanguageService(lessonId, {
-            locale: locale as 'en',
+            locale,
             content: updated
           });
 
@@ -3894,7 +3949,7 @@ export function buildAgentTools(
            * inventadas que la evidencia después descarta: el mismo resultado,
            * pagando la llamada.
            */
-          const contenidos = await getCourseLessonContents(courseId, locale as TLocale);
+          const contenidos = await getCourseLessonContents(courseId, locale);
           const porId = new Map(contenidos.map((fila) => [fila.id, fila]));
           const lecciones: Array<{ id: string; title: string; text: string }> = [];
           const sinContenido: string[] = [];
@@ -3916,7 +3971,7 @@ export function buildAgentTools(
 
           if (lecciones.length === 0) {
             throw new Error(
-              `Nothing was created: none of those lessons has content in "${locale}" yet${
+              `Nothing was created: none of those lessons has content yet${
                 sinContenido.length > 0 ? ` (${sinContenido.join(', ')})` : ''
               }. Write the lessons first — an exercise cannot test what is not written.`
             );

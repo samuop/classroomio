@@ -52,7 +52,7 @@
           size="icon-sm"
           class="ui:rounded-xl ui:shadow-none"
           {disabled}
-          aria-label="Open reactions"
+          aria-label="Reaccionar"
         >
           <SmileIcon class="ui:size-4" />
         </Button>

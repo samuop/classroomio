@@ -85,7 +85,7 @@
     }
 
     if (blockedSubdomain.includes(siteName || '')) {
-      errors.siteName = 'Sitename already exists.';
+      errors.siteName = t.get('settings.domains.errors.site_name_taken');
       return;
     }
 
@@ -185,7 +185,7 @@
     if (!isDomainValid) return;
 
     if ($isFreePlan) {
-      errors.customDomain = 'Custom domains are only available on paid plans';
+      errors.customDomain = t.get('settings.domains.errors.paid_only');
       return;
     }
 

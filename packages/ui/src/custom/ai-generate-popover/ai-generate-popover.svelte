@@ -46,10 +46,10 @@
   }
 
   const toneOptions: { value: Tone; label: string }[] = [
-    { value: 'professional', label: 'Professional' },
-    { value: 'casual', label: 'Casual' },
-    { value: 'expert', label: 'Expert' },
-    { value: 'friendly', label: 'Friendly' }
+    { value: 'professional', label: 'Profesional' },
+    { value: 'casual', label: 'Informal' },
+    { value: 'expert', label: 'Experto' },
+    { value: 'friendly', label: 'Cercano' }
   ];
 
   async function handleGenerate() {
@@ -73,7 +73,7 @@
       variant="ghost"
       size="icon"
       class={cn('ui:size-6 ui:text-muted-foreground ui:hover:text-primary', className)}
-      aria-label="Generate content with AI"
+      aria-label="Generar texto con IA"
     >
       <SparklesIcon class="ui:size-3.5" />
     </Button>
@@ -81,15 +81,15 @@
 
   <Popover.Content {align} sideOffset={8} class="ui:w-96 ui:p-4 ui:space-y-3" style="z-index: 251">
     <div class="ui:flex ui:items-center ui:gap-2">
-      <p class="ui:text-sm ui:font-semibold">Generate Content</p>
+      <p class="ui:text-sm ui:font-semibold">Generar texto</p>
       <InfoIcon class="ui:size-4 ui:text-muted-foreground" />
     </div>
 
     <div class="ui:space-y-1.5">
-      <p class="ui:text-sm ui:text-muted-foreground">Describe what this text is about</p>
+      <p class="ui:text-sm ui:text-muted-foreground">Contá de qué trata este texto</p>
       <Textarea
         bind:value={prompt}
-        placeholder="e.g. a headline about the benefits of learning online"
+        placeholder="Por ejemplo: un título sobre las ventajas de aprender en línea"
         rows={3}
         onkeydown={(e) => {
           if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) handleGenerate();
@@ -100,7 +100,7 @@
     <div class="ui:flex ui:items-center ui:justify-between ui:gap-2">
       <Select.Root type="single" value={tone} onValueChange={handleToneChange}>
         <Select.Trigger size="sm" class="ui:w-auto">
-          Tone: {toneOptions.find((t) => t.value === tone)?.label}
+          Tono: {toneOptions.find((t) => t.value === tone)?.label}
         </Select.Trigger>
         <Select.Content style="z-index: 251">
           {#each toneOptions as option (option.value)}
@@ -110,7 +110,7 @@
       </Select.Root>
 
       <Button type="button" variant="secondary" size="sm" disabled={!prompt.trim() || loading} onclick={handleGenerate}>
-        {loading ? 'Generating…' : 'Generate'}
+        {loading ? 'Generando…' : 'Generar'}
       </Button>
     </div>
   </Popover.Content>

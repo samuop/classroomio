@@ -22,7 +22,7 @@
 </script>
 
 <svelte:head>
-  <title>Audience - {brandName}</title>
+  <title>{$t('page_titles.audience')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="mx-auto w-full max-w-6xl">

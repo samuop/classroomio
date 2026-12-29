@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-  <title>Explore - {brandName}</title>
+  <title>{$t('page_titles.explore')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="w-full">

@@ -1,5 +1,6 @@
 import { and, asc, eq } from 'drizzle-orm';
 
+import { IDIOMA } from '@cio/utils/constants';
 import * as schema from '@db/schema';
 import { db } from '@db/drizzle';
 
@@ -374,20 +375,16 @@ export async function getPublicCourseItem(
             .limit(1)
         : [];
 
-      // Lesson body lives in `lesson_language` (one row per locale). Prefer the
-      // English row when present; otherwise fall back to the first row, then to
-      // the legacy `lesson.note` column for very old lessons that predate i18n.
-      const languageRows = await db
-        .select({
-          content: schema.lessonLanguage.content,
-          locale: schema.lessonLanguage.locale
-        })
+      // Lesson body lives in `lesson_language`; very old lessons only have the
+      // legacy `lesson.note` column. This used to PREFER an English row, so a
+      // public course written in Spanish could be served in English.
+      const [languageRow] = await db
+        .select({ content: schema.lessonLanguage.content })
         .from(schema.lessonLanguage)
-        .where(eq(schema.lessonLanguage.lessonId, lessonRow.id));
+        .where(and(eq(schema.lessonLanguage.lessonId, lessonRow.id), eq(schema.lessonLanguage.locale, IDIOMA)))
+        .limit(1);
 
-      const englishRow = languageRows.find((row) => row.locale === 'en');
-      const fallbackRow = languageRows.find((row) => typeof row.content === 'string' && row.content.length > 0);
-      const body = englishRow?.content ?? fallbackRow?.content ?? lessonRow.note ?? '';
+      const body = languageRow?.content || lessonRow.note || '';
 
       const firstVideo =
         Array.isArray(lessonRow.videos) && lessonRow.videos.length > 0

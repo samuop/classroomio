@@ -19,7 +19,7 @@
 </script>
 
 <svelte:head>
-  <title>Organization Settings - {brandName}</title>
+  <title>{$t('page_titles.organization')} - {brandName}</title>
 </svelte:head>
 
 <Page.Header isSticky>

@@ -94,11 +94,10 @@ export const updateLessonSchema = {
 
 export const updateLessonContentSchema = {
   description:
-    'Update the text content of a lesson. Replaces the full lesson HTML for the given locale. When modifying only part of a lesson, always preserve all existing content and only change the specific section requested.',
+    'Update the text content of a lesson. Replaces the full lesson HTML. When modifying only part of a lesson, always preserve all existing content and only change the specific section requested.',
   parameters: z.object({
     courseId: z.string().describe('The course ID'),
     lessonId: z.string().describe('The lesson ID to update'),
-    locale: z.string().default('en').describe('The locale to write content in'),
     content: z
       .string()
       .min(1)

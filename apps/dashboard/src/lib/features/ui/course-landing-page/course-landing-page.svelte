@@ -254,13 +254,17 @@
           {#if lessons.length > 0}
             <div class="flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
               <BookOpenIcon size={16} />
-              <span>{pluralize('lesson', lessons.length, true)}</span>
+              <span>{$t('course.navItem.landing_page.lessons_count', { count: lessons.length })}</span>
             </div>
           {/if}
           {#if courseData.type}
             <div class="flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
               <ClockIcon size={16} />
-              <span>{courseData.type === 'LIVE_CLASS' ? 'Live Class' : 'Self-Paced'}</span>
+              <span
+                >{courseData.type === 'LIVE_CLASS'
+                  ? $t('course.navItem.landing_page.live_class')
+                  : $t('course.navItem.landing_page.self_paced')}</span
+              >
             </div>
           {/if}
         </div>
@@ -356,7 +360,7 @@
                   {$t('course.navItem.landing_page.content')}
                 </h3>
                 <p class="text-sm font-light dark:text-white">
-                  {pluralize('lesson', lessons.length, true)}
+                  {$t('course.navItem.landing_page.lessons_count', { count: lessons.length })}
                 </p>
               </div>
 
@@ -460,13 +464,13 @@
                         {#if !expandDescription[id] && review.description.split(' ').length > 12}
                           <button
                             class="ui:text-primary text-sm font-normal underline"
-                            onclick={() => toggleDescription(id)}>See More</button
+                            onclick={() => toggleDescription(id)}>{$t('profileMenu.see_more')}</button
                           >
                         {/if}
                         {#if expandDescription[id]}
                           <button
                             class="ui:text-primary text-sm font-normal underline"
-                            onclick={() => toggleDescription(id)}>See Less</button
+                            onclick={() => toggleDescription(id)}>{$t('course.navItem.landing_page.view_less')}</button
                           >
                         {/if}
                       </div>

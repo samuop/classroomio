@@ -218,7 +218,11 @@
   class="group relative"
 >
   {#snippet media()}
-    <Image src={bannerImage} alt="Course banner image" className="w-full h-full rounded-sm object-cover" />
+    <Image
+      src={bannerImage}
+      alt={$t('courses.course_card.cover_alt')}
+      className="w-full h-full rounded-sm object-cover"
+    />
   {/snippet}
 
   {#snippet overlay()}

@@ -34,7 +34,7 @@
 </script>
 
 <svelte:head>
-  <title>{programApi.program?.name || 'Program'} - {brandName}</title>
+  <title>{programApi.program?.name || $t('page_titles.program')} - {brandName}</title>
 </svelte:head>
 
 <Sidebar.Provider data-sveltekit-preload-data="off">

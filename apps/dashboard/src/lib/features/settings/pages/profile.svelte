@@ -1,20 +1,16 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
-  import type { TLocale } from '@cio/db/types';
   import { profile } from '$lib/utils/store/user';
   import { CircleCheckBig } from '@lucide/svelte';
   import { profileApi } from '$features/auth/api/profile.svelte';
   import { t } from '$lib/utils/functions/translations';
-  import LanguagePicker from '../components/language-picker.svelte';
   import { Input } from '@cio/ui/base/input';
   import { Button } from '@cio/ui/base/button';
   import { UploadImage, UnsavedChanges } from '$features/ui';
   import * as Field from '@cio/ui/base/field';
 
   let avatar = $state<string | File | undefined>();
-  let hasLangChanged = $state(false);
-  let locale = $derived<TLocale | undefined>($profile.locale || undefined);
   let hasUnsavedChanges = $state(false);
   let email = $derived($profile.email || '');
   let isChangingEmail = $state(false);
@@ -36,16 +32,7 @@
   }
 
   export async function handleUpdate() {
-    await profileApi.submit(
-      {
-        fullname: $profile.fullname,
-        username: $profile.username,
-        locale,
-        avatar
-      },
-      hasLangChanged,
-      locale
-    );
+    await profileApi.submit({ fullname: $profile.fullname, username: $profile.username, avatar });
 
     if (profileApi.success) {
       hasUnsavedChanges = false;
@@ -168,14 +155,6 @@
             <p class="text-sm">{$t('settings.profile.personal_information.email_change_verification_note')}</p>
           </div>
         {/if}
-      </Field.Field>
-      <Field.Field>
-        <LanguagePicker
-          change={() => (hasUnsavedChanges = true)}
-          bind:hasLangChanged
-          bind:value={locale}
-          className=""
-        />
       </Field.Field>
     </Field.Group>
   </Field.Set>

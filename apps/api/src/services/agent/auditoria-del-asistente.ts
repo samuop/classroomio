@@ -26,6 +26,7 @@ export type IdentidadDelPedido = Pick<
 
 const ACCION_EN_LA_AUDITORIA: Record<CambioDeRonda['accion'], string> = {
   escribio: 'ASISTENTE_ESCRIBIO_LECCION',
+  reescribio: 'ASISTENTE_REESCRIBIO_LECCION',
   edito: 'ASISTENTE_EDITO_LECCION',
   creo: 'ASISTENTE_CREO',
   borro: 'ASISTENTE_BORRO',

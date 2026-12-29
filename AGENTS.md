@@ -195,7 +195,8 @@ API classes handle all logic; components should be thin.
 ### Translations (UI copy)
 
 - No hardcoded user-facing text in components.
-- Strings live in `apps/dashboard/src/lib/utils/translations/en.json`.
+- The app has a single language, Spanish (`IDIOMA` in `@cio/utils/constants`). Strings live in `apps/dashboard/src/lib/utils/translations/es.json`; the other JSON files there are not loaded.
+- Write them in Argentine Spanish, with voseo («podés», «elegí»).
 - Use `$t('key.path')` in markup and `t('key.path')` in script.
 
 Example:

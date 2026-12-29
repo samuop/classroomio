@@ -105,7 +105,10 @@ Una ronda es un request que responde 200 apenas empieza a contestar: para el
 middleware siempre salió bien. Por eso el asistente escribe por su cuenta.
 
 - **Lo que cambió**: una fila de `audit_event` por cambio (`ASISTENTE_…`), al
-  cerrar la ronda. Ver `services/agent/auditoria-del-asistente.ts`.
+  cerrar la ronda. Ver `services/agent/auditoria-del-asistente.ts`. Escribir una
+  lección vacía es `ASISTENTE_ESCRIBIO_LECCION`; reemplazar entera una que ya
+  tenía contenido, `ASISTENTE_REESCRIBIO_LECCION` (desde 2026-12-29: antes las dos
+  eran la primera).
 - **Lo que falló**: una fila de `audit_incident` en el momento. Ver
   `services/agent/fallos-del-asistente.ts`.
 

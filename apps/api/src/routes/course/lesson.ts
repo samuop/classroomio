@@ -260,8 +260,8 @@ export const lessonRouter = new Hono()
   )
   /**
    * GET /course/:courseId/lesson/:lessonId/history
-   * Gets lesson version history for a lesson and locale
-   * Query params: locale (required), endRange (optional, default 9)
+   * Gets lesson version history for a lesson
+   * Query params: endRange (optional, default 9)
    * Sólo el equipo del curso: son los borradores del editor, con el texto de
    * cada versión, también de las lecciones bloqueadas.
    */
@@ -274,8 +274,8 @@ export const lessonRouter = new Hono()
     async (c) => {
       try {
         const { lessonId } = c.req.valid('param');
-        const { locale, endRange } = c.req.valid('query');
-        const history = await getLessonHistoryService(lessonId, locale, endRange);
+        const { endRange } = c.req.valid('query');
+        const history = await getLessonHistoryService(lessonId, endRange);
 
         return c.json(
           {

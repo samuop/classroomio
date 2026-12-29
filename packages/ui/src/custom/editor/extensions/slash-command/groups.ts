@@ -14,13 +14,13 @@ export interface Group {
 export const GROUPS: Group[] = [
   {
     name: 'format',
-    title: 'Format',
+    title: 'Formato',
     actions: [
       ...commands.headings,
       {
         icon: Quote,
         name: 'blockquote',
-        tooltip: 'Blockquote',
+        tooltip: 'Cita',
         onClick: (editor: Editor) => {
           editor.chain().focus().setBlockquote().run();
         }
@@ -28,7 +28,7 @@ export const GROUPS: Group[] = [
       {
         icon: SquareCode,
         name: 'codeBlock',
-        tooltip: 'Code Block',
+        tooltip: 'Bloque de código',
         onClick: (editor: Editor) => {
           editor.chain().focus().setCodeBlock().run();
         }
@@ -38,7 +38,7 @@ export const GROUPS: Group[] = [
   },
   {
     name: 'insert',
-    title: 'Insert',
+    title: 'Insertar',
     actions: [
       ...commands.media,
       ...commands.table,
@@ -46,7 +46,7 @@ export const GROUPS: Group[] = [
       {
         icon: Minus,
         name: 'horizontalRule',
-        tooltip: 'Horizontal Rule',
+        tooltip: 'Línea divisoria',
         onClick: (editor: Editor) => {
           editor.chain().focus().setHorizontalRule().run();
         }

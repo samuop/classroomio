@@ -127,7 +127,8 @@ import { buildSystemPrompt, buildContextMessage } from '@cio/ai-assistant/prompt
 import { redis } from '@api/utils/redis/redis';
 import { db } from '@cio/db';
 import * as schema from '@cio/db/schema';
-import type { TLocale } from '@db/types';
+import { IDIOMA } from '@cio/utils/constants';
+import { reescriturasSinDecir } from '@api/services/agent/reescrituras-sin-decir';
 import { eq } from 'drizzle-orm';
 import { listCourseSections } from '@api/services/course/section';
 import { getCourseContentItems } from '@cio/db/queries/course/content';
@@ -235,7 +236,6 @@ import {
   esUltimoPasoDeLaRonda,
   recortarContextoDelPaso
 } from '@api/services/agent/student-final-step';
-import { contenidoEnIdioma } from '@api/services/agent/lesson-content-locale';
 import { summarizeConversation } from '@api/services/agent/summarize';
 import { agentHistoryRouter } from './history';
 import { agentRunsRouter } from './runs';
@@ -1178,10 +1178,7 @@ const agentCoreRouter = new Hono()
               const conOrdenes =
                 planGuardado.scope === 'changes' ||
                 planGuardado.sections.some((seccion) => seccion.items.some((item) => (item.action ?? 'create') !== 'create'));
-              // El mismo idioma que `agentContext.locale`, que todavía no existe acá.
-              const estado = conOrdenes
-                ? await estadoDelContenido(courseId, (context?.locale ?? 'en') as Parameters<typeof estadoDelContenido>[1])
-                : undefined;
+              const estado = conOrdenes ? await estadoDelContenido(courseId, IDIOMA) : undefined;
 
               return {
                 progreso: buildPlanProgressAnchor(planGuardado, secciones, items, registro, estado),
@@ -1307,23 +1304,12 @@ const agentCoreRouter = new Hono()
           await verifyLessonBelongsToCourse(context.lessonId, courseId);
           const lesson = await getLesson(context.lessonId);
           lessonTitle = lesson.title;
-          const lessonWithLangs = lesson as {
-            lessonLanguages?: Array<{ locale: string; content: string | null }>;
-          };
-          const editorLocale = context?.locale ?? 'en';
-          // El estudiante lee: si la lección no está en su idioma, sirve la que haya. El
-          // docente edita un idioma concreto, y ahí que venga vacía es información.
           // Lo bloqueado no entra al contexto del alumno: el `lessonId` lo manda el
           // navegador, y bastaba con pedirle al tutor que repitiera la lección.
           lessonContent =
-            (role === AgentRole.STUDENT
-              ? isLocked(lesson)
-                ? undefined
-                : contenidoEnIdioma(lessonWithLangs.lessonLanguages, editorLocale)
-              : (
-                  lessonWithLangs.lessonLanguages?.find((ll) => ll.locale === editorLocale) ??
-                  lessonWithLangs.lessonLanguages?.find((ll) => ll.locale === 'en')
-                )?.content) || undefined;
+            role === AgentRole.STUDENT && isLocked(lesson)
+              ? undefined
+              : lesson.lessonLanguages.find((ll) => ll.locale === IDIOMA)?.content || undefined;
         } catch {
           // Lesson not found or doesn't belong — continue without lesson context
         }
@@ -1347,7 +1333,6 @@ const agentCoreRouter = new Hono()
         courseDescription: courseRow.description || undefined,
         userId: user.id,
         role,
-        locale: context?.locale ?? 'en',
         lessonId: context?.lessonId,
         lessonTitle,
         lessonContent,
@@ -1548,7 +1533,7 @@ const agentCoreRouter = new Hono()
            * TODAVÍA está.
            */
           const estadoInicial = planTieneOrdenesDeCambio
-            ? await estadoDelContenido(courseId, agentContext.locale)
+            ? await estadoDelContenido(courseId, IDIOMA)
             : undefined;
 
           /**
@@ -1803,7 +1788,7 @@ const agentCoreRouter = new Hono()
 
       const herramientas =
         role === AgentRole.STUDENT
-          ? buildStudentAgentTools(orgId, user.id, courseId, studentPolicy!.settings, agentContext.locale as TLocale)
+          ? buildStudentAgentTools(orgId, user.id, courseId, studentPolicy!.settings)
           : buildAgentTools(orgId, user.id, courseId, messages, {
               presupuesto: presupuestoDePasos,
               registro: registroDeRonda,
@@ -1811,15 +1796,8 @@ const agentCoreRouter = new Hono()
               // de cada paso. Sólo al construir el plan; ver
               // `plan-antes-de-publicar.ts` por qué no en cualquier ronda.
               progresoDelPlan: teacherPromptMode === 'build' ? () => planProgress : undefined,
-              // El idioma del curso, resuelto acá y no elegido por el modelo.
-              // Ahora gobierna TODAS las herramientas de contenido, no sólo la
-              // búsqueda: ninguna tiene ya un parámetro `locale`.
-              //
-              // Los dos daños medidos: `search_lessons` bajo `en` no encuentra
-              // un curso en español y el vacío se lee como "eso no está en el
-              // curso"; y dos lecciones de un curso en español se guardaron en
-              // inglés, donde el editor no las muestra.
-              locale: agentContext.locale,
+              // Sólo si es de este curso: `lessonTitle` se carga después de comprobarlo.
+              leccionAbierta: lessonTitle ? context?.lessonId : undefined,
               isOrgOnPaidPlan: isOrgPaid,
               conversationId,
               searchableDocumentId,
@@ -2009,7 +1987,7 @@ const agentCoreRouter = new Hono()
             // saber si el valor viejo TODAVÍA está, y el paso que acaba de
             // terminar puede ser justamente el que lo sacó.
             planTieneOrdenesDeCambio
-              ? estadoDelContenido(courseId, agentContext.locale).catch(() => undefined)
+              ? estadoDelContenido(courseId, IDIOMA).catch(() => undefined)
               : Promise.resolve(undefined)
           ]);
           const progreso = buildPlanProgressAnchor(
@@ -3092,6 +3070,11 @@ const agentCoreRouter = new Hono()
             return undefined;
           }
 
+          const reescriturasCalladas = reescriturasSinDecir({
+            texto: textoDeLaRespuesta,
+            cambios: registroDeRonda.cambios
+          });
+
           return {
             // Cuánto trabajó la ronda, para el «Trabajó 59 s» del panel.
             durationMs: Date.now() - startTime,
@@ -3158,6 +3141,8 @@ const agentCoreRouter = new Hono()
             ...(relatoSinCambio && hayAfirmacionesSinCambio(relatoSinCambio)
               ? { unverifiedClaims: { pieces: relatoSinCambio.piezas, questions: relatoSinCambio.preguntas } }
               : {}),
+            // Las lecciones que reescribió enteras y no contó. Ver `reescrituras-sin-decir.ts`.
+            ...(reescriturasCalladas.length > 0 ? { unreportedRewrites: reescriturasCalladas } : {}),
             // Las preguntas que esta ronda dejó sin fundamento, para el panel.
             ...(preguntasQueQuedaronARevisar.length > 0
               ? {

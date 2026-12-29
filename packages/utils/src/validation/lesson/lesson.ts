@@ -88,7 +88,6 @@ export const ZLessonHistoryParam = z.object({
 export type TLessonHistoryParam = z.infer<typeof ZLessonHistoryParam>;
 
 export const ZLessonHistoryQuery = z.object({
-  locale: z.string().min(1),
   endRange: z.string().transform(Number).pipe(z.number().int().min(0))
 });
 export type TLessonHistoryQuery = z.infer<typeof ZLessonHistoryQuery>;

@@ -276,6 +276,11 @@ export interface AiAssistantMessageMetadata {
    */
   unverifiedClaims?: { pieces: string[]; questions: boolean };
   /**
+   * Las lecciones que ya tenían contenido, que esta ronda reescribió enteras y
+   * que el mensaje no menciona. Ver `reescrituras-sin-decir.ts`.
+   */
+  unreportedRewrites?: Array<{ id?: string; title: string }>;
+  /**
    * Las preguntas que esta ronda dejó sin fundamento: una edición sacó la
    * frase de la lección en la que se basaban. Ver `preguntas-a-revisar.ts`.
    */

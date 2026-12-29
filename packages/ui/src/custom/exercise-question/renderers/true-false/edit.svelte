@@ -33,8 +33,8 @@
         options.length >= 2
           ? options
           : [
-              { id: `${Date.now()}-true`, label: 'True', value: 'true', isCorrect: correctValue },
-              { id: `${Date.now()}-false`, label: 'False', value: 'false', isCorrect: !correctValue }
+              { id: `${Date.now()}-true`, label: 'Verdadero', value: 'true', isCorrect: correctValue },
+              { id: `${Date.now()}-false`, label: 'Falso', value: 'false', isCorrect: !correctValue }
             ]
     });
   }

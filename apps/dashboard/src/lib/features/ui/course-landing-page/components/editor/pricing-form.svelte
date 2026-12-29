@@ -100,7 +100,7 @@
 
   <div class="mt-5">
     <div class="mb-2">
-      <Label class="font-bold">Gift on Completion</Label>
+      <Label class="font-bold">{$t('course.navItem.landing_page.editor.pricing_form.gift_on_completion')}</Label>
     </div>
     <div class="flex items-center space-x-2">
       <Switch bind:checked={giftToggled} />

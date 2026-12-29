@@ -40,7 +40,7 @@
     'ui:fixed ui:inset-x-0 ui:bottom-0 ui:z-40 ui:flex ui:items-stretch ui:gap-1 ui:border-t ui:border-border ui:bg-background/95 ui:p-1.5 ui:backdrop-blur ui:lg:hidden',
     className
   )}
-  aria-label="Lesson navigation"
+  aria-label="Ir de una lección a otra"
 >
   <button
     type="button"

@@ -13,13 +13,13 @@
 </script>
 
 {#snippet Fallback()}
-  <span>Next</span>
+  <span>Siguiente</span>
   <ChevronRightIcon class="ui:size-4" />
 {/snippet}
 
 <PaginationPrimitive.NextButton
   bind:ref
-  aria-label="Go to next page"
+  aria-label="Ir a la página siguiente"
   class={cn(
     buttonVariants({
       size: 'default',

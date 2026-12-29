@@ -43,7 +43,6 @@
     await lessonApi.regenerateDiagram({
       lessonId,
       courseId,
-      locale: lessonApi.currentLocale,
       index,
       instruction
     });
@@ -55,7 +54,6 @@
     await lessonApi.regenerateImage({
       lessonId,
       courseId,
-      locale: lessonApi.currentLocale,
       index,
       instruction
     });
@@ -67,7 +65,6 @@
     await lessonApi.convertDiagramToImage({
       lessonId,
       courseId,
-      locale: lessonApi.currentLocale,
       index,
       subject
     });
@@ -107,7 +104,7 @@
     }
     lessonApi.translations[lessonId][lessonApi.currentLocale] = `${content}`;
 
-    saveDraft(lessonId, lessonApi.currentLocale, `${content}`);
+    saveDraft(lessonId, `${content}`);
     lessonApi.isDirty = true;
   }
 

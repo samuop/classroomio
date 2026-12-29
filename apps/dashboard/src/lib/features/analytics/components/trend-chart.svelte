@@ -25,10 +25,15 @@
     }
   } satisfies Chart.ChartConfig);
 
-  const series = [
-    { key: 'views', value: 'views', label: 'Views', color: 'var(--color-views)' },
-    { key: 'enrollments', value: 'enrollments', label: 'Enrollments', color: 'var(--color-enrollments)' }
-  ];
+  const series = $derived([
+    { key: 'views', value: 'views', label: chartConfig.views.label, color: 'var(--color-views)' },
+    {
+      key: 'enrollments',
+      value: 'enrollments',
+      label: chartConfig.enrollments.label,
+      color: 'var(--color-enrollments)'
+    }
+  ]);
 
   const hasData = $derived(
     (data?.sparkline.length ?? 0) > 0 && data?.sparkline.some((r) => r.views > 0 || r.enrollments > 0)

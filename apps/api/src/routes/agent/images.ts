@@ -2,6 +2,7 @@ import { Hono } from '@api/utils/hono';
 import { authMiddleware } from '@api/middlewares/auth';
 import { orgMemberMiddleware } from '@api/middlewares/org-member';
 import { zValidator } from '@hono/zod-validator';
+import { IDIOMA } from '@cio/utils/constants';
 import { ZAgentDiagramParam, ZAgentImageBody, ZAgentDiagramToImageBody } from '@cio/utils/validation/agent';
 import { handleError, AppError } from '@api/utils/errors';
 import { isCourseTeamMemberOrOrgAdmin } from '@cio/db/queries/group';
@@ -19,7 +20,7 @@ import { listLessonImages, regenerateLessonImage, replaceDiagramWithImage } from
  * overwritten — which is why the control that calls them is disabled while the
  * lesson is dirty.
  */
-async function loadLessonContent(lessonId: string, courseId: string, locale: string, userId: string) {
+async function loadLessonContent(lessonId: string, courseId: string, userId: string) {
   const allowed = await isCourseTeamMemberOrOrgAdmin(courseId, userId);
   if (!allowed) {
     throw new AppError('Not authorized for this course', 'COURSE_FORBIDDEN', 403);
@@ -28,11 +29,10 @@ async function loadLessonContent(lessonId: string, courseId: string, locale: str
   await verifyLessonBelongsToCourse(lessonId, courseId);
 
   const lesson = await getLesson(lessonId);
-  const languages = (lesson as { lessonLanguages?: Array<{ locale: string; content: string | null }> }).lessonLanguages;
-  const content = languages?.find((entry) => entry.locale === locale)?.content ?? '';
+  const content = lesson.lessonLanguages.find((entry) => entry.locale === IDIOMA)?.content ?? '';
 
   if (!content) {
-    throw new AppError('This lesson has no content in that language yet.', 'LESSON_CONTENT_EMPTY', 404);
+    throw new AppError('This lesson has no content yet.', 'LESSON_CONTENT_EMPTY', 404);
   }
 
   return { lesson, content };
@@ -50,9 +50,9 @@ export const agentImagesRouter = new Hono()
         const user = c.get('user')!;
         const orgId = c.req.header('cio-org-id')!;
         const { lessonId } = c.req.valid('param');
-        const { courseId, locale, index, instruction } = c.req.valid('json');
+        const { courseId, index, instruction } = c.req.valid('json');
 
-        const { content } = await loadLessonContent(lessonId, courseId, locale, user.id);
+        const { content } = await loadLessonContent(lessonId, courseId, user.id);
 
         const result = await regenerateLessonImage({
           content,
@@ -60,11 +60,11 @@ export const agentImagesRouter = new Hono()
           orgId,
           courseId,
           lessonId,
-          locale,
+          locale: IDIOMA,
           instruction
         });
 
-        await upsertLessonLanguageService(lessonId, { locale: locale as 'en', content: result.content });
+        await upsertLessonLanguageService(lessonId, { content: result.content });
 
         console.log(`[agent.image] lesson=${lessonId} index=${index} instruction=${instruction ? 'yes' : 'no'}`);
 
@@ -93,9 +93,9 @@ export const agentImagesRouter = new Hono()
         const user = c.get('user')!;
         const orgId = c.req.header('cio-org-id')!;
         const { lessonId } = c.req.valid('param');
-        const { courseId, locale, index, subject } = c.req.valid('json');
+        const { courseId, index, subject } = c.req.valid('json');
 
-        const { content } = await loadLessonContent(lessonId, courseId, locale, user.id);
+        const { content } = await loadLessonContent(lessonId, courseId, user.id);
 
         const diagrams = listLessonDiagrams(content);
         const target = diagrams[index];
@@ -116,10 +116,10 @@ export const agentImagesRouter = new Hono()
           orgId,
           courseId,
           lessonId,
-          locale
+          locale: IDIOMA
         });
 
-        await upsertLessonLanguageService(lessonId, { locale: locale as 'en', content: result.content });
+        await upsertLessonLanguageService(lessonId, { content: result.content });
 
         console.log(`[agent.image] lesson=${lessonId} diagram=${index} replaced by a generated illustration`);
 

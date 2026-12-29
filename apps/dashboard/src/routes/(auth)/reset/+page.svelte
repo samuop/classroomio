@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { brandName } from '$lib/utils/branding';
+  import { t } from '$lib/utils/functions/translations';
   import { onMount, untrack } from 'svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -27,7 +29,7 @@
   onMount(() => {
     if (token) return;
 
-    snackbar.error('Enlace inválido o vencido');
+    snackbar.error('snackbar.generic.expired_link');
 
     setTimeout(() => {
       goto(resolve('/login', {}));
@@ -48,7 +50,7 @@
 </script>
 
 <svelte:head>
-  <title>Nueva contraseña</title>
+  <title>{$t('page_titles.reset')} - {brandName}</title>
 </svelte:head>
 
 <AuthUI

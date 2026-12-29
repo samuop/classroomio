@@ -402,8 +402,8 @@
     "context_full_summarizing": "Creando resumen...",
     "context_compacted_badge": "Conversación compactada ({count} mensajes anteriores)",
     "student_quick_action": {
-      "explain_lesson": "Explica esta lección",
-      "quiz_me": "Pregúntame sobre esto",
+      "explain_lesson": "Explicame esta lección",
+      "quiz_me": "Haceme preguntas sobre esto",
       "summarize_section": "Resumir esta sección",
       "what_to_review": "¿Qué me conviene repasar ahora?"
     },
@@ -589,11 +589,16 @@
       "questions": "El mensaje habla de cambios en preguntas o cuestionarios, pero en esta ronda no se cambió ninguna pregunta.",
       "nothing_changed": "En esta ronda no se cambió nada del curso."
     },
+    "unreported_rewrites": {
+      "title": "{count, plural, one {También se reescribió entera una lección que ya tenía contenido} other {También se reescribieron enteras # lecciones que ya tenían contenido}}",
+      "how_to_undo": "Si no era lo que querías, la versión anterior está en el historial de la lección."
+    },
     "questions_to_review": {
       "title": "{count, plural, one {Esta ronda dejó # pregunta a revisar: su lección cambió} other {Esta ronda dejó # preguntas a revisar: sus lecciones cambiaron}}",
       "line": "«{exercise}»: {question}"
     },
-    "error_timeout_chat": "El asistente sigue trabajando y está tardando más de lo normal. El chat se actualiza solo cuando termine."
+    "error_timeout_chat": "El asistente sigue trabajando y está tardando más de lo normal. El chat se actualiza solo cuando termine.",
+    "plan_exercise_included": "Incluye ejercicio"
   },
   "analytics": {
     "title": "Analítica",
@@ -909,7 +914,8 @@
       "confirmation": "¿Seguro que querés eliminar a {name} ({email})? Esta acción no se puede deshacer.",
       "cancel": "Cancelar",
       "confirm": "Eliminar miembro",
-      "action": "Eliminar"
+      "action": "Eliminar",
+      "snackbar_success": "Persona eliminada de la empresa"
     }
   },
   "automation": {
@@ -1013,7 +1019,19 @@
     "refresh": "Actualizar",
     "unsaved_changes": {
       "message": "Tenés cambios sin guardar. ¿Seguro que querés salir?"
-    }
+    },
+    "loading_pdf": "Abriendo el PDF…",
+    "open_menu": "Abrir menú",
+    "logging_out": "Cerrando sesión…",
+    "no_notifications": "No hay notificaciones",
+    "no_notifications_hint": "Estás al día. Las nuevas van a aparecer acá.",
+    "close": "Cerrar",
+    "close_menu": "Cerrar menú",
+    "menu": "Menú",
+    "navigate_to": "Ir a",
+    "navigate_to_hint": "Elegí a qué página ir.",
+    "add_organization": "Agregar empresa",
+    "image_failed": "No se pudo cargar la imagen"
   },
   "community": {
     "title": "Comunidad",
@@ -1050,7 +1068,8 @@
     "page_subtitle": "Preguntas y respuestas compartidas entre los cursos de tu organización.",
     "question": {
       "page_subtitle": "Seguí respuestas, votá y sumate a la discusión."
-    }
+    },
+    "answer_placeholder": "Escribí una respuesta"
   },
   "compliance": {
     "title": "Cumplimiento",
@@ -1420,7 +1439,8 @@
             "no": "No",
             "yes": "si",
             "percent": "Porcentaje de descuento",
-            "gift": "Acerca del regalo"
+            "gift": "Acerca del regalo",
+            "gift_on_completion": "Regalo al terminar"
           },
           "instructor_form": {
             "upload": "Logotipo del instructor",
@@ -1482,6 +1502,16 @@
           "skills_placeholder": "p.ej. Análisis de datos",
           "tools_placeholder": "por ej. figura",
           "remove": "Quitar"
+        },
+        "live_class": "Clase en vivo",
+        "self_paced": "A tu ritmo",
+        "lessons_count": "{count, plural, one {# lección} other {# lecciones}}",
+        "payment": {
+          "title": "Pago del curso",
+          "fullname": "Tu nombre completo",
+          "email": "Tu correo electrónico",
+          "instructions": "Te vamos a llevar a la página de pago. Cuando termines, mandale el comprobante a quien administra el curso.",
+          "go": "Ir a pagar"
         }
       },
       "certificates": {
@@ -2782,7 +2812,9 @@
           "unpin": "Desanclar",
           "edit": "Editar",
           "delete": "Eliminar"
-        }
+        },
+        "delete_title": "Eliminar publicación",
+        "delete_question": "¿Seguro que querés eliminar esta publicación?"
       },
       "compliance": {
         "title": "Cumplimiento",
@@ -3258,7 +3290,8 @@
         "students": "Estudiantes",
         "published": "Publicado",
         "type": "Tipo"
-      }
+      },
+      "cover_alt": "Portada del curso"
     },
     "heading": "Cursos",
     "heading_button": "Crear curso",
@@ -3384,7 +3417,7 @@
     "label": "Eliminar",
     "content": "¿Estás seguro?",
     "no": "No",
-    "yes": "si"
+    "yes": "Sí"
   },
   "email_verification": {
     "security_footer": "La seguridad de tu cuenta es nuestra prioridad. Registramos todos los intentos de verificación para poder monitorearla.",
@@ -4132,7 +4165,8 @@
         "reminders_label": "Recordatorios (días antes del vencimiento)",
         "reminders_helper": "Separados por comas. Ejemplo: 7, 3, 1",
         "save": "Guardar",
-        "cancel": "Cancelar"
+        "cancel": "Cancelar",
+        "no_courses": "Este programa todavía no tiene cursos."
       }
     },
     "loading": {
@@ -4197,7 +4231,8 @@
       "page_subtitle": "Tu plan, el portal de facturación y cómo pagás [[brand]].",
       "ai_credits": "AI credits",
       "ai_tokens_used": "AI credits usados este mes",
-      "ai_bonus_credits": "AI credits de bonificación disponibles"
+      "ai_bonus_credits": "AI credits de bonificación disponibles",
+      "upgrade_action": "Mejorar el plan"
     },
     "integrations": {
       "heading": "Telegrama",
@@ -4539,6 +4574,10 @@
         "field_nav_count_other": "{count} enlaces",
         "hero_empty": "—",
         "customize": "Personalizar la página pública"
+      },
+      "preview": {
+        "title": "Vista previa del tema",
+        "description": "El tema elegido con contenido de ejemplo."
       }
     },
     "organization": {
@@ -4569,7 +4608,14 @@
           "heading": "Tema",
           "sub_heading": "Establece el color de tu marca",
           "custom_theme": "Tema personalizado",
-          "add_theme": "Agregar tema"
+          "add_theme": "Agregar tema",
+          "colors": {
+            "blue": "Tema azul",
+            "rose": "Tema rosa",
+            "green": "Tema verde",
+            "orange": "Tema naranja",
+            "purple": "Tema violeta"
+          }
         }
       },
       "page_subtitle": "Definí el nombre, el logo y el tema que ven los estudiantes de esta organización."
@@ -4810,6 +4856,12 @@
     "account": {
       "language": "Idioma",
       "select_language": "Elegí un idioma"
+    },
+    "domains": {
+      "errors": {
+        "site_name_taken": "Ese nombre ya está en uso.",
+        "paid_only": "El dominio propio está disponible sólo en los planes pagos."
+      }
     }
   },
   "setup": {
@@ -4868,7 +4920,10 @@
     "update_failed": "La actualización falló",
     "generic": {
       "success_delete": "Eliminado",
-      "try_again": "Error: inténtelo de nuevo más tarde"
+      "try_again": "Error: inténtelo de nuevo más tarde",
+      "text_failed": "No se pudo generar el texto. Probá de nuevo.",
+      "copy_failed": "No se pudo copiar",
+      "expired_link": "Enlace inválido o vencido"
     },
     "setup": {
       "info_lesson": "Necesitas crear una lección",
@@ -4891,7 +4946,11 @@
       "error": {
         "try_again": "Error: inténtelo de nuevo más tarde",
         "deleting_comments": "Error al eliminar comentarios",
-        "deleting_question": "Error al eliminar la pregunta"
+        "deleting_question": "Error al eliminar la pregunta",
+        "comment_failed": "No se pudo enviar el comentario",
+        "delete_failed": "No se pudo eliminar",
+        "missing_context": "Faltan datos de tu cuenta o de la empresa. Recargá la página.",
+        "update_failed": "No se pudo actualizar la pregunta"
       }
     },
     "invite": {
@@ -4899,11 +4958,20 @@
     },
     "submissions": {
       "success": {
-        "grading": "Calificación guardada y notificación al estudiante"
+        "grading": "Calificación guardada y notificación al estudiante",
+        "updated": "Entrega actualizada",
+        "deleted": "Entrega eliminada"
+      },
+      "error": {
+        "update": "No se pudo actualizar la entrega",
+        "delete": "No se pudo eliminar la entrega",
+        "grades": "No se pudieron guardar las calificaciones",
+        "answer": "No se pudo guardar la corrección de la respuesta",
+        "grade_max": "La nota no puede superar el máximo de la pregunta"
       }
     },
     "marks": {
-      "error": "Error al recuperar las marcas"
+      "error": "No se pudieron cargar las calificaciones"
     },
     "lessons": {
       "lesson_created": "Lección creada",
@@ -4936,11 +5004,17 @@
         "complete_download": "Descarga Completa",
         "version_restored": "Versión restaurada"
       },
-      "section_deleted": "Sección eliminada"
+      "section_deleted": "Sección eliminada",
+      "history_failed": "No se pudo cargar el historial de la lección",
+      "restore_failed": "No se pudo restaurar la versión"
     },
     "attendance": {
       "error": {
-        "reload": "Algo no anduvo bien. Recargá y volvé a tomar asistencia."
+        "reload": "Algo no anduvo bien. Recargá y volvé a tomar asistencia.",
+        "save": "No se pudo guardar la asistencia"
+      },
+      "success": {
+        "saved": "Asistencia guardada"
       }
     },
     "course": {
@@ -4949,7 +5023,15 @@
         "commenting_error": "Se produjo un error al crear el comentario.",
         "toggle_error": "No se pudo alternar el feed fijado",
         "news_feed_fail": "No se pudieron recuperar las fuentes de noticias",
-        "feed_fetch_error": "Se produjo un error al obtener el feed."
+        "feed_fetch_error": "Se produjo un error al obtener el feed.",
+        "fetch": "No se pudo abrir el curso",
+        "create": "No se pudo crear el curso",
+        "update": "No se pudo actualizar el curso",
+        "delete": "No se pudo eliminar el curso",
+        "progress": "No se pudo cargar el avance del curso",
+        "certification": "No se pudo cargar el estado del certificado",
+        "analytics": "No se pudieron cargar las estadísticas del curso",
+        "payment_request": "No se pudo enviar el pedido de pago"
       },
       "success": {
         "comment_deleted": "Comentario eliminado",
@@ -4957,7 +5039,20 @@
         "pinned": "Fijado",
         "unpinned": "Desanclar",
         "successfully": "Listo",
-        "feed_delete_success": "Feed eliminado correctamente"
+        "feed_delete_success": "Feed eliminado correctamente",
+        "created": "Curso creado",
+        "updated": "Curso actualizado",
+        "deleted": "Curso eliminado"
+      },
+      "compliance": {
+        "overview_failed": "No se pudo cargar el cumplimiento del curso",
+        "history_failed": "No se pudo cargar el historial de cumplimiento",
+        "reset_success": "Ciclo reiniciado",
+        "reset_failed": "No se pudo reiniciar el ciclo",
+        "extend_success": "Fecha de vencimiento extendida",
+        "extend_failed": "No se pudo extender la fecha de vencimiento",
+        "waive_success": "Exención guardada",
+        "waive_failed": "No se pudo guardar la exención"
       }
     },
     "landing_page_settings": {
@@ -5003,34 +5098,70 @@
     },
     "people": {
       "success": {
-        "copied": "Copiado al portapapeles"
+        "copied": "Copiado al portapapeles",
+        "updated": "Persona actualizada",
+        "removed": "Persona quitada del curso"
       },
       "error": {
         "missing_data": "Faltan datos de la organización. Recargá la página",
-        "no": "No hay dominio de organización actual"
+        "no": "No hay dominio de organización actual",
+        "list": "No se pudieron cargar las personas del curso",
+        "add": "No se pudieron agregar las personas al curso",
+        "invite": "No se pudo crear la invitación",
+        "invites": "No se pudieron cargar las invitaciones",
+        "revoke": "No se pudo anular la invitación",
+        "audit": "No se pudo cargar el historial de la invitación",
+        "update": "No se pudo actualizar a la persona",
+        "remove": "No se pudo quitar a la persona del curso",
+        "analytics": "No se pudo cargar el avance de la persona"
       }
     },
     "newsfeed": {
       "error": {
         "error": "Se produjo un error mientras",
         "editing": "editar feed",
-        "creating": "creando feed"
+        "creating": "creando feed",
+        "list": "No se pudieron cargar las noticias",
+        "fetch": "No se pudo abrir la publicación",
+        "create": "No se pudo crear la publicación",
+        "update": "No se pudo actualizar la publicación",
+        "reaction": "No se pudo guardar tu reacción",
+        "delete": "No se pudo eliminar la publicación",
+        "comments": "No se pudieron cargar los comentarios",
+        "more_comments": "No se pudieron cargar más comentarios",
+        "comment_add": "No se pudo agregar el comentario",
+        "comment_update": "No se pudo actualizar el comentario",
+        "comment_delete": "No se pudo eliminar el comentario"
       },
       "success": {
         "edit": "Feed editado correctamente",
-        "add": "Publicación agregada"
+        "add": "Publicación agregada",
+        "created": "Publicación creada",
+        "updated": "Publicación actualizada",
+        "deleted": "Publicación eliminada"
       }
     },
     "materials": {
       "apology": "Lo sentimos, hubo un error al guardar tu lección.",
       "update_translations": "Error al actualizar las traducciones",
-      "creating_new": "Error al crear nuevas traducciones"
+      "creating_new": "Error al crear nuevas traducciones",
+      "document_failed": "No se pudo abrir el documento"
     },
     "exercise": {
       "points_required_auto_grade": "Asigne un valor de puntos positivo a cada pregunta antes de guardar.",
       "success": "Guardado",
       "submission_updated": "Envío actualizado a",
-      "error_fetching": "No se han podido recuperar los ejercicios. Vuelva a cargar la página."
+      "error_fetching": "No se han podido recuperar los ejercicios. Vuelva a cargar la página.",
+      "fetch_failed": "No se pudo abrir el ejercicio",
+      "created": "Ejercicio creado",
+      "create_failed": "No se pudo crear el ejercicio",
+      "update_failed": "No se pudo guardar el ejercicio",
+      "deleted": "Ejercicio eliminado",
+      "delete_failed": "No se pudo eliminar el ejercicio",
+      "submitted": "Ejercicio entregado",
+      "submit_failed": "No se pudo entregar el ejercicio. Probá de nuevo.",
+      "template_failed": "No se pudo crear el ejercicio a partir de la plantilla",
+      "fix_errors": "Corregí los errores marcados antes de guardar"
     },
     "poll": {
       "info": {
@@ -5126,10 +5257,10 @@
       "url_copied": "URL del curso copiada",
       "url_copy_failed": "No se pudo copiar la URL"
     },
-    "transcription_started": "Transcription started",
-    "transcription_start_failed": "Could not start transcription",
-    "transcription_completed": "Transcription finished",
-    "transcript_fetch_failed": "Could not load transcript",
+    "transcription_started": "Transcripción iniciada",
+    "transcription_start_failed": "No se pudo iniciar la transcripción",
+    "transcription_completed": "Transcripción finalizada",
+    "transcript_fetch_failed": "No se pudo cargar la transcripción",
     "account": {
       "workspaceCreated": "Espacio de trabajo creado",
       "workspaceDeleted": "Espacio de trabajo eliminado",
@@ -5140,6 +5271,18 @@
       "workspace_is_primary": "No podés eliminar el espacio de trabajo principal.",
       "workspace_not_found": "Espacio de trabajo no encontrado.",
       "not_primary_workspace": "Cambie a su espacio de trabajo principal para administrar los espacios de trabajo de la cuenta."
+    },
+    "quiz": {
+      "list_failed": "No se pudieron cargar los cuestionarios",
+      "fetch_failed": "No se pudo abrir el cuestionario",
+      "create_failed": "No se pudo crear el cuestionario",
+      "update_failed": "No se pudo guardar el cuestionario",
+      "delete_failed": "No se pudo eliminar el cuestionario"
+    },
+    "sso": {
+      "activated": "Conexión SSO activada",
+      "created": "Conexión SSO creada",
+      "deleted": "Conexión SSO eliminada"
     }
   },
   "specialization": {
@@ -5297,7 +5440,8 @@
       "invalid_value": "Valor no válido{expected, select, undefined{} other{. Expected {expected}}}{received, select, undefined{} other{ (received {received})}}",
       "custom": "{message}",
       "required_field": "Este campo es obligatorio",
-      "invalid_field": "Valor no válido"
+      "invalid_field": "Valor no válido",
+      "youtube_link": "No es un enlace válido de YouTube"
     },
     "email": {
       "not_valid": "Correo electrónico no válido"
@@ -5806,6 +5950,61 @@
         "title": "Le dieron acceso a un programa",
         "description": "Cuando un alumno que ya tiene cuenta recibe acceso a un programa."
       }
+    }
+  },
+  "page_titles": {
+    "exercise": "Ejercicio",
+    "home": "Inicio",
+    "community": "Comunidad",
+    "community_ask": "Preguntar a la comunidad",
+    "community_question": "Pregunta",
+    "exercises": "Ejercicios",
+    "explore": "Explorar",
+    "my_learning": "Mi aprendizaje",
+    "settings": "Configuración",
+    "integrations": "Integraciones",
+    "audience": "Audiencia",
+    "courses": "Cursos",
+    "dashboard": "Panel",
+    "quizzes": "Cuestionarios interactivos",
+    "ai_credits": "Créditos de IA",
+    "ai_tutor": "Tutor de IA",
+    "billing": "Facturación",
+    "customize_lms": "Personalizar el campus",
+    "domains": "Dominio propio",
+    "landing_page": "Página pública",
+    "landing_page_editor": "Editor de la página pública",
+    "organization": "Organización",
+    "teams": "Equipos",
+    "setup": "Primeros pasos",
+    "auth_failed": "No pudimos ingresarte",
+    "verify_email_error": "No pudimos verificar tu correo",
+    "program": "Programa",
+    "login": "Ingresar",
+    "forgot": "Recuperar contraseña",
+    "reset": "Nueva contraseña",
+    "signup": "Crear cuenta",
+    "course": "Curso"
+  },
+  "error_pages": {
+    "unexpected": {
+      "title": "Algo salió mal",
+      "description": "Ocurrió un error inesperado. Recargá la página; si sigue pasando, avisale a quien administra tu cuenta.",
+      "reload": "Recargar la página"
+    },
+    "not_found": {
+      "org": "Esta empresa no existe",
+      "title": "Página no encontrada",
+      "description": "La página que buscás no existe o cambió de lugar."
+    },
+    "go_home": "Volver al inicio",
+    "restricted": {
+      "title": "Acceso restringido",
+      "description": "Esta empresa tiene el acceso restringido. Escribile a quien administra tu cuenta."
+    },
+    "auth": {
+      "code": "Código:",
+      "description": "Ocurrió un error inesperado. Probá de nuevo o volvé al inicio."
     }
   }
 }

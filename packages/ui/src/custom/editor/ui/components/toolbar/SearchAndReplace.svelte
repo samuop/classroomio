@@ -99,13 +99,13 @@
       size="icon"
       class={cn('ui:transition-transform', showMore && 'bg-muted rotate-90')}
       onclick={() => (showMore = !showMore)}
-      title="Show More"
+      title="Reemplazar"
     >
       <ChevronRight />
     </Button>
     <div class="ui:flex ui:size-full ui:flex-col ui:gap-1">
       <div class="ui:flex ui:w-full ui:items-center ui:gap-1">
-        <Input placeholder="Search..." bind:value={searchText} oninput={() => updateSearchTerm()} class="ui:w-40" />
+        <Input placeholder="Buscar…" bind:value={searchText} oninput={() => updateSearchTerm()} class="ui:w-40" />
         <span class="ui:text-muted-foreground ui:text-sm">{searchCount > 0 ? searchIndex + 1 : 0}/{searchCount} </span>
         <EdraToolTip tooltip="Distinguir mayúsculas">
           <Button
@@ -121,19 +121,24 @@
           </Button>
         </EdraToolTip>
         <EdraToolTip tooltip="Anterior">
-          <Button variant="ghost" size="icon" onclick={previous} title="Previous">
+          <Button variant="ghost" size="icon" onclick={previous} title="Anterior">
             <ArrowLeft />
           </Button>
         </EdraToolTip>
         <EdraToolTip tooltip="Siguiente">
-          <Button variant="ghost" size="icon" onclick={next} title="Next">
+          <Button variant="ghost" size="icon" onclick={next} title="Siguiente">
             <ArrowRight />
           </Button>
         </EdraToolTip>
       </div>
       {#if showMore}
         <div transition:slide class="ui:flex ui:w-full ui:items-center ui:gap-1">
-          <Input placeholder="Replace..." bind:value={replaceText} oninput={() => updateSearchTerm()} class="ui:w-40" />
+          <Input
+            placeholder="Reemplazar por…"
+            bind:value={replaceText}
+            oninput={() => updateSearchTerm()}
+            class="ui:w-40"
+          />
           <EdraToolTip tooltip="Reemplazar">
             <Button variant="ghost" size="icon" onclick={replace}>
               <Replace />

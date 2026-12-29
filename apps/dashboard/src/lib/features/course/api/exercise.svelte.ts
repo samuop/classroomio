@@ -54,7 +54,7 @@ export class ExerciseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to fetch exercise');
+          snackbar.error('snackbar.exercise.fetch_failed');
         }
       }
     });
@@ -80,14 +80,14 @@ export class ExerciseApi extends BaseApiWithErrors {
       onSuccess: (response) => {
         if (response.data) {
           this.exercise = response.data as unknown as Exercise;
-          snackbar.success('Exercise created successfully');
+          snackbar.success('snackbar.exercise.created');
           this.success = true;
           this.errors = {};
         }
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to create exercise');
+          snackbar.error('snackbar.exercise.create_failed');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -129,7 +129,7 @@ export class ExerciseApi extends BaseApiWithErrors {
       onError: (result) => {
         this.success = false;
         if (typeof result === 'string') {
-          snackbar.error('Failed to update exercise');
+          snackbar.error('snackbar.exercise.update_failed');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -155,14 +155,14 @@ export class ExerciseApi extends BaseApiWithErrors {
       logContext: 'deleting exercise',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Exercise deleted successfully');
+          snackbar.success('snackbar.exercise.deleted');
           this.success = true;
           this.errors = {};
         }
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to delete exercise');
+          snackbar.error('snackbar.exercise.delete_failed');
         }
       }
     });
@@ -187,14 +187,14 @@ export class ExerciseApi extends BaseApiWithErrors {
       logContext: 'submitting exercise',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Exercise submitted successfully');
+          snackbar.success('snackbar.exercise.submitted');
           this.success = true;
           this.errors = {};
         }
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to submit exercise');
+          snackbar.error('snackbar.exercise.submit_failed');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -301,14 +301,14 @@ export class ExerciseApi extends BaseApiWithErrors {
       onSuccess: (response) => {
         if (response.data) {
           this.exercise = response.data as unknown as Exercise;
-          snackbar.success('Exercise created successfully');
+          snackbar.success('snackbar.exercise.created');
           this.success = true;
           this.errors = {};
         }
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to create exercise from template');
+          snackbar.error('snackbar.exercise.template_failed');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {

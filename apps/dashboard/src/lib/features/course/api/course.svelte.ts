@@ -237,7 +237,7 @@ export class CourseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to fetch course');
+          snackbar.error('snackbar.course.error.fetch');
         }
       }
     });
@@ -364,7 +364,7 @@ export class CourseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to fetch course by slug');
+          snackbar.error('snackbar.course.error.fetch');
         }
       }
     });
@@ -412,7 +412,7 @@ export class CourseApi extends BaseApiWithErrors {
             onCreated(newCourse.id);
           } else {
             goto(resolve(`/courses/${newCourse.id}`, {}));
-            snackbar.success('Course created successfully');
+            snackbar.success('snackbar.course.success.created');
           }
 
           // Mark as successful
@@ -422,7 +422,7 @@ export class CourseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to create course');
+          snackbar.error('snackbar.course.error.create');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -505,7 +505,7 @@ export class CourseApi extends BaseApiWithErrors {
             this.course = response.data as Course;
           }
           if (showSuccessToast) {
-            snackbar.success('Course updated successfully');
+            snackbar.success('snackbar.course.success.updated');
           }
           this.success = true;
           this.errors = {};
@@ -513,7 +513,7 @@ export class CourseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to update course');
+          snackbar.error('snackbar.course.error.update');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -554,14 +554,14 @@ export class CourseApi extends BaseApiWithErrors {
       onSuccess: (response) => {
         coursesApi.removeCourseFromLists(courseId);
         if (response.data) {
-          snackbar.success('Course deleted successfully');
+          snackbar.success('snackbar.course.success.deleted');
           this.success = true;
           this.errors = {};
         }
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to delete course');
+          snackbar.error('snackbar.course.error.delete');
         }
       }
     });
@@ -589,7 +589,7 @@ export class CourseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to fetch course progress');
+          snackbar.error('snackbar.course.error.progress');
         }
       }
     });
@@ -610,7 +610,7 @@ export class CourseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to load certification status');
+          snackbar.error('snackbar.course.error.certification');
         }
       }
     });
@@ -637,7 +637,7 @@ export class CourseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to fetch course analytics');
+          snackbar.error('snackbar.course.error.analytics');
         }
       }
     });
@@ -794,7 +794,7 @@ export class CourseApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to send payment request');
+          snackbar.error('snackbar.course.error.payment_request');
         }
       }
     });

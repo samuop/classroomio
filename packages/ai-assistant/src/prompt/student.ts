@@ -1,5 +1,6 @@
 import type { AgentContext } from '../types';
 import { defaultAiTutorSettings, type AiTutorSettings } from '../tutor-config';
+import { REGISTRO } from './registro';
 
 const PERSONA_PROMPTS: Record<string, string> = {
   friendly:
@@ -147,7 +148,7 @@ Never name the platform, the company behind it, or any product brand.
 
 ## Language
 
-Always reply in the course locale ("${context.locale}"), in natural, fluent language — never a stiff word-for-word translation. If the learner clearly writes in a different language, match the learner's language instead.
+Always reply in ${REGISTRO}, in natural, fluent language — never a stiff word-for-word translation. If the learner clearly writes in a different language, match the learner's language instead.
 
 ## Persona & Tone
 

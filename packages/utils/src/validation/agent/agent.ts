@@ -42,9 +42,7 @@ export const ZAgentChatBody = z
       .object({
         lessonId: z.string().uuid().optional(),
         exerciseId: z.string().uuid().optional(),
-        documentId: z.string().optional(),
-        /** The locale the lesson editor is currently showing — content is written in this language. */
-        locale: z.string().optional()
+        documentId: z.string().optional()
       })
       .optional()
   })
@@ -79,9 +77,7 @@ export type TAgentStatusQuery = z.infer<typeof ZAgentStatusQuery>;
 // ─── GET /agent/questions-to-review ──────────────────────────────────────────
 
 export const ZAgentQuestionsToReviewQuery = z.object({
-  courseId: ZAgentCourseId,
-  /** El idioma de las lecciones contra el que se mide (el del editor). */
-  locale: z.string().min(2).max(10).optional()
+  courseId: ZAgentCourseId
 });
 
 export type TAgentQuestionsToReviewQuery = z.infer<typeof ZAgentQuestionsToReviewQuery>;
@@ -320,7 +316,6 @@ export type TAgentDiagramParam = z.infer<typeof ZAgentDiagramParam>;
 
 export const ZAgentDiagramBody = z.object({
   courseId: ZAgentCourseId,
-  locale: z.string().min(2).max(10),
   /** Position of the diagram within the lesson body, as enumerated by splitHtmlAndSvg. */
   index: z.number().int().min(0),
   /** Plain-language change request. Omitted means "redraw it better". */
@@ -335,7 +330,6 @@ export type TAgentDiagramBody = z.infer<typeof ZAgentDiagramBody>;
  */
 export const ZAgentImageBody = z.object({
   courseId: ZAgentCourseId,
-  locale: z.string().min(2).max(10),
   /** Position among the lesson's images, as enumerated by splitHtmlAndSvg. */
   index: z.number().int().min(0),
   instruction: z.string().max(500).optional()
@@ -352,7 +346,6 @@ export type TAgentImageBody = z.infer<typeof ZAgentImageBody>;
  */
 export const ZAgentDiagramToImageBody = z.object({
   courseId: ZAgentCourseId,
-  locale: z.string().min(2).max(10),
   index: z.number().int().min(0),
   subject: z.string().min(8).max(500)
 });

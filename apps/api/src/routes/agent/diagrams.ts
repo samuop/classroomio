@@ -2,6 +2,7 @@ import { Hono } from '@api/utils/hono';
 import { authMiddleware } from '@api/middlewares/auth';
 import { orgMemberMiddleware } from '@api/middlewares/org-member';
 import { zValidator } from '@hono/zod-validator';
+import { IDIOMA } from '@cio/utils/constants';
 import { ZAgentDiagramParam, ZAgentDiagramBody } from '@cio/utils/validation/agent';
 import { handleError, AppError } from '@api/utils/errors';
 import { isCourseTeamMemberOrOrgAdmin } from '@cio/db/queries/group';
@@ -30,7 +31,7 @@ export const agentDiagramsRouter = new Hono().post(
     try {
       const user = c.get('user')!;
       const { lessonId } = c.req.valid('param');
-      const { courseId, locale, index, instruction } = c.req.valid('json');
+      const { courseId, index, instruction } = c.req.valid('json');
 
       const allowed = await isCourseTeamMemberOrOrgAdmin(courseId, user.id);
       if (!allowed) {
@@ -46,28 +47,22 @@ export const agentDiagramsRouter = new Hono().post(
       }
 
       const lesson = await getLesson(lessonId);
-      const languages = (lesson as { lessonLanguages?: Array<{ locale: string; content: string | null }> })
-        .lessonLanguages;
-      const current = languages?.find((entry) => entry.locale === locale);
-      const content = current?.content ?? '';
+      const content = lesson.lessonLanguages.find((entry) => entry.locale === IDIOMA)?.content ?? '';
 
       if (!content) {
-        throw new AppError('This lesson has no content in that language yet.', 'LESSON_CONTENT_EMPTY', 404);
+        throw new AppError('This lesson has no content yet.', 'LESSON_CONTENT_EMPTY', 404);
       }
 
       const result = await regenerateLessonDiagram({
         content,
         index,
         lessonTitle: lesson.title,
-        locale,
+        locale: IDIOMA,
         instruction,
         providerConfig
       });
 
-      await upsertLessonLanguageService(lessonId, {
-        locale: locale as 'en',
-        content: result.content
-      });
+      await upsertLessonLanguageService(lessonId, { content: result.content });
 
       console.log(
         `[agent.diagram] lesson=${lessonId} index=${index} attempts=${result.attempts} warnings=${result.warnings.length}`

@@ -47,7 +47,7 @@
 </script>
 
 <svelte:head>
-  <title>Dashboard - {brandName}</title>
+  <title>{$t('page_titles.dashboard')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="w-full">

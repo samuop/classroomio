@@ -93,7 +93,6 @@ beforeEach(async () => {
   vi.clearAllMocks();
   vi.spyOn(console, 'log').mockImplementation(() => {});
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  lessonApi.currentLocale = 'es';
   lessonApi.isDirty = false;
   lessonApi.conflicto = null;
 
@@ -107,16 +106,16 @@ describe('guardar el texto', () => {
     servidorGuarda();
     teclear(DE_LA_DOCENTE);
 
-    await lessonApi.upsertLanguage(CURSO, LECCION, 'es', DE_LA_DOCENTE);
+    await lessonApi.upsertLanguage(CURSO, LECCION, DE_LA_DOCENTE);
 
-    expect(cuerpoDelGuardado()).toEqual({ locale: 'es', content: DE_LA_DOCENTE, baseHash: huella(AL_ABRIR) });
+    expect(cuerpoDelGuardado()).toEqual({ content: DE_LA_DOCENTE, baseHash: huella(AL_ABRIR) });
   });
 
   it('después de guardar, la base es lo que el servidor guardó', async () => {
     servidorGuarda();
 
-    await lessonApi.upsertLanguage(CURSO, LECCION, 'es', DE_LA_DOCENTE);
-    await lessonApi.upsertLanguage(CURSO, LECCION, 'es', `${DE_LA_DOCENTE}<p>Más.</p>`);
+    await lessonApi.upsertLanguage(CURSO, LECCION, DE_LA_DOCENTE);
+    await lessonApi.upsertLanguage(CURSO, LECCION, `${DE_LA_DOCENTE}<p>Más.</p>`);
 
     expect(cuerpoDelGuardado(1).baseHash).toBe(huella(DE_LA_DOCENTE));
   });
@@ -125,10 +124,10 @@ describe('guardar el texto', () => {
     servidorRechaza();
     teclear(DE_LA_DOCENTE);
 
-    const respuesta = await lessonApi.upsertLanguage(CURSO, LECCION, 'es', DE_LA_DOCENTE);
+    const respuesta = await lessonApi.upsertLanguage(CURSO, LECCION, DE_LA_DOCENTE);
 
     expect(respuesta).toBeUndefined();
-    expect(lessonApi.conflicto).toEqual({ lessonId: LECCION, locale: 'es' });
+    expect(lessonApi.conflicto).toEqual({ lessonId: LECCION });
     expect(lessonApi.isDirty).toBe(true);
     expect(lessonApi.translations[LECCION].es).toBe(DE_LA_DOCENTE);
     expect(falso.snackbarError).not.toHaveBeenCalled();
@@ -137,7 +136,7 @@ describe('guardar el texto', () => {
   it('cualquier otro error sigue avisando como antes, y no marca un choque', async () => {
     falso.idiomaPost.mockRejectedValue(new ApiError(JSON.stringify({ success: false, error: 'x', code: 'OTRO' }), 500));
 
-    await lessonApi.upsertLanguage(CURSO, LECCION, 'es', DE_LA_DOCENTE);
+    await lessonApi.upsertLanguage(CURSO, LECCION, DE_LA_DOCENTE);
 
     expect(lessonApi.conflicto).toBeNull();
     expect(falso.snackbarError).toHaveBeenCalledWith('snackbar.materials.update_translations');
@@ -145,23 +144,42 @@ describe('guardar el texto', () => {
 
   it('«guardar la mía igual» va sin huella, y al guardarse el choque se levanta', async () => {
     servidorRechaza();
-    await lessonApi.upsertLanguage(CURSO, LECCION, 'es', DE_LA_DOCENTE);
+    await lessonApi.upsertLanguage(CURSO, LECCION, DE_LA_DOCENTE);
     expect(lessonApi.conflicto).not.toBeNull();
 
     servidorGuarda();
-    await lessonApi.upsertLanguage(CURSO, LECCION, 'es', DE_LA_DOCENTE, { forzar: true });
+    await lessonApi.upsertLanguage(CURSO, LECCION, DE_LA_DOCENTE, { forzar: true });
 
-    expect(cuerpoDelGuardado(1)).toEqual({ locale: 'es', content: DE_LA_DOCENTE });
+    expect(cuerpoDelGuardado(1)).toEqual({ content: DE_LA_DOCENTE });
     expect(lessonApi.conflicto).toBeNull();
   });
 
   it('un diagrama rehecho desde esta pantalla pasa a ser la base: el guardado siguiente no choca contra sí mismo', async () => {
     servidorGuarda();
-    lessonApi.updateTranslation(LECCION, 'es', DEL_ASISTENTE);
+    lessonApi.updateTranslation(LECCION, DEL_ASISTENTE);
 
-    await lessonApi.upsertLanguage(CURSO, LECCION, 'es', DEL_ASISTENTE);
+    await lessonApi.upsertLanguage(CURSO, LECCION, DEL_ASISTENTE);
 
     expect(cuerpoDelGuardado().baseHash).toBe(huella(DEL_ASISTENTE));
+  });
+});
+
+/**
+ * Producción, 2026-12-18: una lección creada a mano se guardaba como inglés —el
+ * idioma que el editor traía por defecto—, así que el asistente la veía vacía y
+ * la volvía a escribir encima.
+ */
+describe('una lección recién creada', () => {
+  it('se escribe donde después se la lee, y el pedido no lleva idioma', async () => {
+    lessonApi.lesson = { id: 'recien-creada', title: 'Nueva', lessonLanguages: [] } as never;
+    lessonApi.setTranslations();
+    servidorGuarda();
+
+    lessonApi.translations['recien-creada'][lessonApi.currentLocale] = DE_LA_DOCENTE;
+    await lessonApi.save(CURSO, 'recien-creada');
+
+    expect(cuerpoDelGuardado()).toEqual({ content: DE_LA_DOCENTE, baseHash: huella('') });
+    expect(lessonApi.translations['recien-creada']).toEqual({ es: DE_LA_DOCENTE });
   });
 });
 
@@ -182,7 +200,7 @@ describe('un refresco de la lección', () => {
     await lessonApi.get(CURSO, LECCION);
 
     expect(lessonApi.translations[LECCION].es).toBe(DE_LA_DOCENTE);
-    expect(lessonApi.conflicto).toEqual({ lessonId: LECCION, locale: 'es' });
+    expect(lessonApi.conflicto).toEqual({ lessonId: LECCION });
   });
 
   it('y el guardado siguiente sale con la huella VIEJA: el servidor es quien lo frena', async () => {
@@ -191,7 +209,7 @@ describe('un refresco de la lección', () => {
     await lessonApi.get(CURSO, LECCION);
     servidorGuarda();
 
-    await lessonApi.upsertLanguage(CURSO, LECCION, 'es', DE_LA_DOCENTE);
+    await lessonApi.upsertLanguage(CURSO, LECCION, DE_LA_DOCENTE);
 
     expect(cuerpoDelGuardado().baseHash).toBe(huella(AL_ABRIR));
   });

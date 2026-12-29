@@ -44,7 +44,7 @@ export class QuizApi extends BaseApiWithErrors {
         }
       },
       onError: () => {
-        snackbar.error('Failed to list quizzes');
+        snackbar.error('snackbar.quiz.list_failed');
       }
     });
   }
@@ -67,7 +67,7 @@ export class QuizApi extends BaseApiWithErrors {
         }
       },
       onError: () => {
-        snackbar.error('Failed to fetch quiz');
+        snackbar.error('snackbar.quiz.fetch_failed');
       }
     });
   }
@@ -91,7 +91,7 @@ export class QuizApi extends BaseApiWithErrors {
         }
       },
       onError: () => {
-        snackbar.error('Failed to create quiz');
+        snackbar.error('snackbar.quiz.create_failed');
       }
     });
 
@@ -124,7 +124,7 @@ export class QuizApi extends BaseApiWithErrors {
         }
       },
       onError: () => {
-        snackbar.error('Failed to update quiz');
+        snackbar.error('snackbar.quiz.update_failed');
       }
     });
   }
@@ -148,7 +148,7 @@ export class QuizApi extends BaseApiWithErrors {
         this.errors = {};
       },
       onError: () => {
-        snackbar.error('Failed to delete quiz');
+        snackbar.error('snackbar.quiz.delete_failed');
       }
     });
   }

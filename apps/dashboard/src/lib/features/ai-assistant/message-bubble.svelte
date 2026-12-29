@@ -319,6 +319,19 @@
     return pieces.length > 0 || questions ? { pieces, questions } : null;
   });
 
+  /**
+   * Las lecciones que reescribió enteras y que su mensaje no cuenta. Leído a la
+   * defensiva, como lo de arriba. Ver `reescrituras-sin-decir.ts`.
+   */
+  const reescriturasCalladas = $derived(
+    message.role === 'assistant' && Array.isArray(message.metadata?.unreportedRewrites)
+      ? message.metadata.unreportedRewrites.filter(
+          (leccion): leccion is { id?: string; title: string } =>
+            !!leccion && typeof leccion.title === 'string' && !!leccion.title.trim()
+        )
+      : []
+  );
+
   const isStreamingThisMessage = $derived(isStreaming && isLast && message.role === 'assistant');
   const hasToolParts = $derived((message.parts ?? []).some((part) => isAgentToolPart(part)));
 
@@ -330,6 +343,7 @@
       hasToolParts ||
       writerNotes.length > 0 ||
       !!unverifiedClaims ||
+      reescriturasCalladas.length > 0 ||
       stoppedByTeacher ||
       showPlanProgress
   );
@@ -712,6 +726,36 @@
               <li>{$t('ai_assistant.unverified_claims.nothing_changed')}</li>
             {/if}
           </ul>
+        </div>
+      {/if}
+
+      {#if reescriturasCalladas.length > 0}
+        <div
+          role="note"
+          data-reescrituras-calladas
+          class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200"
+        >
+          <p class="font-medium">
+            {$t('ai_assistant.unreported_rewrites.title', { count: reescriturasCalladas.length })}
+          </p>
+          <ul class="mt-1 space-y-0.5">
+            {#each reescriturasCalladas as leccion, indice (indice)}
+              <li>
+                {#if leccion.id}
+                  <button
+                    type="button"
+                    class="mention-link font-medium"
+                    onclick={() => onMentionClick(getMentionRoute(courseId, 'lesson', leccion.id ?? ''))}
+                  >
+                    {leccion.title}
+                  </button>
+                {:else}
+                  {leccion.title}
+                {/if}
+              </li>
+            {/each}
+          </ul>
+          <p class="mt-1">{$t('ai_assistant.unreported_rewrites.how_to_undo')}</p>
         </div>
       {/if}
 

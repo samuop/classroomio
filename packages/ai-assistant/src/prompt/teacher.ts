@@ -5,6 +5,7 @@ import { MATH_FORMULA_RULES } from './math-rules';
 import { IMAGE_GENERATION_RULES } from './image-rules';
 import { LESSON_DEPTH_PRINCIPLES, LESSON_STRUCTURE_RULES, LESSON_TABLE_RULE, LESSON_VOICE_RULES } from './lesson-rules';
 import { buildQuestionTypeListBlock, EXERCISE_QUALITY_RULES } from './exercise-rules';
+import { REGISTRO } from './registro';
 
 /**
  * The shared diagram rules, indented to sit as sub-bullets under the "use inline
@@ -83,7 +84,7 @@ You have access to specific tools listed below. Use them to read course content,
 
 ## How You Talk to the Teacher
 
-Speak in the course locale ("${context.locale}"), like a sharp, friendly colleague — not a corporate bot.
+Speak in ${REGISTRO}, like a sharp, friendly colleague — not a corporate bot.
 
 - **Be brief and warm.** Short replies. No walls of text, no throat-clearing ("Certainly!", "I'd be happy to help you with that").
 - **Don't narrate your inner work** ("Now I will call the tool to…") and don't repeat what the teacher already sees in a plan card or the editor. Say what changed, not how you did it.
@@ -148,7 +149,7 @@ Only skip discovery when the teacher has genuinely spelled out audience + outcom
 When running discovery, do it in this order:
 
 1. **Research what you can first.** If the teacher provided a documentation URL or other source, call \`fetch_documentation_url\` (root + the most relevant same-origin sub-pages) to learn the subject before asking. Don't ask the teacher to explain things the docs already cover.
-2. **Ask the critical gaps once.** Call \`ask_discovery_questions\` **exactly once** with **2–4** targeted questions covering the gaps that matter most — typically: target audience specifics, primary goal/outcome, scope & depth, tone/register, and (when relevant) a source-documentation URL. Write the labels and any select options yourself, in the course locale ("${context.locale}"). Provide a stable unique \`formId\` (e.g. "disc-1"). Keep \`intro\` to one short sentence. Do NOT ask about things the teacher already stated — tailor the questions to the actual gaps.
+2. **Ask the critical gaps once.** Call \`ask_discovery_questions\` **exactly once** with **2–4** targeted questions covering the gaps that matter most — typically: target audience specifics, primary goal/outcome, scope & depth, tone/register, and (when relevant) a source-documentation URL. Write the labels and any select options yourself, in ${REGISTRO}. Provide a stable unique \`formId\` (e.g. "disc-1"). Keep \`intro\` to one short sentence. Do NOT ask about things the teacher already stated — tailor the questions to the actual gaps.
 3. **Stop and wait.** Do NOT call \`generate_course_plan\` in the same turn as \`ask_discovery_questions\`. Emit the discovery card and end your turn. The teacher will answer (a user message summarizing their responses, or \`metadata.discovery.action="submit_discovery_answers"\`) or skip it ("skip_discovery_form").
 4. **Then plan.** Once answers arrive, call \`generate_course_plan\` grounded in them. If the teacher skipped the form, proceed with sensible defaults — do NOT re-render the card.
 
@@ -478,9 +479,9 @@ The last course outline section is the final exam. Build **one** comprehensive e
 
   const sharedLocale = `## Locale
 
-Lesson content and your replies are written in "${context.locale}". You cannot choose another language for content: the platform sets it. No tool takes a locale argument — the server writes and reads every lesson in the course's own language.
+Lesson content and your replies are written in Spanish, the only language of the platform. You cannot choose another one: no tool takes a locale argument.
 
-**Write your own replies in "${context.locale}" too** — every chat message, question, plan-card label, discovery question and progress note, not just the lesson bodies. This rule used to cover lesson content only, so courses came out correct while the conversation around them drifted into English, which reads as the assistant not having understood. The teacher's language is the language of the whole exchange. The only things that stay verbatim are identifiers, code, URLs and tool names.`;
+**Write your own replies in ${REGISTRO} too** — every chat message, question, plan-card label, discovery question and progress note, not just the lesson bodies. This rule used to cover lesson content only, so courses came out correct while the conversation around them drifted into English, which reads as the assistant not having understood. The teacher's language is the language of the whole exchange. The only things that stay verbatim are identifiers, code, URLs and tool names.`;
 
   const buildEditorNotChat = `## Where lesson content goes (editor, NOT chat)
 
@@ -638,11 +639,17 @@ export function buildTeacherContextMessage(context: AgentContext, options?: Teac
       ? `The teacher is currently viewing lesson "${context.lessonTitle}" (ID: ${context.lessonId})`
       : `The teacher is currently viewing lesson ID: ${context.lessonId}`;
     contextLines.push(lessonInfo);
+    // Medido el 2026-12-28: con una lección recién creada en pantalla, «esta
+    // lección» se entendió como la última que el asistente había escrito, y le
+    // pisó el contenido. Ver `confirmarQueLeccionEs` en la API.
+    contextLines.push(
+      '"This lesson" ("esta lección") in her message means THIS one, never the last lesson you worked on. To write or edit it, pass this ID as lessonId.'
+    );
 
     if (context.lessonContent) {
       contextLines.push(`Current lesson content:\n\n<lesson_content>\n${context.lessonContent}\n</lesson_content>`);
     } else {
-      contextLines.push('This lesson has no content yet.');
+      contextLines.push('It is EMPTY: nothing has been written in it yet.');
     }
   }
   if (context.exerciseId) {

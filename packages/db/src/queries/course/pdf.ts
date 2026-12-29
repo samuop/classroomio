@@ -1,5 +1,6 @@
 import * as schema from '@db/schema';
-import { asc, eq, inArray, or } from 'drizzle-orm';
+import { and, asc, eq, inArray, or } from 'drizzle-orm';
+import { IDIOMA } from '@cio/utils/constants';
 import { db } from '@db/drizzle';
 
 export type TCoursePdfOption = { label: string; isCorrect: boolean };
@@ -51,20 +52,6 @@ export type TCoursePdfData = {
   exercises: TCoursePdfExercise[];
 };
 
-/** Lesson text in Spanish when there is one: it is the language the platform is written in. */
-const LOCALE_PREFERENCE = ['es', 'en'];
-
-function pickContent(rows: Array<{ locale: string | null; content: string | null }>): string | null {
-  const withText = rows.filter((row) => row.content && row.content.trim() !== '');
-
-  for (const locale of LOCALE_PREFERENCE) {
-    const match = withText.find((row) => row.locale === locale);
-    if (match) return match.content;
-  }
-
-  return withText[0]?.content ?? null;
-}
-
 /** Everything a printable copy of the course needs, in one place. */
 export async function getCourseForPdf(courseId: string): Promise<TCoursePdfData | null> {
   try {
@@ -114,11 +101,10 @@ export async function getCourseForPdf(courseId: string): Promise<TCoursePdfData 
         ? await db
             .select({
               lessonId: schema.lessonLanguage.lessonId,
-              locale: schema.lessonLanguage.locale,
               content: schema.lessonLanguage.content
             })
             .from(schema.lessonLanguage)
-            .where(inArray(schema.lessonLanguage.lessonId, lessonIds))
+            .where(and(inArray(schema.lessonLanguage.lessonId, lessonIds), eq(schema.lessonLanguage.locale, IDIOMA)))
         : [];
 
     const exerciseRows = await db
@@ -199,7 +185,7 @@ export async function getCourseForPdf(courseId: string): Promise<TCoursePdfData 
         sectionId: lesson.sectionId,
         title: lesson.title,
         order: lesson.order,
-        content: pickContent(contentRows.filter((row) => row.lessonId === lesson.id)),
+        content: contentRows.find((row) => row.lessonId === lesson.id && row.content?.trim())?.content ?? null,
         documents: (lesson.documents ?? []) as TCoursePdfMedia[],
         videos: (lesson.videos ?? []) as TCoursePdfMedia[],
         slideUrl: lesson.slideUrl

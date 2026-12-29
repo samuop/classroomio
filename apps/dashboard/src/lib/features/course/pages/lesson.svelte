@@ -15,7 +15,6 @@
   import VideoIcon from '@lucide/svelte/icons/video';
 
   import MODES from '$lib/utils/constants/mode';
-  import { profile } from '$lib/utils/store/user';
   import { isOrgStudent } from '$lib/utils/store/app';
   import { currentOrg } from '$lib/utils/store/org';
   import { snackbar } from '$features/ui/snackbar/store';
@@ -39,7 +38,6 @@
   import {
     ContentNavigationActions,
     LessonCompletionFooter,
-    LanguageSelector,
     LessonPageEditHeader,
     Comments,
     Note,
@@ -143,7 +141,7 @@
   async function verLoNuevo() {
     if (timeoutId) clearTimeout(timeoutId);
     timeoutId = undefined;
-    clearDraft(lessonId, lessonApi.currentLocale);
+    clearDraft(lessonId);
     await lessonApi.get(courseId, lessonId, { descartarLoMio: true });
   }
 
@@ -165,12 +163,6 @@
       lessonApi.isLoading = true;
       // La versión restaurada es la que tiene que quedar a la vista.
       await lessonApi.get(courseId, lessonId, { descartarLoMio: true });
-
-      if (lessonApi.success && lessonApi.lesson) {
-        if ($profile.locale) {
-          lessonApi.currentLocale = $profile.locale;
-        }
-      }
 
       lessonApi.isLoading = false;
     }
@@ -230,13 +222,13 @@
   };
 
   /** @returns si el texto quedó guardado. Un choque con otro guardado no lo guarda. */
-  async function saveOrUpdateTranslation(locale: TLocale, lessonId: string, opciones: { forzar?: boolean } = {}) {
-    const content = lessonApi.translations[lessonId]?.[locale] || '';
+  async function saveOrUpdateTranslation(lessonId: string, opciones: { forzar?: boolean } = {}) {
+    const content = lessonApi.translations[lessonId]?.[lessonApi.currentLocale] || '';
 
     if (!courseApi.course?.id) return false;
 
     // Use API to upsert lesson language (creates if doesn't exist, updates if exists)
-    return Boolean(await lessonApi.upsertLanguage(courseApi.course.id, lessonId, locale, content, opciones));
+    return Boolean(await lessonApi.upsertLanguage(courseApi.course.id, lessonId, content, opciones));
   }
 
   function hasLessonNoteContent(targetLessonId: string) {
@@ -273,14 +265,14 @@
         documents: lessonApi.lesson.documents || [],
         slug: isPublicCourse && lessonApi.lesson.slug ? lessonApi.lesson.slug : undefined
       }),
-      saveOrUpdateTranslation(lessonApi.currentLocale, lessonId, opciones)
+      saveOrUpdateTranslation(lessonId, opciones)
     ]);
 
     // Las dos mitades: antes alcanzaba con los datos de la lección, y un texto
     // que NO se guardó se daba por guardado y se le borraba el borrador local.
     if (isLessonUpdated && textoGuardado) {
       patchLessonListItemLocally();
-      clearDraft(lessonId, lessonApi.currentLocale);
+      clearDraft(lessonId);
       lessonApi.isDirty = false;
     }
   }
@@ -360,12 +352,12 @@
     if (draftCheckedForLesson === lessonId) return;
     draftCheckedForLesson = lessonId;
 
-    const draft = loadDraft(lessonId, lessonApi.currentLocale);
+    const draft = loadDraft(lessonId);
     if (!draft) return;
 
     const serverContent = lessonApi.translations[lessonId]?.[lessonApi.currentLocale] || '';
     if (draft.content === serverContent) {
-      clearDraft(lessonId, lessonApi.currentLocale);
+      clearDraft(lessonId);
       return;
     }
 
@@ -377,7 +369,7 @@
       lessonApi.translations[lessonId][lessonApi.currentLocale] = draft.content;
       lessonApi.isDirty = true;
     } else {
-      clearDraft(lessonId, lessonApi.currentLocale);
+      clearDraft(lessonId);
     }
   });
 
@@ -506,13 +498,6 @@
         </div>
 
         <RefreshPageData onRefresh={() => lessonApi.get(courseId, lessonId)} />
-
-        <!--
-          Teachers only. Picking a content locale is an authoring control: for a
-          student it offered languages the lesson has no translation for, and it
-          ate 120px of a header that is already tight once the AI panel is open.
-        -->
-        <LanguageSelector />
       </RoleBasedSecurity>
     </div>
   </Page.Action>

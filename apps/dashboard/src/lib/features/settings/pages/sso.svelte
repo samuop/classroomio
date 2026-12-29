@@ -68,7 +68,7 @@
     });
 
     if (result?.data) {
-      snackbar.success('SSO connection created successfully');
+      snackbar.success('snackbar.sso.created');
       // Refresh store to get latest data
       await ssoStore.refreshConfig();
     }
@@ -80,7 +80,7 @@
     if (result?.data) {
       // Update store directly
       ssoStore.updateConfig({ ...ssoStore.config!.config!, isActive: true });
-      snackbar.success('SSO connection activated');
+      snackbar.success('snackbar.sso.activated');
     }
     isActivating = false;
   }
@@ -93,7 +93,7 @@
     const result = await ssoApi.deleteConnection();
     if (result) {
       ssoStore.clear();
-      snackbar.success('SSO connection deleted');
+      snackbar.success('snackbar.sso.deleted');
     }
     isDeleting = false;
   }

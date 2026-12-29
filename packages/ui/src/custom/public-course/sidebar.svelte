@@ -45,7 +45,7 @@
 </script>
 
 <div class={cn('ui:flex ui:h-full ui:flex-col ui:bg-sidebar', className)}>
-  <nav class="ui:flex ui:flex-1 ui:flex-col ui:gap-6 ui:py-6 ui:px-2" aria-label="Course outline">
+  <nav class="ui:flex ui:flex-1 ui:flex-col ui:gap-6 ui:py-6 ui:px-2" aria-label="Contenido del curso">
     <Tooltip.Provider delayDuration={300}>
       {#each sections as section (section.id)}
         <div class="ui:flex ui:min-w-0 ui:flex-col ui:gap-2">

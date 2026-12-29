@@ -53,7 +53,7 @@ export class PeopleApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to list course members');
+          snackbar.error('snackbar.people.error.list');
         }
       }
     });
@@ -83,7 +83,7 @@ export class PeopleApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to add course members');
+          snackbar.error('snackbar.people.error.add');
         }
       }
     });
@@ -122,7 +122,7 @@ export class PeopleApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to create student invite');
+          snackbar.error('snackbar.people.error.invite');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -215,7 +215,7 @@ export class PeopleApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to list invites');
+          snackbar.error('snackbar.people.error.invites');
         }
       }
     });
@@ -241,7 +241,7 @@ export class PeopleApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to revoke invite');
+          snackbar.error('snackbar.people.error.revoke');
         }
       }
     });
@@ -267,7 +267,7 @@ export class PeopleApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to load invite audit');
+          snackbar.error('snackbar.people.error.audit');
         }
       }
     });
@@ -292,14 +292,14 @@ export class PeopleApi extends BaseApiWithErrors {
       logContext: 'updating course member',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Member updated successfully');
+          snackbar.success('snackbar.people.success.updated');
           this.success = true;
           this.errors = {};
         }
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to update course member');
+          snackbar.error('snackbar.people.error.update');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -328,14 +328,14 @@ export class PeopleApi extends BaseApiWithErrors {
       logContext: 'deleting course member',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Member removed successfully');
+          snackbar.success('snackbar.people.success.removed');
           this.success = true;
           this.errors = {};
         }
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to delete course member');
+          snackbar.error('snackbar.people.error.remove');
         }
       }
     });
@@ -362,7 +362,7 @@ export class PeopleApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to fetch user course analytics');
+          snackbar.error('snackbar.people.error.analytics');
         }
       }
     });

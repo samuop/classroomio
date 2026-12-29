@@ -3,7 +3,15 @@ import * as schema from '@db/schema';
 import type { TLessonLanguage, TLocale, TNewLessonLanguage } from '@db/types';
 import { and, desc, eq, lt, sql } from 'drizzle-orm';
 
+import { IDIOMA } from '@cio/utils/constants';
 import { db } from '@db/drizzle';
+
+/*
+ * Una lección tiene UN texto: el de `IDIOMA`. Todo lo que lee `lesson_language`
+ * filtra por ahí —también lo que trae «todas las filas»— porque en la base pueden
+ * quedar textos de cuando había diez idiomas, y mezclarlos es volver a tener dos
+ * versiones de la misma lección sin que nadie lo sepa.
+ */
 
 /**
  * El contenido de TODAS las lecciones de un curso, en una sola consulta.
@@ -36,7 +44,10 @@ export async function getCourseLessonContents(
 }
 
 export async function getLessonLanguagesByLessonId(lessonId: string): Promise<TLessonLanguage[]> {
-  const languages = await db.select().from(schema.lessonLanguage).where(eq(schema.lessonLanguage.lessonId, lessonId));
+  const languages = await db
+    .select()
+    .from(schema.lessonLanguage)
+    .where(and(eq(schema.lessonLanguage.lessonId, lessonId), eq(schema.lessonLanguage.locale, IDIOMA)));
 
   return languages;
 }
@@ -55,7 +66,10 @@ export async function getLessonLanguageByLessonIdAndLocale(
 }
 
 export async function createLessonLanguage(data: TNewLessonLanguage): Promise<TLessonLanguage> {
-  const [language] = await db.insert(schema.lessonLanguage).values(data).returning();
+  const [language] = await db
+    .insert(schema.lessonLanguage)
+    .values({ ...data, locale: IDIOMA })
+    .returning();
 
   return language;
 }
@@ -85,10 +99,10 @@ export async function deleteLessonLanguage(lessonId: string, locale: TLocale): P
 
 export async function upsertLessonLanguage(data: TNewLessonLanguage): Promise<TLessonLanguage> {
   // Check if exists
-  const existing = await getLessonLanguageByLessonIdAndLocale(data.lessonId!, data.locale || 'en');
+  const existing = await getLessonLanguageByLessonIdAndLocale(data.lessonId!, IDIOMA);
 
   if (existing) {
-    return updateLessonLanguage(data.lessonId!, data.locale || 'en', data);
+    return updateLessonLanguage(data.lessonId!, IDIOMA, { ...data, locale: IDIOMA });
   }
 
   return createLessonLanguage(data);

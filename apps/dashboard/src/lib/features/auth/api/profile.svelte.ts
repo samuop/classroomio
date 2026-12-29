@@ -1,10 +1,9 @@
 import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
-import type { TLocale, TProfile } from '@cio/db/types';
+import type { TProfile } from '@cio/db/types';
 import { ZChangeEmail, ZProfileUpdateForm } from '@cio/utils/validation/account';
 
 import type { TProfileUpdateForm as TProfileUpdateFormSchema } from '@cio/utils/validation/account';
 import { authClient } from '$lib/utils/services/auth/client';
-import { handleLocaleChange } from '$lib/utils/functions/translations';
 import { mapZodErrorsToTranslations } from '$lib/utils/validation';
 import { profile as profileStore } from '$lib/utils/store/user';
 import { snackbar } from '$features/ui/snackbar/store';
@@ -30,8 +29,7 @@ export class ProfileApi extends BaseApiWithErrors {
   private validateForm(fields: TProfileUpdateForm): boolean {
     const validationData = {
       fullname: fields.fullname,
-      username: fields.username,
-      locale: fields.locale
+      username: fields.username
     };
 
     const result = ZProfileUpdateForm.safeParse(validationData);
@@ -56,18 +54,12 @@ export class ProfileApi extends BaseApiWithErrors {
     }
   }
 
-  private buildProfileUpdates(
-    fields: TProfileUpdateForm,
-    locale: TLocale | undefined,
-    avatarUrl?: string
-  ): Partial<TProfile> {
+  private buildProfileUpdates(fields: TProfileUpdateForm, avatarUrl?: string): Partial<TProfile> {
     const profileUpdates: Partial<TProfile> = {};
 
     profileUpdates.fullname = fields.fullname;
 
     profileUpdates.username = fields.username;
-
-    profileUpdates.locale = locale;
 
     if (avatarUrl) {
       profileUpdates.avatarUrl = avatarUrl;
@@ -106,7 +98,7 @@ export class ProfileApi extends BaseApiWithErrors {
     }
   }
 
-  async submit(fields: TProfileUpdateForm, hasLangChanged: boolean, locale?: TLocale) {
+  async submit(fields: TProfileUpdateForm) {
     if (!this.validateForm(fields)) {
       return;
     }
@@ -126,13 +118,8 @@ export class ProfileApi extends BaseApiWithErrors {
       await this.updateUserInfo(fields, avatarUrl);
 
       // Update profile-specific fields via API route
-      const profileUpdates = this.buildProfileUpdates(fields, locale, avatarUrl);
+      const profileUpdates = this.buildProfileUpdates(fields, avatarUrl);
       await this.updateProfile(profileUpdates);
-
-      // Handle locale change if needed
-      if (hasLangChanged && locale) {
-        handleLocaleChange(locale);
-      }
 
       snackbar.success('snackbar.course_settings.success.update_successful');
       this.success = true;

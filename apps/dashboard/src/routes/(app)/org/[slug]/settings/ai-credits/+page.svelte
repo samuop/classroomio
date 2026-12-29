@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-  <title>AI Credits - {brandName}</title>
+  <title>{$t('page_titles.ai_credits')} - {brandName}</title>
 </svelte:head>
 
 <Page.Header>

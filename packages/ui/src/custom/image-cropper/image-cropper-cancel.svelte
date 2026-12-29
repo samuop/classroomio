@@ -24,5 +24,5 @@
   }}
 >
   <Trash2Icon />
-  <span>Cancel</span>
+  <span>Cancelar</span>
 </Button>

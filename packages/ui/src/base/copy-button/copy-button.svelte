@@ -45,12 +45,12 @@
   {#if clipboard.status === 'success'}
     <div in:scale={{ duration: animationDuration, start: 0.85 }}>
       <CheckIcon tabindex={-1} />
-      <span class="sr-only">Copied</span>
+      <span class="sr-only">Copiado</span>
     </div>
   {:else if clipboard.status === 'failure'}
     <div in:scale={{ duration: animationDuration, start: 0.85 }}>
       <XIcon tabindex={-1} />
-      <span class="sr-only">Failed to copy</span>
+      <span class="sr-only">No se pudo copiar</span>
     </div>
   {:else}
     <div in:scale={{ duration: animationDuration, start: 0.85 }}>

@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 import { defineConfig } from 'vitest/config';
 
 import { INTEGRATION_TESTS, testAlias } from './vitest.shared';
@@ -14,7 +16,12 @@ import { INTEGRATION_TESTS, testAlias } from './vitest.shared';
  */
 export default defineConfig({
   resolve: {
-    alias: testAlias
+    alias: {
+      ...testAlias,
+      // La API no depende de `postgres`: habla con la base a través de `@cio/db`.
+      // Un test que necesita una conexión propia usa el mismo cliente que ese paquete.
+      postgres: path.resolve(__dirname, '../../packages/db/node_modules/postgres')
+    }
   },
   test: {
     globals: true,

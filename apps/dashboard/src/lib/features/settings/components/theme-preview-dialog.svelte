@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import XIcon from '@lucide/svelte/icons/x';
@@ -50,13 +51,11 @@
     showCloseButton={false}
     class="ui:w-[calc(100vw-2rem)] ui:h-[calc(100vh-2rem)] ui:max-w-[calc(100vw-2rem)] ui:max-h-[calc(100vh-2rem)] ui:overflow-hidden ui:p-0 ui:gap-0 ui:sm:max-w-[calc(100vw-2rem)]"
   >
-    <Dialog.Title class="ui:sr-only">Theme preview</Dialog.Title>
-    <Dialog.Description class="ui:sr-only"
-      >Preview the selected landing page theme with sample content.</Dialog.Description
-    >
+    <Dialog.Title class="ui:sr-only">{$t('settings.landing_page.preview.title')}</Dialog.Title>
+    <Dialog.Description class="ui:sr-only">{$t('settings.landing_page.preview.description')}</Dialog.Description>
 
     <div class="absolute top-3 right-3 z-[9999]">
-      <IconButton variant="secondary" aria-label="Close preview" onclick={closePreview}>
+      <IconButton variant="secondary" aria-label={$t('common.close')} onclick={closePreview}>
         <XIcon size={16} />
       </IconButton>
     </div>

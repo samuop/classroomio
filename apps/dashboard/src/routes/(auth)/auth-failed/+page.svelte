@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import { brandName } from '$lib/utils/branding';
   import { page } from '$app/state';
   import AuthUI from '$features/ui/auth-ui.svelte';
@@ -16,7 +17,7 @@
 </script>
 
 <svelte:head>
-  <title>Reset Password - {brandName}</title>
+  <title>{$t('page_titles.auth_failed')} - {brandName}</title>
 </svelte:head>
 
 <AuthUI isLogin={false} showOnlyContent={true}>
@@ -26,19 +27,19 @@
       <Avatar.Fallback>{shortenName($currentOrgBrand.name || brandName)}</Avatar.Fallback>
     </Avatar.Root>
 
-    <p class="text-xl font-semibold">Something went wrong</p>
+    <p class="text-xl font-semibold">{$t('error_pages.unexpected.title')}</p>
 
     {#if errorCode}
       <Card.Description class="border px-2 py-1">
-        CODE: {errorCode}
+        {$t('error_pages.auth.code')}
+        {errorCode}
       </Card.Description>
     {/if}
 
     <Card.Description class="text-center">
-      We encountered an unexpected error. Please try again or return to the home page. If you're a developer, you can
-      find more information about the error here.
+      {$t('error_pages.auth.description')}
     </Card.Description>
 
-    <Button onclick={goHome} class="">Go Home</Button>
+    <Button onclick={goHome} class="">{$t('error_pages.go_home')}</Button>
   </div>
 </AuthUI>

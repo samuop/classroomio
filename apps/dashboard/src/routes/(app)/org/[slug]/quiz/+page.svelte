@@ -1,4 +1,5 @@
 <script>
+  import { t } from '$lib/utils/functions/translations';
   import { brandName } from '$lib/utils/branding';
   import { Quizzes, NewQuizModal, DeleteModal } from '$features/org';
   import { Button } from '@cio/ui/base/button';
@@ -8,7 +9,7 @@
 </script>
 
 <svelte:head>
-  <title>Interactive Quizzes - {brandName}</title>
+  <title>{$t('page_titles.quizzes')} - {brandName}</title>
 </svelte:head>
 
 <section class="mx-auto w-full max-w-6xl">

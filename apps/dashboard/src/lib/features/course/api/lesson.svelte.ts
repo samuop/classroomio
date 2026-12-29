@@ -51,6 +51,7 @@ import {
 } from '@cio/utils/validation/lesson';
 
 import type { TLocale } from '@cio/db/types';
+import { IDIOMA } from '@cio/utils/constants';
 import { findLessonMediaIndex, withLessonMediaIds } from '@cio/utils/functions/lesson-media-id';
 import type { LessonMediaRef } from '@cio/utils/functions/lesson-media-id';
 import { get } from 'svelte/store';
@@ -91,7 +92,12 @@ export class LessonApi extends BaseApiWithErrors {
       }
     >
   >({});
-  currentLocale = $state<TLocale>('en');
+  /**
+   * El idioma en que se lee y se escribe el texto. Constante, no estado: cuando
+   * se podía elegir arrancaba en 'en', y una lección recién creada se guardaba
+   * como inglés sin que nadie lo hubiera pedido. Ver `IDIOMA`.
+   */
+  readonly currentLocale = IDIOMA;
   isSaving = $state(false);
   isDirty = $state(false);
   isCommenting = $state(false);
@@ -112,7 +118,7 @@ export class LessonApi extends BaseApiWithErrors {
    * acá había texto sin guardar. Mientras esté puesto, nada se guarda solo: lo
    * decide la docente (ver lo nuevo, o guardar lo suyo igual).
    */
-  conflicto = $state<{ lessonId: string; locale: TLocale } | null>(null);
+  conflicto = $state<{ lessonId: string } | null>(null);
 
   /**
    * Gets a lesson by ID
@@ -143,7 +149,7 @@ export class LessonApi extends BaseApiWithErrors {
             llegada.lessonLanguages?.find((idioma) => idioma.locale === this.currentLocale)?.content ?? '';
 
           if (delServidor !== (this.base[llegada.id]?.[this.currentLocale] ?? '')) {
-            this.conflicto = { lessonId: llegada.id, locale: this.currentLocale };
+            this.conflicto = { lessonId: llegada.id };
           }
 
           return;
@@ -732,15 +738,12 @@ export class LessonApi extends BaseApiWithErrors {
    * una imagen rehechos): pasa a ser también la base, o el próximo guardado
    * del editor chocaría contra un cambio que hizo esta misma pantalla.
    */
-  updateTranslation(lessonId: string, locale: TLocale, content: string) {
+  updateTranslation(lessonId: string, content: string) {
     this.translations = {
       ...this.translations,
-      [lessonId]: {
-        ...this.translations[lessonId],
-        [locale]: content
-      }
+      [lessonId]: { [IDIOMA]: content }
     };
-    this.base[lessonId] = { ...this.base[lessonId], [locale]: content };
+    this.base[lessonId] = { [IDIOMA]: content };
   }
 
   /** Position of the diagram currently being redrawn, or null when idle. */
@@ -760,7 +763,6 @@ export class LessonApi extends BaseApiWithErrors {
   async regenerateDiagram(params: {
     lessonId: string;
     courseId: string;
-    locale: TLocale;
     index: number;
     instruction?: string;
   }): Promise<boolean> {
@@ -774,7 +776,6 @@ export class LessonApi extends BaseApiWithErrors {
             param: { lessonId: params.lessonId },
             json: {
               courseId: params.courseId,
-              locale: params.locale,
               index: params.index,
               instruction: params.instruction
             }
@@ -784,7 +785,7 @@ export class LessonApi extends BaseApiWithErrors {
       logContext: 'regenerating lesson diagram',
       onSuccess: (result) => {
         const data = result.data as { content: string; warnings: string[] };
-        this.updateTranslation(params.lessonId, params.locale, data.content);
+        this.updateTranslation(params.lessonId, data.content);
         this.diagramWarnings = { ...this.diagramWarnings, [params.index]: data.warnings ?? [] };
         ok = true;
       }
@@ -808,7 +809,6 @@ export class LessonApi extends BaseApiWithErrors {
   async regenerateImage(params: {
     lessonId: string;
     courseId: string;
-    locale: TLocale;
     index: number;
     instruction?: string;
   }): Promise<boolean> {
@@ -822,7 +822,6 @@ export class LessonApi extends BaseApiWithErrors {
             param: { lessonId: params.lessonId },
             json: {
               courseId: params.courseId,
-              locale: params.locale,
               index: params.index,
               instruction: params.instruction
             }
@@ -831,7 +830,7 @@ export class LessonApi extends BaseApiWithErrors {
         ),
       logContext: 'regenerating lesson image',
       onSuccess: (result) => {
-        this.updateTranslation(params.lessonId, params.locale, (result.data as { content: string }).content);
+        this.updateTranslation(params.lessonId, (result.data as { content: string }).content);
         ok = true;
       }
     });
@@ -848,7 +847,6 @@ export class LessonApi extends BaseApiWithErrors {
   async convertDiagramToImage(params: {
     lessonId: string;
     courseId: string;
-    locale: TLocale;
     index: number;
     subject: string;
   }): Promise<boolean> {
@@ -862,7 +860,6 @@ export class LessonApi extends BaseApiWithErrors {
             param: { lessonId: params.lessonId },
             json: {
               courseId: params.courseId,
-              locale: params.locale,
               index: params.index,
               subject: params.subject
             }
@@ -871,7 +868,7 @@ export class LessonApi extends BaseApiWithErrors {
         ),
       logContext: 'replacing a diagram with an image',
       onSuccess: (result) => {
-        this.updateTranslation(params.lessonId, params.locale, (result.data as { content: string }).content);
+        this.updateTranslation(params.lessonId, (result.data as { content: string }).content);
         // The diagram is gone, so any warning that referred to it is stale.
         const { [params.index]: _removed, ...rest } = this.diagramWarnings;
         this.diagramWarnings = rest;
@@ -1018,32 +1015,26 @@ export class LessonApi extends BaseApiWithErrors {
   }
 
   /**
-   * Gets lesson version history for a lesson and locale
+   * Gets lesson version history for a lesson
    * @param courseId Course ID
    * @param lessonId Lesson ID
-   * @param locale Locale
    * @param endRange End range for pagination (0-indexed, inclusive)
    * @returns Lesson history data or null on error
    */
-  async getHistory(courseId: string, lessonId: string, locale: TLocale, endRange: number) {
+  async getHistory(courseId: string, lessonId: string, endRange: number) {
     return this.execute<GetLessonHistoryRequest>({
       requestFn: () =>
         classroomio.course[':courseId']['lesson'][':lessonId']['history'].$get({
           param: { courseId, lessonId },
-          query: { locale, endRange: endRange.toString() }
+          query: { endRange: endRange.toString() }
         }),
       logContext: 'fetching lesson history'
     });
   }
 
   /**
-   * Creates or updates a lesson language translation (upsert)
-   * @param courseId Course ID
-   * @param lessonId Lesson ID
-   * @param locale Locale
-   * @param content Translation content
-   */
-  /**
+   * Guarda el texto de la lección (lo crea si no tenía).
+   *
    * Con el texto viaja la huella de la base: si la lección ya es otra en el
    * servidor, el guardado se rechaza (409) y queda marcado el choque en vez de
    * pisar lo que otro guardó. `forzar` es la decisión de guardar lo propio
@@ -1051,20 +1042,14 @@ export class LessonApi extends BaseApiWithErrors {
    *
    * @returns la respuesta si se guardó; nada si no (un choque incluido).
    */
-  async upsertLanguage(
-    courseId: string,
-    lessonId: string,
-    locale: TLocale,
-    content: string,
-    opciones: { forzar?: boolean } = {}
-  ) {
-    const baseHash = opciones.forzar ? undefined : await huellaDelTexto(this.base[lessonId]?.[locale] ?? '');
+  async upsertLanguage(courseId: string, lessonId: string, content: string, opciones: { forzar?: boolean } = {}) {
+    const baseHash = opciones.forzar ? undefined : await huellaDelTexto(this.base[lessonId]?.[IDIOMA] ?? '');
 
     return this.execute<GetLessonLanguageRequest>({
       requestFn: () =>
         classroomio.course[':courseId'].lesson[':lessonId'].language.$post({
           param: { courseId, lessonId },
-          json: { locale, content, ...(baseHash ? { baseHash } : {}) }
+          json: { content, ...(baseHash ? { baseHash } : {}) }
         }),
       logContext: 'upserting lesson language',
       onSuccess: (response) => {
@@ -1073,12 +1058,12 @@ export class LessonApi extends BaseApiWithErrors {
         // Lo que el servidor guardó (ya saneado) es la base del próximo guardado.
         const guardado = (response.data as { content?: string | null } | undefined)?.content;
 
-        this.base[lessonId] = { ...this.base[lessonId], [locale]: guardado ?? content };
+        this.base[lessonId] = { [IDIOMA]: guardado ?? content };
         if (this.conflicto?.lessonId === lessonId) this.conflicto = null;
       },
       onError: (resultado) => {
         if (typeof resultado !== 'string' && (resultado as { code?: string }).code === CODIGO_LECCION_CAMBIADA) {
-          this.conflicto = { lessonId, locale };
+          this.conflicto = { lessonId };
           return;
         }
 
@@ -1104,12 +1089,7 @@ export class LessonApi extends BaseApiWithErrors {
         videos: this.lesson.videos || [],
         documents: this.lesson.documents || []
       }),
-      this.upsertLanguage(
-        courseId,
-        lessonId,
-        this.currentLocale,
-        this.translations[lessonId]?.[this.currentLocale] || ''
-      )
+      this.upsertLanguage(courseId, lessonId, this.translations[lessonId]?.[IDIOMA] || '')
     ]);
 
     // Un choque no guardó el texto: sigue habiendo cambios sin guardar.

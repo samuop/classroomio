@@ -40,7 +40,6 @@
   import { IconButton } from '@cio/ui/custom/icon-button';
   import UpdateDescription from '$features/course/components/exercise/update-description.svelte';
   import PreguntasARevisar from '$features/course/components/exercise/preguntas-a-revisar.svelte';
-  import { profile } from '$lib/utils/store/user';
   import { ContentNavigationActions } from '$features/course/components/lesson';
   import {
     // RefreshPageData,
@@ -204,7 +203,7 @@
         ...questionErrors,
         ...sectionValidationErrors
       });
-      snackbar.error('Please fix all validation errors before saving');
+      snackbar.error('snackbar.exercise.fix_errors');
       return;
     }
 
@@ -250,7 +249,7 @@
       // Check if there are validation errors from the API
       if (Object.keys(exerciseApi.errors || {}).length > 0) {
         console.log('Validation errors from API:', exerciseApi.errors);
-        snackbar.error('Please fix all validation errors before saving');
+        snackbar.error('snackbar.exercise.fix_errors');
         isSaving = false;
         return;
       }
@@ -390,7 +389,7 @@
 <Page.Header isSticky={true} class="top-12! z-100! min-h-[36px]">
   <Page.HeaderContent>
     <Page.Title class="flex flex-col gap-2">
-      <span>{$questionnaire.title || 'Exercise'}</span>
+      <span>{$questionnaire.title || $t('page_titles.exercise')}</span>
       <RoleBasedSecurity allowedRoles={[1, 2]}>
         {#if teacherAutoGradeBadge === 'auto'}
           <Badge variant="outline" class="font-normal">
@@ -453,7 +452,7 @@
                 <DropdownMenu.Trigger>
                   <Button variant="ghost" size="icon" class="h-8 w-8">
                     <EllipsisVerticalIcon class="h-5 w-5" />
-                    <span class="sr-only">Open menu</span>
+                    <span class="sr-only">{$t('common.open_menu')}</span>
                   </Button>
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Content align="end">
@@ -520,7 +519,7 @@
           </UnderlineTabs.List>
           <UnderlineTabs.Content value="questions" class="mx-auto w-full md:max-w-3xl">
             {#if courseApi.course?.id && exerciseId}
-              <PreguntasARevisar courseId={courseApi.course.id} {exerciseId} locale={$profile.locale ?? 'en'} />
+              <PreguntasARevisar courseId={courseApi.course.id} {exerciseId} />
             {/if}
             <UpdateDescription {preview} />
             {#if !preview}

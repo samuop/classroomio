@@ -68,7 +68,7 @@
         <Item.Description>{$t('settings.billing.active')}</Item.Description>
       </Item.Content>
       <Item.Actions>
-        <Button size="sm" variant="outline" onclick={openUpgradeModal}>Upgrade</Button>
+        <Button size="sm" variant="outline" onclick={openUpgradeModal}>{$t('settings.billing.upgrade_action')}</Button>
       </Item.Actions>
     </Item.Root>
   {:else}

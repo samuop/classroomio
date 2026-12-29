@@ -6,9 +6,9 @@ import { brandName } from '$lib/utils/branding';
 
 const isSelfHosted = PUBLIC_IS_SELFHOSTED === 'true';
 
-const DEFAULT_TITLE = `${brandName} | Learning Platform`;
+const DEFAULT_TITLE = `${brandName} | Campus de capacitación`;
 const DEFAULT_DESCRIPTION =
-  'A flexible, user-friendly platform for creating, managing, and delivering courses for companies and training organisations';
+  'Cursos y capacitaciones para empresas: contenido, ejercicios, seguimiento y certificados en un solo lugar.';
 /**
  * Sin imagen por defecto, a propósito.
  *
@@ -54,7 +54,7 @@ function resolveOgImageUrl(url: URL, orgSiteInfo: OrgSiteInfo): string | null {
 export function getBaseMetaTags(url: URL, orgSiteInfo: OrgSiteInfo): MetaTagsProps {
   const title =
     env.PUBLIC_APP_TITLE?.trim() ||
-    (isSelfHosted && orgSiteInfo.org?.name ? `${orgSiteInfo.org.name} | Learning Platform` : DEFAULT_TITLE);
+    (isSelfHosted && orgSiteInfo.org?.name ? `${orgSiteInfo.org.name} | Campus de capacitación` : DEFAULT_TITLE);
 
   const description = env.PUBLIC_APP_DESCRIPTION?.trim() || DEFAULT_DESCRIPTION;
 
@@ -72,7 +72,7 @@ export function getBaseMetaTags(url: URL, orgSiteInfo: OrgSiteInfo): MetaTagsPro
     openGraph: {
       type: 'website',
       url: new URL(url.pathname, url.origin).href,
-      locale: 'en_US',
+      locale: 'es_AR',
       title,
       description,
       siteName,

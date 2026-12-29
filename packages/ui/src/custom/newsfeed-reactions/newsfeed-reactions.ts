@@ -1,8 +1,8 @@
 export const NEWSFEED_REACTION_OPTIONS = [
-  { type: 'clap', emoji: '👏', label: 'Clap' },
-  { type: 'smile', emoji: '😀', label: 'Smile' },
-  { type: 'thumbsup', emoji: '👍', label: 'Thumbs up' },
-  { type: 'thumbsdown', emoji: '👎', label: 'Thumbs down' }
+  { type: 'clap', emoji: '👏', label: 'Aplauso' },
+  { type: 'smile', emoji: '😀', label: 'Sonrisa' },
+  { type: 'thumbsup', emoji: '👍', label: 'Me gusta' },
+  { type: 'thumbsdown', emoji: '👎', label: 'No me gusta' }
 ] as const;
 
 export type NewsfeedReactionType = (typeof NEWSFEED_REACTION_OPTIONS)[number]['type'];

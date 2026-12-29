@@ -118,7 +118,7 @@
 </script>
 
 <svelte:head>
-  <title>Welcome back to {$currentOrgBrand.name || brandName}</title>
+  <title>{$t('page_titles.login')} - {$currentOrgBrand.name || brandName}</title>
 </svelte:head>
 
 {#snippet getPasswordAuthAlternative()}

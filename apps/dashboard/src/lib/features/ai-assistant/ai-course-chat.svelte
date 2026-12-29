@@ -98,8 +98,8 @@
   } from '$features/ai-assistant/utils/types';
   import { getCourseTemplate, type CourseTemplateId, type TemplateFormField } from '@cio/ai-assistant';
   import {
-    AI_ASSISTANT_QUICK_ACTION_ENTRIES,
-    STUDENT_QUICK_ACTION_ENTRIES
+    AI_ASSISTANT_QUICK_ACTIONS,
+    STUDENT_QUICK_ACTIONS
   } from '$features/ai-assistant/utils/constants';
   import { cuerpoDelPedido } from '$features/ai-assistant/utils/pedido-del-chat';
 
@@ -579,13 +579,7 @@
         context: {
           lessonId: page.params?.lessonId,
           exerciseId: page.params?.exerciseId,
-          documentId: uploadedDocument?.id,
-          // When a lesson is open, currentLocale was set to that lesson's editing
-          // locale (lesson.svelte sets it to $profile.locale on mount). During course
-          // generation from the chat there is NO open lesson, so currentLocale is still
-          // its default 'en' — which mislabels Spanish content as English and makes the
-          // editor show lessons as "empty". Fall back to the user's profile locale.
-          locale: page.params?.lessonId ? lessonApi.currentLocale : $profile.locale
+          documentId: uploadedDocument?.id
         }
       }),
       // Sólo el mensaje nuevo: la conversación la tiene el servidor. Ver
@@ -1452,7 +1446,7 @@
     return null;
   });
 
-  const quickActions = $derived(isStudent ? [...STUDENT_QUICK_ACTION_ENTRIES] : [...AI_ASSISTANT_QUICK_ACTION_ENTRIES]);
+  const quickActions = $derived(isStudent ? STUDENT_QUICK_ACTIONS : AI_ASSISTANT_QUICK_ACTIONS);
 
   // Student-facing per-learner monthly cap (100 messages). Hidden when the agent reports
   // no tutor data (e.g. provider unconfigured) so we don't render a 0/0 bar.

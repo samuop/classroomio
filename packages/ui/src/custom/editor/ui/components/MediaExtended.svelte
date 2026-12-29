@@ -156,7 +156,7 @@
         <div
           role="button"
           tabindex="0"
-          aria-label="Back"
+          aria-label="Cambiar el tamaño"
           class="ui:absolute ui:inset-y-0 ui:z-20 ui:flex ui:w-[25px] ui:cursor-col-resize ui:items-center ui:justify-start ui:p-2"
           style="left: 0px"
           onmousedown={(event: MouseEvent) => {
@@ -174,7 +174,7 @@
         <div
           role="button"
           tabindex="0"
-          aria-label="Back"
+          aria-label="Cambiar el tamaño"
           class="ui:absolute ui:inset-y-0 ui:z-20 ui:flex ui:w-[25px] ui:cursor-col-resize ui:items-center ui:justify-end ui:p-2"
           style="right: 0px"
           onmousedown={(event: MouseEvent) => {
@@ -199,7 +199,7 @@
             variant="ghost"
             class={cn('ui:size-6 ui:p-0', node.attrs.align === 'left' && 'bg-muted')}
             onclick={() => updateAttributes({ align: 'left' })}
-            title="Align Left"
+            title="Alinear a la izquierda"
           >
             <AlignLeft class="ui:size-4" />
           </Button>
@@ -207,7 +207,7 @@
             variant="ghost"
             class={cn('ui:size-6 ui:p-0', node.attrs.align === 'center' && 'bg-muted')}
             onclick={() => updateAttributes({ align: 'center' })}
-            title="Align Center"
+            title="Centrar"
           >
             <AlignCenter class="ui:size-4" />
           </Button>
@@ -215,14 +215,14 @@
             variant="ghost"
             class={cn('ui:size-6 ui:p-0', node.attrs.align === 'right' && 'bg-muted')}
             onclick={() => updateAttributes({ align: 'right' })}
-            title="Align Right"
+            title="Alinear a la derecha"
           >
             <AlignRight class="ui:size-4" />
           </Button>
           <DropdownMenu.Root bind:open={openedMore} onOpenChange={(value) => (openedMore = value)}>
             <DropdownMenu.Trigger
               class={buttonVariants({ variant: 'ghost', class: 'size-6 p-0' })}
-              title="More Options"
+              title="Más opciones"
             >
               <EllipsisVertical class="ui:size-4" />
             </DropdownMenu.Trigger>
@@ -231,18 +231,18 @@
                 onclick={() => {
                   if (node.attrs.title === null || node.attrs.title.trim() === '')
                     updateAttributes({
-                      title: 'Image Caption'
+                      title: 'Pie de imagen'
                     });
                 }}
               >
-                <Captions class="ui:mr-1 ui:size-4" /> Caption
+                <Captions class="ui:mr-1 ui:size-4" /> Pie de imagen
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 onclick={() => {
                   duplicateContent(editor, node);
                 }}
               >
-                <CopyIcon class="ui:mr-1 ui:size-4" /> Duplicate
+                <CopyIcon class="ui:mr-1 ui:size-4" /> Duplicar
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 onclick={() => {
@@ -251,7 +251,7 @@
                   });
                 }}
               >
-                <Fullscreen class="ui:mr-1 ui:size-4" /> Full Screen
+                <Fullscreen class="ui:mr-1 ui:size-4" /> Ancho completo
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 onclick={() => {
@@ -259,7 +259,7 @@
                 }}
                 class="ui:text-destructive"
               >
-                <Trash class="ui:mr-1 ui:size-4" /> Delete
+                <Trash class="ui:mr-1 ui:size-4" /> Eliminar
               </DropdownMenu.Item>
             </DropdownMenu.Content>
           </DropdownMenu.Root>

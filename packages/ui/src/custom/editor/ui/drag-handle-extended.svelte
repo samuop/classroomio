@@ -146,25 +146,25 @@
       <DropdownMenu.Separator />
       <DropdownMenu.Item onclick={handleAddNodeNext}>
         <Plus />
-        Add Node
+        Agregar un bloque
       </DropdownMenu.Item>
       <DropdownMenu.Item onclick={handleRemoveFormatting}>
         <RemoveFormatting />
-        Remove Formatting
+        Quitar el formato
       </DropdownMenu.Item>
       <DropdownMenu.Separator />
       <DropdownMenu.Item onclick={handleDuplicate}>
         <Duplicate />
-        Duplicate Node
+        Duplicar el bloque
       </DropdownMenu.Item>
       <DropdownMenu.Item onclick={handleCopyToClipboard}>
         <Clipboard />
-        Copy to clipboard
+        Copiar
       </DropdownMenu.Item>
       <DropdownMenu.Separator />
       <DropdownMenu.Item onclick={handleDelete}>
         <Delete class="ui:text-destructive" />
-        Delete Node
+        Eliminar el bloque
       </DropdownMenu.Item>
     </DropdownMenu.Content>
   </DropdownMenu.Root>

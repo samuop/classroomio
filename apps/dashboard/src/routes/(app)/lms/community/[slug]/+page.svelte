@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import { brandName } from '$lib/utils/branding';
   import { CommunityQuestionPage } from '$features/community/pages';
   import { resolve } from '$app/paths';
@@ -10,7 +11,7 @@
 </script>
 
 <svelte:head>
-  <title>Question - {brandName}</title>
+  <title>{$t('page_titles.community_question')} - {brandName}</title>
 </svelte:head>
 
 <CommunityQuestionPage slug={data.slug} backHref={resolve(communityPath, {})} />

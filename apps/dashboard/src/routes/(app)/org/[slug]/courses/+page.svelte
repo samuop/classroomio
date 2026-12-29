@@ -203,7 +203,7 @@
 </script>
 
 <svelte:head>
-  <title>Courses - {brandName}</title>
+  <title>{$t('page_titles.courses')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="w-full">

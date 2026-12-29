@@ -2,18 +2,8 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
-// Locales for relative-time output. Spanish is the platform default; the others
-// match the languages the app ships. dayjs falls back to 'en' for any unmapped.
 import 'dayjs/locale/es';
-import 'dayjs/locale/fr';
-import 'dayjs/locale/pt';
-import 'dayjs/locale/de';
-import 'dayjs/locale/ru';
-import 'dayjs/locale/pl';
-import 'dayjs/locale/hi';
-import 'dayjs/locale/vi';
-import 'dayjs/locale/da';
-import { LOCALE_STORAGE_KEY } from '$lib/utils/functions/translations';
+import { IDIOMA } from '@cio/utils/constants';
 
 dayjs.extend(relativeTime);
 dayjs.extend(utc);
@@ -30,22 +20,12 @@ dayjs.extend(timezone);
  */
 export const DISPLAY_TIMEZONE = 'America/Argentina/Buenos_Aires';
 
-// Default to Spanish so server-rendered / first-paint relative times aren't in
-// English before the persisted locale is read.
-dayjs.locale('es');
+// Para todo dayjs: sin esto cae en inglés. Ver `IDIOMA`.
+dayjs.locale(IDIOMA);
 
-/** Reads the persisted UI locale (browser only) so dayjs matches the language. */
-function activeDayjsLocale(): string {
-  if (typeof localStorage === 'undefined') return 'es';
-  return localStorage.getItem(LOCALE_STORAGE_KEY) || 'es';
-}
-
-/**
- * Localized "hace un día" / "a day ago" style relative time. Uses dayjs's own
- * localized `fromNow()` (no hardcoded " ago"), keyed off the active UI locale.
- */
+/** «hace un día», con el `fromNow()` de dayjs. */
 export const calDateDiff = (date: string | number | Date): string => {
-  return dayjs(date).locale(activeDayjsLocale()).fromNow();
+  return dayjs(date).fromNow();
 };
 
 /**
@@ -60,7 +40,7 @@ export const formatDisplayDate = (date: string | number | Date | null | undefine
   const parsed = dayjs(date);
   if (!parsed.isValid()) return '';
 
-  return parsed.tz(DISPLAY_TIMEZONE).locale(activeDayjsLocale()).format('D [de] MMM [de] YYYY');
+  return parsed.tz(DISPLAY_TIMEZONE).format('D [de] MMM [de] YYYY');
 };
 
 /**
@@ -89,7 +69,7 @@ export const formatDisplayDateTime = (date: string | number | Date | null | unde
   const parsed = dayjs(date);
   if (!parsed.isValid()) return '';
 
-  return parsed.tz(DISPLAY_TIMEZONE).locale(activeDayjsLocale()).format('D [de] MMM [de] YYYY, HH:mm');
+  return parsed.tz(DISPLAY_TIMEZONE).format('D [de] MMM [de] YYYY, HH:mm');
 };
 
 /**
@@ -110,7 +90,7 @@ export const formatChatMessageTime = (
   const parsed = dayjs(at);
   if (!parsed.isValid()) return '';
 
-  const local = parsed.tz(DISPLAY_TIMEZONE).locale(activeDayjsLocale());
+  const local = parsed.tz(DISPLAY_TIMEZONE);
   const hoy = dayjs(ahora).tz(DISPLAY_TIMEZONE);
   const hora = local.format('HH:mm');
   // Se compara el día ya pasado a hora argentina: `isSame` con zona compara en la del sistema.
@@ -132,7 +112,7 @@ export const formatChatMessageFullDate = (at: string | number | Date | null | un
   const parsed = dayjs(at);
   if (!parsed.isValid()) return '';
 
-  return parsed.tz(DISPLAY_TIMEZONE).locale(activeDayjsLocale()).format('dddd D [de] MMMM [de] YYYY, HH:mm');
+  return parsed.tz(DISPLAY_TIMEZONE).format('dddd D [de] MMMM [de] YYYY, HH:mm');
 };
 
 export const getGreeting = () => {

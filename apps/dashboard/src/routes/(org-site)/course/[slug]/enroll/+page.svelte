@@ -114,7 +114,7 @@
 </script>
 
 <svelte:head>
-  <title>Join {data.course?.title ?? 'Course'} on {brandName}</title>
+  <title>{data.course?.title ?? $t('page_titles.course')} - {brandName}</title>
   <meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 

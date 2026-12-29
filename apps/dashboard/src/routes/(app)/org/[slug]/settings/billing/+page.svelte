@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-  <title>Billing - {brandName}</title>
+  <title>{$t('page_titles.billing')} - {brandName}</title>
 </svelte:head>
 
 <Page.Header>

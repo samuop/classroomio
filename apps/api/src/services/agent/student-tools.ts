@@ -13,13 +13,12 @@ import { isLocked } from '@api/services/course/locked-content';
 import { AppError } from '@api/utils/errors';
 import { verifyExerciseBelongsToCourse, verifyLessonBelongsToCourse } from './chat-context';
 import { semanticSearchCourse } from './embeddings';
-import { contenidoEnIdioma } from './lesson-content-locale';
 import {
   dedupeByLesson,
   mergeCourseSearchResults,
   type CourseSearchHit
 } from './course-search-merge';
-import type { TLocale } from '@db/types';
+import { IDIOMA } from '@cio/utils/constants';
 
 /**
  * Student agent tools — read-only, course-scoped.
@@ -214,8 +213,7 @@ export function buildStudentAgentTools(
   orgId: string,
   userId: string,
   courseId: string,
-  _settings: AiTutorSettings,
-  locale: TLocale = 'en'
+  _settings: AiTutorSettings
 ): ToolSet {
   return {
     list_course_outline: tool({
@@ -282,8 +280,7 @@ export function buildStudentAgentTools(
             note?: string | null;
             lessonLanguages?: Array<{ locale: string; content: string | null }>;
           };
-          // Si la lección no está en el idioma del pedido, sirve la que haya (ver contenidoEnIdioma).
-          const content = contenidoEnIdioma(lessonWithLangs.lessonLanguages, locale);
+          const content = lessonWithLangs.lessonLanguages?.find((ll) => ll.locale === IDIOMA)?.content ?? null;
 
           return {
             id: lesson.id,
@@ -364,7 +361,7 @@ export function buildStudentAgentTools(
             const semantic = await semanticSearchCourse({
               courseId,
               query: args.query,
-              locale,
+              locale: IDIOMA,
               limit: limit * SEMANTIC_CHUNK_OVERFETCH,
               onlyUnlocked: true
             });
@@ -408,7 +405,7 @@ export function buildStudentAgentTools(
             .from(schema.lesson)
             .leftJoin(
               schema.lessonLanguage,
-              and(eq(schema.lessonLanguage.lessonId, schema.lesson.id), eq(schema.lessonLanguage.locale, locale))
+              and(eq(schema.lessonLanguage.lessonId, schema.lesson.id), eq(schema.lessonLanguage.locale, IDIOMA))
             )
             .where(
               and(

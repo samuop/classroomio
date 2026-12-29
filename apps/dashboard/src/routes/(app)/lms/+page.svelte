@@ -65,7 +65,7 @@
 </script>
 
 <svelte:head>
-  <title>Student Dashboard - {brandName}</title>
+  <title>{$t('page_titles.home')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="mx-auto w-full max-w-4xl">

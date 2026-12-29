@@ -13,6 +13,7 @@ import type {
 import { and, db, desc, eq, inArray, lt, sql } from '@db/drizzle';
 
 import type { DbOrTxClient } from '@db/drizzle';
+import { IDIOMA } from '@cio/utils/constants';
 import { withLessonMediaIds } from '@cio/utils/functions/lesson-media-id';
 
 /**
@@ -59,7 +60,7 @@ export async function getLessonById(lessonId: string): Promise<LessonById | null
     const lessonLanguages = await db
       .select()
       .from(schema.lessonLanguage)
-      .where(eq(schema.lessonLanguage.lessonId, lessonId));
+      .where(and(eq(schema.lessonLanguage.lessonId, lessonId), eq(schema.lessonLanguage.locale, IDIOMA)));
 
     return {
       ...lesson,
@@ -335,7 +336,10 @@ export async function upsertLessonCompletion(data: TNewLessonCompletion): Promis
 export async function getLessonLanguagesByLessonIds(lessonIds: string[]) {
   if (lessonIds.length === 0) return [];
   try {
-    return db.select().from(schema.lessonLanguage).where(inArray(schema.lessonLanguage.lessonId, lessonIds));
+    return db
+      .select()
+      .from(schema.lessonLanguage)
+      .where(and(inArray(schema.lessonLanguage.lessonId, lessonIds), eq(schema.lessonLanguage.locale, IDIOMA)));
   } catch (error) {
     console.error('getLessonLanguagesByLessonIds error:', error);
     throw new Error(
@@ -347,7 +351,10 @@ export async function getLessonLanguagesByLessonIds(lessonIds: string[]) {
 export async function createLessonLanguages(values: TNewLessonLanguage[]) {
   if (values.length === 0) return [];
   try {
-    return db.insert(schema.lessonLanguage).values(values).returning();
+    return db
+      .insert(schema.lessonLanguage)
+      .values(values.map((valor) => ({ ...valor, locale: IDIOMA })))
+      .returning();
   } catch (error) {
     console.error('createLessonLanguages error:', error);
     throw new Error(`Failed to create lesson languages: ${error instanceof Error ? error.message : 'Unknown error'}`);
@@ -355,15 +362,13 @@ export async function createLessonLanguages(values: TNewLessonLanguage[]) {
 }
 
 /**
- * Gets lesson version history for a lesson and locale
+ * Gets lesson version history for a lesson
  * @param lessonId Lesson ID
- * @param locale Locale
  * @param endRange End range for pagination (0-indexed, inclusive)
  * @returns Array of lesson version history entries
  */
 export async function getLessonVersionHistory(
   lessonId: string,
-  locale: string,
   endRange: number
 ): Promise<
   Array<{
@@ -378,7 +383,7 @@ export async function getLessonVersionHistory(
     const result = await db
       .select()
       .from(schema.lessonVersions)
-      .where(and(eq(schema.lessonVersions.lessonId, lessonId), eq(schema.lessonVersions.locale, locale as any)))
+      .where(and(eq(schema.lessonVersions.lessonId, lessonId), eq(schema.lessonVersions.locale, IDIOMA)))
       .orderBy(desc(schema.lessonVersions.timestamp))
       .limit(endRange + 1);
 

@@ -74,7 +74,7 @@
             goto(`/courses/${courseId}/lessons`);
           }
         } else {
-          snackbar.info('setup.info_course');
+          snackbar.info('snackbar.setup.info_course');
         }
         break;
 
@@ -88,7 +88,7 @@
             goto(`/courses/${courseId}/lessons/${lessonId}`);
           }
         } else {
-          snackbar.info('setup.info_lesson');
+          snackbar.info('snackbar.setup.info_lesson');
         }
         break;
 
@@ -100,7 +100,7 @@
             goto(`/courses/${courseId}/settings`);
           }
         } else {
-          snackbar.info('setup.info_course');
+          snackbar.info('snackbar.setup.info_course');
         }
         break;
 
@@ -116,7 +116,7 @@
 </script>
 
 <svelte:head>
-  <title>Setup - {brandName}</title>
+  <title>{$t('page_titles.setup')} - {brandName}</title>
 </svelte:head>
 
 <Page.Root class="w-full md:max-w-4xl lg:mx-auto">

@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 
-import { ContentType } from '@cio/utils/constants';
+import { ContentType, IDIOMA } from '@cio/utils/constants';
 import { db, sql as drizzleSql } from '@db/drizzle';
 
 export type CourseContentItemRow = {
@@ -95,6 +95,7 @@ export async function getCourseContentItems(courseId: string, profileId?: string
             SELECT 1
             FROM lesson_language
             WHERE lesson_language.lesson_id = lesson.id
+              AND lesson_language.locale = ${IDIOMA}
               AND length(
                 trim(
                   regexp_replace(

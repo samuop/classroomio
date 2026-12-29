@@ -44,8 +44,8 @@
       {side}
     >
       <Sheet.Header class="sr-only">
-        <Sheet.Title>Sidebar</Sheet.Title>
-        <Sheet.Description>Displays the mobile sidebar.</Sheet.Description>
+        <Sheet.Title>Menú</Sheet.Title>
+        <Sheet.Description>El menú de navegación.</Sheet.Description>
       </Sheet.Header>
       <div class="ui:flex ui:h-full ui:w-full ui:flex-col">
         {@render children?.()}

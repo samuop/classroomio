@@ -81,7 +81,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to list newsfeed');
+          snackbar.error('snackbar.newsfeed.error.list');
         }
       }
     });
@@ -99,7 +99,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       logContext: 'fetching newsfeed item',
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to fetch newsfeed item');
+          snackbar.error('snackbar.newsfeed.error.fetch');
         }
       }
     });
@@ -124,7 +124,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       logContext: 'creating newsfeed',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Post created successfully');
+          snackbar.success('snackbar.newsfeed.success.created');
           const feedsArray = Array.isArray(this.feeds) ? this.feeds : [];
           const author = get(profile);
 
@@ -142,7 +142,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to create post');
+          snackbar.error('snackbar.newsfeed.error.create');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -179,7 +179,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       logContext: 'updating newsfeed',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Post updated successfully');
+          snackbar.success('snackbar.newsfeed.success.updated');
           this.feeds = this.feeds.map((feed) => {
             if (feed.id !== feedId) {
               return feed;
@@ -198,7 +198,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to update post');
+          snackbar.error('snackbar.newsfeed.error.update');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -249,7 +249,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to update reaction');
+          snackbar.error('snackbar.newsfeed.error.reaction');
           return;
         }
         if ('error' in result && 'field' in result && result.field) {
@@ -275,13 +275,13 @@ export class NewsfeedApi extends BaseApiWithErrors {
       logContext: 'deleting newsfeed',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Post deleted successfully');
+          snackbar.success('snackbar.newsfeed.success.deleted');
           this.feeds = this.feeds.filter((feed) => feed.id !== feedId);
         }
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to delete post');
+          snackbar.error('snackbar.newsfeed.error.delete');
         }
       }
     });
@@ -336,7 +336,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       onError: (result) => {
         this.commentsByFeedId[feedId].isLoading = false;
         if (typeof result === 'string') {
-          snackbar.error('Failed to fetch comments');
+          snackbar.error('snackbar.newsfeed.error.comments');
         }
       }
     });
@@ -374,7 +374,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       onError: (result) => {
         this.commentsByFeedId[feedId].isLoading = false;
         if (typeof result === 'string') {
-          snackbar.error('Failed to load more comments');
+          snackbar.error('snackbar.newsfeed.error.more_comments');
         }
       }
     });
@@ -405,7 +405,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       logContext: 'creating newsfeed comment',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Comment added successfully');
+          snackbar.success('snackbar.course.success.comment_added');
 
           // Add comment to local state
           const commentState = this.commentsByFeedId[feedId];
@@ -428,7 +428,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to add comment');
+          snackbar.error('snackbar.newsfeed.error.comment_add');
         }
       }
     });
@@ -453,7 +453,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       logContext: 'updating newsfeed comment',
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to update comment');
+          snackbar.error('snackbar.newsfeed.error.comment_update');
         }
       }
     });
@@ -471,7 +471,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       logContext: 'deleting newsfeed comment',
       onSuccess: (response) => {
         if (response.data) {
-          snackbar.success('Comment deleted successfully');
+          snackbar.success('snackbar.course.success.comment_deleted');
 
           // Remove comment from local state
           const commentState = this.commentsByFeedId[feedId];
@@ -486,7 +486,7 @@ export class NewsfeedApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         if (typeof result === 'string') {
-          snackbar.error('Failed to delete comment');
+          snackbar.error('snackbar.newsfeed.error.comment_delete');
         }
       }
     });

@@ -222,7 +222,7 @@
                   {#if item.type === 'lesson' && item.hasExercise}
                     <div class="ui:text-muted-foreground mt-0.5 flex items-center gap-1">
                       <FileQuestionIcon size={10} />
-                      <span>Exercise included</span>
+                      <span>{$t('ai_assistant.plan_exercise_included')}</span>
                     </div>
                   {/if}
                 </div>

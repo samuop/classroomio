@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-  <title>Custom domain - {brandName}</title>
+  <title>{$t('page_titles.domains')} - {brandName}</title>
 </svelte:head>
 
 <Page.Header>

@@ -243,7 +243,7 @@ Add to `QUESTION_TYPE_LABEL_KEYS`:
 
 ### 8b. Translation strings
 
-**File:** `apps/dashboard/src/lib/utils/translations/en.json`
+**File:** `apps/dashboard/src/lib/utils/translations/es.json`
 
 Add under the appropriate path, e.g.:
 
@@ -309,7 +309,7 @@ In `constants.ts`, you can:
 - [ ] Seed entry in `questionType.ts` (no new migration file for `INSERT INTO question_type`)
 - [ ] Three renderers (edit, take, preview) in `@cio/ui`
 - [ ] Registration in `EXERCISE_QUESTION_RENDERER_CONTRACT`
-- [ ] Translation keys in dashboard `constants.ts` and `en.json`
+- [ ] Translation keys in dashboard `constants.ts` and `es.json`
 - [ ] Build and manual/integration testing
 
 ---

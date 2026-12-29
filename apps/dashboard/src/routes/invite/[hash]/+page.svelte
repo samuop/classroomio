@@ -151,6 +151,22 @@
     return goto(resolve(orgSlug ? `/org/${orgSlug}` : '/org', {}));
   }
 
+  /**
+   * Quien ya aceptó y ya entró no tiene nada que hacer acá.
+   *
+   * Hay quien usa el correo de la invitación como puerta de entrada. Le aparecía
+   * «¿Ya tenés una cuenta? Iniciar sesión» también después de iniciarla, y
+   * volvía a poner la contraseña (producción, 2026-12-28: dos ingresos seguidos).
+   */
+  let yaEnviadoASuLugar = false;
+
+  $effect(() => {
+    if (yaEnviadoASuLugar || !isAlreadyJoined || !$profile.id || isInviteEmailMismatch) return;
+
+    yaEnviadoASuLugar = true;
+    untrack(() => handleNavigateAfterJoined());
+  });
+
   let aceptacionAutomaticaIntentada = false;
 
   $effect(() => {
@@ -196,7 +212,7 @@
       {$t('invite.organization.email_line', { email: data.invite.invite.email })}
     </p>
 
-    {#if isInviteEmailMismatch && !isAlreadyJoined}
+    {#if isInviteEmailMismatch}
       <p class="mt-3 text-center text-sm text-red-500">
         {$t('invite.organization.session_mismatch', {
           current: $profile.email,
@@ -209,7 +225,11 @@
   </div>
 
   <div class="my-4 flex w-full flex-col items-center justify-center gap-3">
-    {#if isAlreadyJoined}
+    {#if isInviteEmailMismatch}
+      <Button type="button" onclick={switchAccount} disabled={loading} {loading}>
+        {$t('invite.organization.switch_account')}
+      </Button>
+    {:else if isAlreadyJoined}
       <Button type="button" onclick={handleNavigateAfterJoined}>
         {#if inviteRoleId === ROLE.STUDENT}
           {$t('navigation.goto_lms')}
@@ -217,18 +237,16 @@
           {$t('invite.organization.go_to_dashboard')}
         {/if}
       </Button>
-    {:else if isInviteEmailMismatch}
-      <Button type="button" onclick={switchAccount} disabled={loading} {loading}>
-        {$t('invite.organization.switch_account')}
-      </Button>
     {:else}
       <Button type="submit" disabled={!canJoinOrganization || loading} {loading}>
         {$t('invite.organization.accept_button')}
       </Button>
     {/if}
-    <p class="ui:text-muted-foreground text-center text-sm">
-      {$t('login.already_have_account')}
-      <a class="ui:text-primary hover:underline" href={resolve(`/login?${loginParams}`, {})}> {$t('login.login')}</a>
-    </p>
+    {#if !$profile.id}
+      <p class="ui:text-muted-foreground text-center text-sm">
+        {$t('login.already_have_account')}
+        <a class="ui:text-primary hover:underline" href={resolve(`/login?${loginParams}`, {})}> {$t('login.login')}</a>
+      </p>
+    {/if}
   </div>
 </AuthUI>

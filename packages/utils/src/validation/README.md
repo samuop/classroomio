@@ -204,7 +204,7 @@ export const lessonRouter = new Hono().post('/', zValidator('json', ZLessonCreat
 ### 4. Add Translations in Frontend
 
 ```json
-// apps/dashboard/src/lib/utils/translations/en.json
+// apps/dashboard/src/lib/utils/translations/es.json
 {
   "validations": {
     "title": {
