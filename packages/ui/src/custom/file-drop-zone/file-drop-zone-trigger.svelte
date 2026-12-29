@@ -9,10 +9,10 @@
     ref = $bindable(null),
     class: className,
     children,
-    label = "Drag 'n' drop files here, or click to select files",
-    formatMaxFiles = (count: number) => `You can upload ${count} files`,
-    formatMaxFilesAndSize = (size: string) => `(up to ${size} each)`,
-    formatMaxSize = (size: string) => `Maximum size ${size}`,
+    label = 'Arrastrá los archivos acá o hacé clic para elegirlos',
+    formatMaxFiles = (count: number) => `Podés subir ${count} archivos`,
+    formatMaxFilesAndSize = (size: string) => `(hasta ${size} cada uno)`,
+    formatMaxSize = (size: string) => `Tamaño máximo: ${size}`,
     ...rest
   }: FileDropZoneTriggerProps = $props();
 

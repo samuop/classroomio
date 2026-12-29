@@ -77,8 +77,8 @@ const envSchema = z.object({
    */
   QUEUE_DASHBOARD_ADMIN_EMAILS: z.string().optional(),
   /**
-   * Bearer-token escape hatch for /admin/queues — useful for curl scripts or
-   * when SSO is unavailable. When set, requests with `Authorization: Bearer
+   * Bearer-token escape hatch for /admin/queues — useful for curl scripts.
+   * When set, requests with `Authorization: Bearer
    * <token>` (or `?token=<token>`) bypass the email allowlist.
    */
   QUEUE_DASHBOARD_TOKEN: z.string().optional(),

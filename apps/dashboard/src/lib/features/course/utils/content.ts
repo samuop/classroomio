@@ -15,15 +15,15 @@ export type MentionableContent = {
 
 export const CONTENT_DEFINITIONS = {
   [CourseContentType.Section]: {
-    label: 'Section',
+    label: 'Sección',
     icon: TableOfContentsIcon
   },
   [CourseContentType.Lesson]: {
-    label: 'Lesson',
+    label: 'Lección',
     icon: LessonIcon
   },
   [CourseContentType.Exercise]: {
-    label: 'Exercise',
+    label: 'Ejercicio',
     icon: ExerciseIcon
   }
 } as const;

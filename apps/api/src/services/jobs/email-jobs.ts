@@ -36,6 +36,10 @@ export interface EnqueueRawEmailInput extends CommonOptions {
   content: string;
   from?: string;
   replyTo?: string;
+  /** De qué empresa sale: si rebota, le aparece a su administrador. */
+  orgId?: string | null;
+  /** Qué correo es, para nombrarlo si rebota. Ver `nombreDelCorreo`. */
+  template?: string;
 }
 
 export interface EnqueueResult {
@@ -124,7 +128,9 @@ export async function enqueueTransactionalEmail<TId extends EmailId>(
             subject: override.subject,
             content: override.content,
             from,
-            replyTo: input.replyTo
+            replyTo: input.replyTo,
+            orgId: input.orgId,
+            template
           }
         : {
             kind: 'template',
@@ -132,7 +138,8 @@ export async function enqueueTransactionalEmail<TId extends EmailId>(
             to: recipient,
             fields: validatedFields,
             from,
-            replyTo: input.replyTo
+            replyTo: input.replyTo,
+            orgId: input.orgId
           },
       { idempotencyKey: recipientKey(input.idempotencyKey, recipient, recipients.length) }
     );
@@ -165,7 +172,9 @@ export async function enqueueRawEmail(input: EnqueueRawEmailInput): Promise<Enqu
         subject: input.subject,
         content: input.content,
         from: input.from,
-        replyTo: input.replyTo
+        replyTo: input.replyTo,
+        orgId: input.orgId,
+        template: input.template
       },
       { idempotencyKey: recipientKey(input.idempotencyKey, recipient, recipients.length) }
     );

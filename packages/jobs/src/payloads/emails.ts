@@ -11,7 +11,9 @@ export const ZSendTemplateEmailPayload = z.object({
   to: z.string().email(),
   fields: z.record(z.string(), z.unknown()).default({}),
   from: z.string().optional(),
-  replyTo: z.string().optional()
+  replyTo: z.string().optional(),
+  /** De qué empresa sale: si rebota, es a quién se le avisa. */
+  orgId: z.string().nullish()
 });
 export type TSendTemplateEmailPayload = z.infer<typeof ZSendTemplateEmailPayload>;
 
@@ -26,7 +28,11 @@ export const ZSendRawEmailPayload = z.object({
   subject: z.string().min(1),
   content: z.string().min(1),
   from: z.string().optional(),
-  replyTo: z.string().optional()
+  replyTo: z.string().optional(),
+  /** Ver `ZSendTemplateEmailPayload`. */
+  orgId: z.string().nullish(),
+  /** Qué correo es, para nombrarlo si rebota: el texto ya viene armado. */
+  template: z.string().optional()
 });
 export type TSendRawEmailPayload = z.infer<typeof ZSendRawEmailPayload>;
 

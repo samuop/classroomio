@@ -34,7 +34,7 @@
   </Button>
   <Button
     variant="ghost"
-    title="Copy Link"
+    title="Copiar el enlace"
     size="icon"
     class="ui:z-50"
     onclick={() => {

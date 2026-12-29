@@ -31,7 +31,7 @@
       style="width:100%;height:100%;position:absolute;left:0;top:0"
       frameborder="0"
       allowfullscreen
-      title="Muse AI Video Embed"
+      title="Video de Muse AI"
     ></iframe>
   </div>
 {/if}

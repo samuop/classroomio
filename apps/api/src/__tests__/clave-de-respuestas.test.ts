@@ -30,6 +30,8 @@ vi.mock('@cio/db/queries/agent', () => ({
 vi.mock('@cio/db/queries/submission', () => ({ getAnswersOfProfileForExercise: falso.respuestas }));
 vi.mock('@api/services/lesson/lesson', () => ({ getLesson: vi.fn() }));
 vi.mock('@api/services/exercise/exercise', () => ({ getExercise: falso.getExercise }));
+// Acá importa QUÉ llega; en qué orden lo prueba `orden-de-opciones.test.ts`.
+vi.mock('@api/services/exercise/orden-de-opciones', () => ({ paraElAlumno: <T>(ejercicio: T): T => ejercicio }));
 
 const { exerciseForViewer } = await import('@api/services/course/locked-content');
 

@@ -27,7 +27,7 @@
               class="ui:size-1.5 ui:rounded-full"
               style="background: var(--landing-accent); box-shadow: 0 0 12px var(--landing-accent);"
             ></span>
-            {labels?.embedEyebrow ?? 'Embed'}
+            {labels?.embedEyebrow ?? 'Destacado'}
           </p>
           <h3
             class="ui:text-[36px] ui:font-semibold ui:tracking-tight ui:m-0 ui:mb-4"

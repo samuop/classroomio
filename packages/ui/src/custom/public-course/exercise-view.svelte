@@ -41,12 +41,12 @@
     labels,
     attemptsPersistenceKey = null,
     formatAttemptOption = ({ attemptNumber, correct, total }) => `Attempt ${attemptNumber} - ${correct}/${total}`,
-    newAttemptOptionLabel = 'Practice again',
-    attemptsSelectAriaLabel = 'Your attempts',
-    submitLabel = 'Check my answers',
-    tryAgainLabel = 'Practice again',
-    privacyHint = 'Graded instantly in your browser — nothing is submitted.',
-    summaryTemplate = 'You got [[correct]] / [[total]] correct.',
+    newAttemptOptionLabel = 'Practicar de nuevo',
+    attemptsSelectAriaLabel = 'Tus intentos',
+    submitLabel = 'Ver cómo me fue',
+    tryAgainLabel = 'Practicar de nuevo',
+    privacyHint = 'Se corrige en el momento, en tu navegador: no se envía nada.',
+    summaryTemplate = 'Acertaste [[correct]] de [[total]].',
     class: className
   }: Props = $props();
 

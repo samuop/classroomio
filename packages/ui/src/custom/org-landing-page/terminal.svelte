@@ -29,9 +29,9 @@
 
   function priceLabel(course: CourseItem): string {
     if (course.price) return course.price;
-    if (!course.cost) return labels?.freeLabel ?? 'Free';
+    if (!course.cost) return labels?.freeLabel ?? 'Gratis';
 
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('es-AR', {
       style: 'currency',
       currency: course.currency ?? 'USD',
       maximumFractionDigits: 0
@@ -45,7 +45,7 @@
   );
 
   const tabs = $derived<{ key: TabKey; label: string }[]>([
-    { key: 'all', label: labels?.filterAllLabel ?? 'All' },
+    { key: 'all', label: labels?.filterAllLabel ?? 'Todos' },
     ...courseTypeKeys.map((type) => {
       const meta = getCourseTypeLandingMeta({ id: '', title: '', description: '', type } as CourseItem);
 
@@ -95,18 +95,17 @@
               class="ui:size-1.5 ui:rounded-full"
               style="background: var(--landing-accent); box-shadow: 0 0 12px var(--landing-accent);"
             ></span>
-            {labels?.catalogEyebrow ?? 'Catalog'}
+            {labels?.catalogEyebrow ?? 'Cursos'}
           </p>
 
           <h2
             class="ui:text-4xl ui:lg:text-[40px] ui:font-semibold ui:tracking-tight ui:leading-[1.08] ui:m-0 ui:mb-3 ui:max-w-[700px] ui:text-[var(--landing-fg)]"
           >
-            {labels?.catalogHeading ?? 'Programs your team can actually finish.'}
+            {labels?.catalogHeading ?? 'Cursos que tu equipo termina.'}
           </h2>
 
           <p class="ui:text-[15px] ui:max-w-xl ui:m-0 ui:mb-8 ui:text-[var(--landing-fg-muted)]">
-            {labels?.catalogDescription ??
-              'Tracks built around real-world artifacts — pull requests, postmortems, and runbooks. No filler.'}
+            {labels?.catalogDescription ?? 'Contenido práctico, sin relleno.'}
           </p>
 
           {#if tabs.length > 1}
@@ -147,7 +146,7 @@
                 disabled={disableCourseLinks}
                 class="ui:rounded-full ui:px-5 ui:bg-transparent ui:border-[var(--landing-border)] ui:text-[var(--landing-fg)] ui:hover:bg-white/5"
               >
-                {labels?.browseCoursesLabel ?? 'View all programs →'}
+                {labels?.browseCoursesLabel ?? 'Ver todos los cursos →'}
               </Button>
             </div>
           {/if}

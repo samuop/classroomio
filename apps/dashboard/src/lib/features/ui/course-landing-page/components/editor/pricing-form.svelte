@@ -68,7 +68,7 @@
       className="mt-5"
       labelClassName="font-bold"
       label={$t('course.navItem.landing_page.editor.pricing_form.payment')}
-      helperMessage="Stripe, Lemon Squeezy or any payment link"
+      helperMessage="Mercado Pago, Stripe o cualquier enlace de pago"
       bind:value={paymentLink}
     />
   {/if}
@@ -94,7 +94,7 @@
       label={$t('course.navItem.landing_page.editor.pricing_form.percent')}
       type="number"
       bind:value={discount}
-      helperMessage="In Percentage %"
+      helperMessage="En porcentaje (%)"
     />
   {/if}
 

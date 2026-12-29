@@ -80,12 +80,12 @@
     homeHref = '/',
     exploreHref = '/courses',
     signInHref = '/login',
-    exploreLabel = 'Explore courses',
-    signInLabel = 'Sign in',
-    footerPrevLabel = 'Previous',
-    footerNextLabel = 'Next',
+    exploreLabel = 'Ver los cursos',
+    signInLabel = 'Ingresar',
+    footerPrevLabel = 'Anterior',
+    footerNextLabel = 'Siguiente',
     courseSlug = null,
-    poweredByLabel = 'Powered by',
+    poweredByLabel = 'Desarrollado por',
     poweredByBrand = 'ClassroomIO',
     showPoweredBy = true,
     children,
@@ -217,7 +217,7 @@
 
   {#if activeItem}
     <BottomNav
-      positionLabel={positionLabel || 'Outline'}
+      positionLabel={positionLabel || 'Contenido'}
       sublineLabel={activeItem.title}
       {hasPrev}
       {hasNext}

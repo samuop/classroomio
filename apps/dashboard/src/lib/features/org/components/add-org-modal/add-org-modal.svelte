@@ -45,7 +45,7 @@
       <Field.Group>
         <Field.Field>
           <Field.Label>{$t('add_org.name')}</Field.Label>
-          <Input bind:value={orgName} placeholder="e.g Pepsi Co" autofocus />
+          <Input bind:value={orgName} placeholder="Ej.: Academia Central" autofocus />
           {#if orgApi.errors.name || orgApi.errors.orgName}
             <Field.Error>{orgApi.errors.name || orgApi.errors.orgName}</Field.Error>
           {/if}

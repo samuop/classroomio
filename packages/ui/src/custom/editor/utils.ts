@@ -25,10 +25,10 @@ export function getHandlePaste(editor: Editor, maxSize: number = 2) {
 
     const file = item.getAsFile();
     if (file === null || file.size === undefined) return;
-    const filesize = (file?.size / 1024 / 1024).toFixed(4);
+    const filesize = (file?.size / 1024 / 1024).toFixed(1);
 
     if (filesize && Number(filesize) > maxSize) {
-      window.alert(`too large image! filesize: ${filesize} mb`);
+      window.alert(`La imagen es muy pesada: ${filesize} MB. El máximo es ${maxSize} MB.`);
       return;
     }
 

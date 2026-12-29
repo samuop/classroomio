@@ -1,4 +1,5 @@
 import { MENSAJE_DE_TIEMPO_AGOTADO } from '$lib/utils/services/api/intentos';
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
 import { tryParseApiErrorBody } from '$lib/utils/services/api/parse-api-error-body';
 
 /**
@@ -119,7 +120,7 @@ export function mensajeDelErrorDelChat(
     return { clave: 'ai_assistant.error_network' };
   }
 
-  return { texto: mensaje };
+  return { texto: mensajeEnEspanol(mensaje, code) };
 }
 
 /**

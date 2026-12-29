@@ -41,7 +41,7 @@
       <DotPattern class="ui:opacity-[0.15]" />
       <div class="ui:relative ui:max-w-7xl ui:mx-auto">
         <div class="ui:flex ui:items-end ui:justify-between ui:mb-12">
-          <h2 class="ui:text-4xl ui:font-black ui:tracking-tight">{labels?.catalogHeading ?? 'Latest Courses'}</h2>
+          <h2 class="ui:text-4xl ui:font-black ui:tracking-tight">{labels?.catalogHeading ?? 'Últimos cursos'}</h2>
         </div>
         <div class="ui:grid ui:grid-cols-1 ui:md:grid-cols-2 ui:gap-8">
           {#each courses as course, index (course.id)}
@@ -57,7 +57,7 @@
               class="ui:rounded-xl ui:px-8"
               disabled={disableCourseLinks}
             >
-              {labels?.browseCoursesLabel ?? 'View more courses'}
+              {labels?.browseCoursesLabel ?? 'Ver más cursos'}
             </Button>
           </div>
         {/if}

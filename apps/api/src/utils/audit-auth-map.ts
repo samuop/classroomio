@@ -42,8 +42,6 @@ export const ENDPOINTS_DE_CUENTA: EndpointDeCuenta[] = [
   // ── Ingreso ──
   { ruta: '/sign-in/email', accion: 'INGRESO', campos: ['email'], exitoPorSesion: true, siFalla: 'INGRESO_FALLIDO' },
   { ruta: '/sign-in/social', accion: 'INGRESO', campos: ['provider'], exitoPorSesion: true, siFalla: 'INGRESO_FALLIDO' },
-  { ruta: '/sign-in/sso', accion: 'INGRESO', campos: ['email', 'providerId', 'domain'], exitoPorSesion: true, siFalla: 'INGRESO_FALLIDO' },
-  { ruta: '/sign-in/anonymous', accion: 'INGRESO', exitoPorSesion: true, siFalla: 'INGRESO_FALLIDO' },
   { ruta: '/login-link', accion: 'INGRESO', exitoPorSesion: true, siFalla: 'INGRESO_FALLIDO' },
   { ruta: '/token-exchange', accion: 'INGRESO', exitoPorSesion: true, siFalla: 'INGRESO_FALLIDO' },
   { ruta: '/sign-up/email', accion: 'SE_REGISTRO', campos: ['email'], siFalla: 'REGISTRO_FALLIDO' },
@@ -140,8 +138,6 @@ export function metodoDeIngreso(ruta: string | null): string {
   if (ruta === '/sign-in/social' || ruta.startsWith('/callback/') || ruta === '/oauth-proxy-callback') {
     return 'cuenta externa';
   }
-  if (ruta === '/sign-in/sso' || ruta.startsWith('/sso/')) return 'sso';
-  if (ruta === '/sign-in/anonymous') return 'anónimo';
   if (ruta === '/login-link') return 'enlace de ingreso';
   if (ruta === '/token-exchange') return 'token de empresa';
   if (ruta === '/admin/impersonate-user') return 'suplantación';

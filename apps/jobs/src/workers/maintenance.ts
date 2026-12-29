@@ -12,6 +12,7 @@ import {
   createRedisConnection
 } from '@cio/jobs';
 
+import { avisarCorreosFallidos } from '../processors/emails/aviso-de-fallidos';
 import { errorMessage } from '../utils/cancel';
 import { log } from '../utils/logger';
 
@@ -53,6 +54,12 @@ const worker = new Worker(
       return { reaped: reaped.length };
     }
 
+    if (job.name === JOB_NAMES.maintenance.failedEmailsNotice) {
+      const avisados = await avisarCorreosFallidos();
+      if (avisados > 0) log.info('failed-emails-notice-sent', { avisados });
+      return { avisados };
+    }
+
     throw new Error(`Unknown maintenance job: ${job.name}`);
   },
   { connection, concurrency: 1 }
@@ -64,6 +71,8 @@ const worker = new Worker(
  * boot. Without this, stuck `media_job` rows would never get cleaned up.
  */
 const MEDIA_JOB_REAP_INTERVAL_MS = 5 * 60 * 1_000;
+/** Cada media hora, y no por cada uno: una invitación masiva mal cargada es UN aviso. */
+const FAILED_EMAILS_NOTICE_INTERVAL_MS = 30 * 60 * 1_000;
 // BullMQ requires a dedicated connection per Worker; give the Queue its own
 // so the scheduler upsert doesn't piggyback on the worker's blocking client.
 const schedulerConnection = createRedisConnection();
@@ -80,6 +89,11 @@ async function registerSchedulers(): Promise<void> {
       name: JOB_NAMES.maintenance.mediaJobReap,
       everyMs: MEDIA_JOB_REAP_INTERVAL_MS
     });
+    await maintenanceQueue.upsertJobScheduler(
+      'failed-emails-notice-scheduler',
+      { every: FAILED_EMAILS_NOTICE_INTERVAL_MS },
+      { name: JOB_NAMES.maintenance.failedEmailsNotice, data: {} }
+    );
   } catch (err) {
     log.error('maintenance-scheduler-register-failed', { error: errorMessage(err) });
   }

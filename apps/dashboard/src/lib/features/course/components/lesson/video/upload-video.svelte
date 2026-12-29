@@ -4,6 +4,7 @@
   import { lessonVideoUpload, cancelVideoUpload } from '$features/course/components/lesson/store';
   import { lessonApi } from '$features/course/api';
   import { isFreePlan } from '$lib/utils/store/org';
+  import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
   import { t } from '$lib/utils/functions/translations';
   import { VideoUploader } from '$lib/utils/services/courses/presign';
   import { MediaUploader } from './media-uploader';
@@ -221,10 +222,7 @@
       } else if (err.response) {
         formRes = err.response.data;
       } else {
-        let message = 'An error occurred while uploading the video';
-        if (err instanceof Error) {
-          message = err.message;
-        }
+        const message = mensajeEnEspanol(err instanceof Error ? err.message : null);
         formRes = {
           type: 'INTERNAL_ERROR',
           status: 500,
@@ -310,7 +308,7 @@
   {/if}
 {:else if formRes?.type === 'FILE_TOO_LARGE'}
   <div class="flex h-full w-full flex-col items-center justify-center rounded-xl">
-    <img src="/video-upload-error.svg" alt="upload error" />
+    <img src="/video-upload-error.svg" alt="" />
     <span class="pt-3 pb-2">
       <h3 class="text-center text-base font-normal dark:text-white">
         {$t(`${ADD_VIDEO}.oops`)}
@@ -326,7 +324,7 @@
   </div>
 {:else if formRes?.status !== 200}
   <div class="flex h-full w-full flex-col items-center justify-center rounded-xl">
-    <img src="/video-upload-error.svg" alt="upload error" />
+    <img src="/video-upload-error.svg" alt="" />
     <span class="pt-3 pb-2">
       <h3 class="text-center text-base font-normal dark:text-white">
         {$t(`${ADD_VIDEO}.oops`)}

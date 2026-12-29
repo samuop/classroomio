@@ -1,18 +1,6 @@
 const { TRUSTED_ORIGINS: TRUSTED_ORIGINS_STRING, PUBLIC_SERVER_URL } = process.env;
 
-const DEFAULT_TRUSTED_ORIGINS = [
-  'http://localhost:5173',
-  // Common OIDC IdP discovery origins (SSO registration fetches .well-known/openid-configuration)
-  'https://accounts.google.com',
-  'https://account.google.com', // common typo for Google
-  'https://oauth2.googleapis.com', // Google token endpoint (from discovery)
-  'https://openidconnect.googleapis.com', // Google userinfo endpoint (from discovery)
-  'https://www.googleapis.com', // Google jwks_uri (from discovery)
-  'https://login.microsoftonline.com',
-  'https://login.live.com',
-  'https://auth0.com',
-  'https://login.okta.com'
-];
+const DEFAULT_TRUSTED_ORIGINS = ['http://localhost:5173'];
 
 export const TRUSTED_ORIGINS = TRUSTED_ORIGINS_STRING
   ? [

@@ -29,9 +29,9 @@
 
   const previewData = $derived({
     recipientName: $t('course.navItem.certificates.editor.sample_recipient'),
-    courseName: courseApi.course?.title ?? 'Course Title',
+    courseName: courseApi.course?.title ?? $t('course.navItem.certificates.sample_course'),
     courseDescription: design.descriptionOverride || courseApi.course?.description || '',
-    orgName: $currentOrgBrand.name || 'Organization',
+    orgName: $currentOrgBrand.name || $t('course.navItem.certificates.sample_org'),
     orgLogoUrl: $currentOrgBrand.avatarUrl || undefined,
     // Matches `formatCertificateDate` on the server, which is what actually
     // prints the date on an issued certificate. Hardcoded en-US here showed a

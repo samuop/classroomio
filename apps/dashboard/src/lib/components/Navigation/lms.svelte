@@ -22,7 +22,7 @@
           <!-- No fallback src: an unset avatar falls through to Avatar.Fallback
                below, which shows the org's own initials. It used to fall back to
                the upstream ClassroomIO logo. -->
-          <Avatar.Image src={$currentOrgBrand.avatarUrl} alt={$currentOrgBrand.name ? $currentOrgBrand.name : 'Organization'} />
+          <Avatar.Image src={$currentOrgBrand.avatarUrl} alt={$currentOrgBrand.name ? $currentOrgBrand.name : $t('page_titles.organization')} />
           <Avatar.Fallback>{shortenName($currentOrgBrand.name)}</Avatar.Fallback>
         </Avatar.Root>
         <span class="line-clamp-1">

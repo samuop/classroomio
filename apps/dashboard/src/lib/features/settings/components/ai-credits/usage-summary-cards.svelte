@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatDisplayDate } from '$lib/utils/functions/date';
   import { t } from '$lib/utils/functions/translations';
   import * as Card from '@cio/ui/base/card';
   import { SvelteDate } from 'svelte/reactivity';
@@ -22,7 +23,7 @@
     nextReset.setMonth(nextReset.getMonth() + 1);
     nextReset.setDate(1);
 
-    return nextReset.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    return formatDisplayDate(nextReset);
   });
 </script>
 

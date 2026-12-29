@@ -15,11 +15,11 @@
     <MoonIcon
       class="ui:absolute ui:h-[1.2rem] ui:w-[1.2rem] ui:rotate-90 ui:scale-0 ui:dark:rotate-0 ui:dark:scale-100 !transition-all"
     />
-    <span class="sr-only">Toggle theme</span>
+    <span class="sr-only">Cambiar el tema</span>
   </DropdownMenu.Trigger>
   <DropdownMenu.Content align="end">
-    <DropdownMenu.Item onclick={() => setMode('light')}>Light</DropdownMenu.Item>
-    <DropdownMenu.Item onclick={() => setMode('dark')}>Dark</DropdownMenu.Item>
-    <DropdownMenu.Item onclick={() => resetMode()}>System</DropdownMenu.Item>
+    <DropdownMenu.Item onclick={() => setMode('light')}>Claro</DropdownMenu.Item>
+    <DropdownMenu.Item onclick={() => setMode('dark')}>Oscuro</DropdownMenu.Item>
+    <DropdownMenu.Item onclick={() => resetMode()}>El del sistema</DropdownMenu.Item>
   </DropdownMenu.Content>
 </DropdownMenu.Root>

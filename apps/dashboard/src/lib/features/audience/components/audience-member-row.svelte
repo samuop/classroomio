@@ -59,12 +59,12 @@
   <Table.Cell>
     {#if memberDetailHref}
       <a href={memberDetailHref} class="ui:text-primary flex items-center gap-2 hover:underline">
-        <UserAvatar src={row.avatarUrl} alt={row.name ?? 'User'} class="h-5 w-5" />
+        <UserAvatar src={row.avatarUrl} alt={row.name ?? $t('common.person')} class="h-5 w-5" />
         {row.name}
       </a>
     {:else}
       <span class="flex items-center gap-2">
-        <UserAvatar src={row.avatarUrl} alt={row.name ?? 'User'} class="h-5 w-5" />
+        <UserAvatar src={row.avatarUrl} alt={row.name ?? $t('common.person')} class="h-5 w-5" />
         {row.name}
       </span>
     {/if}

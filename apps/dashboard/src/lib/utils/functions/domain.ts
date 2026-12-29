@@ -1,3 +1,5 @@
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
+import { tryParseApiErrorBody } from '$lib/utils/services/api/parse-api-error-body';
 import type { DomainRequestData } from '$features/org/utils/types';
 import { orgApi } from '$features/org/api/org.svelte';
 
@@ -23,8 +25,11 @@ export async function sendDomainRequest(
     };
   }
 
+  // `orgApi.error` es el cuerpo de la respuesta, en JSON.
+  const cuerpo = tryParseApiErrorBody(orgApi.error);
+
   return {
     success: false,
-    message: typeof orgApi.error === 'string' ? orgApi.error : 'Failed to process domain request'
+    message: mensajeEnEspanol(cuerpo?.error, cuerpo?.code)
   };
 }

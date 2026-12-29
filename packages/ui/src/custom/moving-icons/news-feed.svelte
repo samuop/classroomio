@@ -20,13 +20,7 @@
   }
 </script>
 
-<div
-  class={className}
-  aria-label="message-circle-more"
-  role="img"
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
->
+<div class={className} aria-hidden="true" role="img" onmouseenter={handleMouseEnter} onmouseleave={handleMouseLeave}>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size}

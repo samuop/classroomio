@@ -52,7 +52,7 @@
   <DropdownMenu.Content portalProps={{ to: undefined, disabled: true }}>
     <DropdownMenu.Item onclick={() => editor.chain().focus().setParagraph().run()}>
       <Paragraph />
-      <span>Paragraph</span>
+      <span>Párrafo</span>
     </DropdownMenu.Item>
     {#each headings as heading (heading)}
       {@const Icon = heading.icon}

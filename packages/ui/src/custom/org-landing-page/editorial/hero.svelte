@@ -20,17 +20,17 @@
   const syllabusItems = $derived(
     featured
       ? [
-          { label: 'Foundations', duration: '42 min' },
-          { label: 'Core concepts', duration: '1h 12m' },
-          { label: 'Hands-on practice', duration: '58 min' },
-          { label: 'Capstone project', duration: '2h 30m' }
+          { label: 'Fundamentos', duration: '42 min' },
+          { label: 'Conceptos clave', duration: '1h 12m' },
+          { label: 'Práctica', duration: '58 min' },
+          { label: 'Proyecto final', duration: '2h 30m' }
         ]
       : []
   );
 
   function formatCost(cost?: number, currency = 'USD'): string {
-    if (!cost) return labels?.freeLabel ?? 'Free';
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
+    if (!cost) return labels?.freeLabel ?? 'Gratis';
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
   }
 </script>
 
@@ -126,7 +126,7 @@
                 <span
                   class="ui:inline-flex ui:items-center ui:gap-1.5 ui:rounded-full ui:px-2.5 ui:py-0.5 ui:text-[11.5px] ui:font-medium ui:bg-[var(--landing-bg-section)] ui:text-[var(--landing-fg)]"
                 >
-                  {featuredTypeMeta?.label ?? labels?.featuredLabel ?? 'Featured'}
+                  {featuredTypeMeta?.label ?? labels?.featuredLabel ?? 'Destacado'}
                 </span>
                 {#if featured.duration}
                   <span class="ui:text-[12px]" aria-hidden="true">·</span>
@@ -172,7 +172,9 @@
                 </span>
                 {#if seats > 0}
                   <span class="ui:text-[12.5px] ui:text-[var(--landing-fg-muted)]"
-                    >{(labels?.enrolledLabel ?? ((n: number) => `${n.toLocaleString()} enrolled`))(seats)}</span
+                    >{(labels?.enrolledLabel ?? ((n: number) => `${n.toLocaleString('es-AR')} inscriptos`))(
+                      seats
+                    )}</span
                   >
                 {/if}
               </div>

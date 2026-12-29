@@ -10,6 +10,7 @@ import {
 } from '@cio/db/queries/course';
 import type { TCoursePdfExercises, TCoursePdfScope } from '@cio/utils/validation/course';
 
+import { paraImprimir } from '@api/services/exercise/orden-de-opciones';
 import { resolveOrgBrand } from '@api/services/organization/org-brand';
 import { AppError, ErrorCodes } from '@api/utils/errors';
 import { renderPdf } from '@api/utils/render';
@@ -174,7 +175,8 @@ function renderQuestion(question: TCoursePdfQuestion, withAnswers: boolean): str
 
   if (OPTION_TYPES.has(type) && question.options.length > 0) {
     const shape = type === 'CHECKBOX' ? 'cuadro' : 'circulo';
-    const options = question.options
+    const enOrden = type === 'TRUE_FALSE' ? question.options : paraImprimir(question.options, question.id);
+    const options = enOrden
       .map((option) => {
         const correct = withAnswers && option.isCorrect;
         return `<li class="opcion${correct ? ' correcta' : ''}"><span class="marca ${shape}"></span><span>${escapeHtml(option.label)}${

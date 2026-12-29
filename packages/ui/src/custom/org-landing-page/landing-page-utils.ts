@@ -61,8 +61,8 @@ export function getCourseTypeLandingMeta(
 
 /** Plain copy for org landing templates (no dashboard i18n). */
 export function formatExerciseCountLabel(count: number) {
-  if (count === 1) return '1 exercise';
-  return `${count} exercises`;
+  if (count === 1) return '1 ejercicio';
+  return `${count} ejercicios`;
 }
 
 /** Mirrors dashboard `calcCourseDiscount` for landing-page course cards. */
@@ -74,13 +74,13 @@ export function calcCourseDiscount(percent = 0, cost: number, showDiscount: bool
 }
 
 export function defaultLessonsLabel(count: number): string {
-  return count === 1 ? '1 lesson' : `${count.toLocaleString()} lessons`;
+  return count === 1 ? '1 lección' : `${count.toLocaleString('es-AR')} lecciones`;
 }
 
 export function defaultExercisesLabel(count: number): string {
-  return count === 1 ? '1 exercise' : `${count.toLocaleString()} exercises`;
+  return count === 1 ? '1 ejercicio' : `${count.toLocaleString('es-AR')} ejercicios`;
 }
 
 export function defaultEnrolledLabel(count: number): string {
-  return `${count.toLocaleString()} enrolled`;
+  return `${count.toLocaleString('es-AR')} inscriptos`;
 }

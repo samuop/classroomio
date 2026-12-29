@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatDisplayDate } from '$lib/utils/functions/date';
   import { TENANT_ROOT_DOMAIN } from '@cio/utils/constants';
   import { toSiteName } from '@cio/utils/validation/organization';
   import { onMount } from 'svelte';
@@ -151,7 +152,7 @@
   }
 
   function formatDate(iso: string) {
-    return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    return formatDisplayDate(iso);
   }
 
   function formatTokens(tokens: number) {

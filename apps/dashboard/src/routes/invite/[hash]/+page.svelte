@@ -8,6 +8,7 @@
   import { setTheme } from '$lib/utils/functions/theme';
   import { classroomio } from '$lib/utils/services/api';
   import { profile } from '$lib/utils/store/user';
+  import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
   import { snackbar } from '$features/ui/snackbar/store';
   import { page } from '$app/state';
   import { t } from '$lib/utils/functions/translations';
@@ -106,8 +107,12 @@
       const result = await response.json();
 
       if (!result.success || !result.data) {
-        const failed = result as { error?: string; message?: string };
-        snackbar.error(failed.error ?? failed.message ?? t.get('invite.organization.messages.join_failed'));
+        const failed = result as { error?: string; message?: string; code?: string };
+        snackbar.error(
+          failed.error || failed.message
+            ? mensajeEnEspanol(failed.error ?? failed.message, failed.code)
+            : t.get('invite.organization.messages.join_failed')
+        );
         return;
       }
 

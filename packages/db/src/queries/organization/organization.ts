@@ -1314,7 +1314,7 @@ export const updateOrganization = async (id: string, data: Partial<TOrganization
 };
 
 /**
- * Get organization plan status for SSO entitlement check
+ * Get organization plan status for entitlement checks
  * @param orgId Organization ID
  * @returns Array of plan records
  */

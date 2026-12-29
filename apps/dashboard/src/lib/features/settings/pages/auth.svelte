@@ -7,12 +7,10 @@
   import { UpgradeBanner } from '$features/ui';
 
   import AuthGeneral from '../components/auth-general.svelte';
-  import AuthSso from '../components/auth-sso.svelte';
   import AuthTokenAuth from '../components/auth-token-auth.svelte';
 
   // Determine current tab from URL
   function getTabFromPath(path: string): string {
-    if (path.endsWith('/auth/sso')) return 'sso';
     if (path.endsWith('/auth/token-auth')) return 'token-auth';
 
     return 'general';
@@ -30,9 +28,6 @@
       case 'general':
         goto(basePath);
         break;
-      case 'sso':
-        goto(basePath + '/sso');
-        break;
       case 'token-auth':
         goto(basePath + '/token-auth');
         break;
@@ -47,9 +42,6 @@
     <UnderlineTabs.Trigger value="general">
       {$t('settings.auth.tabs.general')}
     </UnderlineTabs.Trigger>
-    <UnderlineTabs.Trigger value="sso">
-      {$t('settings.auth.tabs.sso')}
-    </UnderlineTabs.Trigger>
     <UnderlineTabs.Trigger value="token-auth">
       {$t('settings.auth.tabs.token_auth')}
     </UnderlineTabs.Trigger>
@@ -57,10 +49,6 @@
 
   <UnderlineTabs.Content value="general">
     <AuthGeneral />
-  </UnderlineTabs.Content>
-
-  <UnderlineTabs.Content value="sso">
-    <AuthSso />
   </UnderlineTabs.Content>
 
   <UnderlineTabs.Content value="token-auth">

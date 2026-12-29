@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import type { Component } from 'svelte';
   import ChartBarIcon from '@lucide/svelte/icons/chart-bar';
 
@@ -10,8 +11,8 @@
   }
 
   let {
-    title = 'No data available',
-    description = 'There is no data to display at this time.',
+    title = t.get('common.no_data'),
+    description = t.get('common.no_data_hint'),
     icon = ChartBarIcon,
     className = ''
   }: Props = $props();

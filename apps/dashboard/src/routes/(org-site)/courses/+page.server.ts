@@ -57,8 +57,8 @@ export const load = async ({ parent, url }) => {
   ]);
   const courseData = coursesResult.ok ? coursesResult.body.data : { courses: [], hasMoreCourses: false };
   const canonicalUrl = new URL(url.pathname, url.origin).href;
-  const orgTitle = `${org.name} – All Courses`;
-  const orgDescription = `Browse all courses offered by ${org.name}`;
+  const orgTitle = `${org.name} – Todos los cursos`;
+  const orgDescription = `Todos los cursos de ${org.name}`;
 
   const pageMetaTags = Object.freeze({
     title: orgTitle,

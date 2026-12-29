@@ -126,7 +126,6 @@ export const AUDITED_READS: AuditedRead[] = [
   // Pantallas desde donde se saca una llave para entrar sin contraseña.
   { pattern: '/organization/automation/keys', action: 'VIO_CLAVES_DE_API' },
   { pattern: '/organization/token-auth', action: 'VIO_INGRESO_POR_TOKEN' },
-  { pattern: '/organization/sso', action: 'VIO_CONFIGURACION_SSO' },
 
   // ── Panel de plataforma (cross-empresa) ──
   { pattern: '/platform/organizations', action: 'ENTRO_AL_PANEL_DE_PLATAFORMA' },
@@ -161,14 +160,10 @@ export const WRITE_ACTION_NAMES: Array<{ method: string; pattern: string; action
   { method: 'POST', pattern: '/organization/automation/keys/:keyId/rotate', action: 'ROTO_CLAVE_DE_API' },
   { method: 'DELETE', pattern: '/organization/automation/keys/:keyId', action: 'BORRO_CLAVE_DE_API' },
   { method: 'POST', pattern: '/organization/token-auth', action: 'CONFIGURO_INGRESO_POR_TOKEN' },
+  { method: 'POST', pattern: '/organization/failed-emails/:id/dismiss', action: 'DESCARTO_AVISO_DE_CORREO' },
   { method: 'POST', pattern: '/organization/token-auth/rotate', action: 'ROTO_SECRETO_DE_INGRESO_POR_TOKEN' },
   { method: 'PUT', pattern: '/organization/token-auth/activate', action: 'ACTIVO_INGRESO_POR_TOKEN' },
   { method: 'DELETE', pattern: '/organization/token-auth', action: 'BORRO_INGRESO_POR_TOKEN' },
-  { method: 'POST', pattern: '/organization/sso', action: 'CONFIGURO_SSO' },
-  { method: 'PUT', pattern: '/organization/sso', action: 'EDITO_SSO' },
-  { method: 'POST', pattern: '/organization/sso/activate', action: 'ACTIVO_SSO' },
-  { method: 'PUT', pattern: '/organization/sso/policy', action: 'CAMBIO_POLITICA_DE_SSO' },
-  { method: 'DELETE', pattern: '/organization/sso', action: 'BORRO_SSO' },
   { method: 'PUT', pattern: '/organization/ai-tutor', action: 'CAMBIO_AJUSTES_DEL_TUTOR' },
   { method: 'PUT', pattern: '/organization/ai-images', action: 'CAMBIO_AJUSTES_DE_IMAGENES' },
   { method: 'PUT', pattern: '/organization/email-templates/:emailId', action: 'EDITO_CORREO' },

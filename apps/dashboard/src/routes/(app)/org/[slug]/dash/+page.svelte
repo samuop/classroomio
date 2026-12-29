@@ -230,7 +230,11 @@
               {#each recentCertifications as certification (`${certification.id}-${certification.courseId}-${certification.date}`)}
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
-                    <UserAvatar src={certification.avatarUrl} alt={certification.name ?? 'User'} class="h-6 w-6" />
+                    <UserAvatar
+                      src={certification.avatarUrl}
+                      alt={certification.name ?? $t('common.person')}
+                      class="h-6 w-6"
+                    />
 
                     <div class="min-h-[45px] space-y-1">
                       <p class="text-sm leading-none capitalize">{certification.name}</p>

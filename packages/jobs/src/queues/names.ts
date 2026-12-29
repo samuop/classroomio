@@ -38,6 +38,7 @@ export const JOB_NAMES = {
   maintenance: {
     retentionCompact: 'retention-compact',
     deadLetterCleanup: 'dead-letter-cleanup',
-    mediaJobReap: 'media-job-reap'
+    mediaJobReap: 'media-job-reap',
+    failedEmailsNotice: 'failed-emails-notice'
   }
 } as const;

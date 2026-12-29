@@ -1,4 +1,5 @@
 import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
 import { snackbar } from '$features/ui/snackbar/store';
 import type { DeleteCourseContentRequest, UpdateCourseContentRequest } from '../utils/types';
 import { ContentType } from '@cio/utils/constants/content';
@@ -27,7 +28,7 @@ export class ContentApi extends BaseApiWithErrors {
       },
       onError: (error) => {
         const errorMessage = typeof error === 'string' ? error : (error as any)?.error;
-        snackbar.error(errorMessage || 'Failed to update content');
+        snackbar.error(mensajeEnEspanol(errorMessage));
       }
     });
 
@@ -49,7 +50,7 @@ export class ContentApi extends BaseApiWithErrors {
       },
       onError: (error) => {
         const errorMessage = typeof error === 'string' ? error : (error as any)?.error;
-        snackbar.error(errorMessage || 'Failed to update lock state');
+        snackbar.error(mensajeEnEspanol(errorMessage));
       }
     });
 
@@ -73,7 +74,7 @@ export class ContentApi extends BaseApiWithErrors {
       },
       onError: (error) => {
         const errorMessage = typeof error === 'string' ? error : (error as any)?.error;
-        snackbar.error(errorMessage || 'Failed to delete content');
+        snackbar.error(mensajeEnEspanol(errorMessage));
       }
     });
 

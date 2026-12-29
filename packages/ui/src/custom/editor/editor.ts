@@ -80,7 +80,7 @@ export default (
             if (node.type.name === 'heading') {
               return "What's the title?";
             } else if (node.type.name === 'paragraph') {
-              return 'Press / or write something ...';
+              return 'Escribí algo, o / para insertar…';
             }
             return '';
           })
@@ -104,7 +104,7 @@ export default (
       MathMatics.configure({
         blockOptions: {
           onClick: (node, pos) => {
-            const newCalculation = prompt('Enter new calculation:', node.attrs.latex);
+            const newCalculation = prompt('Escribí la fórmula:', node.attrs.latex);
             if (newCalculation) {
               editor.chain().setNodeSelection(pos).updateBlockMath({ latex: newCalculation }).focus().run();
             }
@@ -112,7 +112,7 @@ export default (
         },
         inlineOptions: {
           onClick: (node, pos) => {
-            const newCalculation = prompt('Enter new calculation:', node.attrs.latex);
+            const newCalculation = prompt('Escribí la fórmula:', node.attrs.latex);
             if (newCalculation) {
               editor.chain().setNodeSelection(pos).updateInlineMath({ latex: newCalculation }).focus().run();
             }

@@ -74,7 +74,7 @@ class PasswordInputState {
 
       // if the password is empty, we let the `required` attribute handle the validation
       if (this.root.passwordState.value !== '' && this.root.strength.score < this.root.opts.minScore.current) {
-        this.opts.ref.current?.setCustomValidity('Password is too weak');
+        this.opts.ref.current?.setCustomValidity('La contraseña es muy débil');
       } else {
         this.opts.ref.current?.setCustomValidity('');
       }

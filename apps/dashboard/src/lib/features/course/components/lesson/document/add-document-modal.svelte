@@ -1,5 +1,6 @@
 <script lang="ts">
   import { lessonDocUpload, resetDocumentUploadStore } from '../store';
+  import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
   import { snackbar } from '$features/ui/snackbar/store';
   import { t } from '$lib/utils/functions/translations';
   import { Button } from '@cio/ui/base/button';
@@ -185,7 +186,9 @@
         snackbar.info($t('course.navItem.lessons.materials.tabs.document.upload_cancelled'));
       } else {
         $lessonDocUpload.error =
-          error instanceof Error ? error.message : $t('course.navItem.lessons.materials.tabs.document.upload_error');
+          error instanceof Error
+            ? mensajeEnEspanol(error.message)
+            : $t('course.navItem.lessons.materials.tabs.document.upload_error');
         snackbar.error($t('course.navItem.lessons.materials.tabs.document.upload_error'));
       }
     } finally {
@@ -266,7 +269,7 @@
             <FileDropZone.Trigger
               label={$t('course.navItem.lessons.materials.tabs.document.drag_drop')}
               formatMaxFiles={(_count) => $t('course.navItem.lessons.materials.tabs.document.upload_description')}
-              formatMaxFilesAndSize={(size) => `(up to ${size})`}
+              formatMaxFilesAndSize={(size) => `(hasta ${size})`}
               formatMaxSize={(size) =>
                 $t('course.navItem.lessons.materials.tabs.document.upload_description') + ` (${size})`}
             />

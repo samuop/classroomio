@@ -109,7 +109,7 @@
       <Dialog.Title>{$t('verify_email_modal.heading')}</Dialog.Title>
     </Dialog.Header>
     <div class="flex flex-col items-center space-y-6 text-center">
-      <img src="/verify-email.svg" alt="email verification" />
+      <img src="/verify-email.svg" alt="" />
       <p class="text-xl">{$t('verify_email_modal.heading')}</p>
       <p class="w-[70%] text-sm text-gray-700 dark:text-gray-200">
         {$t('verify_email_modal.sent_verification')}

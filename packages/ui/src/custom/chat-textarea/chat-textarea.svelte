@@ -46,7 +46,7 @@
     header,
     frameClass,
     actionsClass,
-    emptyMessage = 'No results',
+    emptyMessage = 'Sin resultados',
     placeholder = '',
     disabled = false,
     rows = 1,

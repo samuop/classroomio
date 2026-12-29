@@ -73,7 +73,7 @@
     hasUnsavedChanges = lessonApi.isDirty && mode === MODES.edit;
   });
 
-  const lessonTitle = $derived(lessonApi.lesson?.title || 'Lesson');
+  const lessonTitle = $derived(lessonApi.lesson?.title || $t('page_titles.lesson'));
   const isLessonUnlocked = $derived(lessonApi.lesson?.isUnlocked ?? false);
   const lessonSlug = $derived(lessonApi.lesson?.slug ?? '');
   const isPublicCourse = $derived(courseApi.course?.type === 'PUBLIC');

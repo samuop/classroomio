@@ -76,7 +76,7 @@ export class PeopleApi extends BaseApiWithErrors {
       onSuccess: (response) => {
         if (response.data) {
           const count = Array.isArray(response.data) ? response.data.length : 1;
-          snackbar.success(`${count} member${count > 1 ? 's' : ''} added successfully`);
+          snackbar.success(count === 1 ? 'Se agregó 1 persona' : `Se agregaron ${count} personas`);
           this.success = true;
           this.errors = {};
         }

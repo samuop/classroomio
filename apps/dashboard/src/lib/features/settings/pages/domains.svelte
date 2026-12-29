@@ -12,6 +12,7 @@
   import { onMount, untrack } from 'svelte';
 
   import { t } from '$lib/utils/functions/translations';
+  import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
   import { snackbar } from '$features/ui/snackbar/store';
   import { orgApi } from '$features/org/api/org.svelte';
   import { blockedSubdomain } from '$lib/utils/constants/app';
@@ -208,13 +209,13 @@
     try {
       const response = await sendDomainRequest('connect', sanitizedDomain);
       if (!response.success || !response.data) {
-        throw new Error(response.message || 'Failed to connect domain');
+        throw new Error(response.message);
       }
 
       applyDomainSetup(response.data);
     } catch (error) {
       console.log('Error: connecting domain', error);
-      snackbar.error(error instanceof Error ? error.message : String(error));
+      snackbar.error(mensajeEnEspanol(error instanceof Error ? error.message : error));
     } finally {
       isCustomDomainLoading = false;
     }
@@ -228,13 +229,13 @@
     try {
       const response = await sendDomainRequest('connect', $currentOrg.customDomain);
       if (!response.success || !response.data) {
-        throw new Error(response.message || 'Failed to reconnect domain');
+        throw new Error(response.message);
       }
 
       applyDomainSetup(response.data);
     } catch (error) {
       console.log('Error: reconnecting domain', error);
-      snackbar.error(error instanceof Error ? error.message : String(error));
+      snackbar.error(mensajeEnEspanol(error instanceof Error ? error.message : error));
     } finally {
       isCustomDomainLoading = false;
     }
@@ -248,13 +249,13 @@
     try {
       const response = await sendDomainRequest('remove', $currentOrg.customDomain);
       if (!response.success || !response.data) {
-        throw new Error(response.message || 'Failed to remove domain');
+        throw new Error(response.message);
       }
 
       applyDomainSetup(response.data);
     } catch (error) {
       console.log('Error: removing domain', error);
-      snackbar.error(error instanceof Error ? error.message : String(error));
+      snackbar.error(mensajeEnEspanol(error instanceof Error ? error.message : error));
     } finally {
       isCustomDomainLoading = false;
     }
@@ -268,14 +269,14 @@
     try {
       const response = await sendDomainRequest('refresh', $currentOrg.customDomain);
       if (!response.success || !response.data) {
-        throw new Error(response.message || 'Failed to refresh domain');
+        throw new Error(response.message);
       }
 
       applyDomainSetup(response.data);
     } catch (error) {
       console.log('Error: refreshing domain', error);
       if (!silent) {
-        snackbar.error(error instanceof Error ? error.message : String(error));
+        snackbar.error(mensajeEnEspanol(error instanceof Error ? error.message : error));
       }
     } finally {
       isRefreshing = false;
@@ -457,7 +458,7 @@
                       {record.type}
                     </span>
                     <span class="ui:text-muted-foreground text-xs">
-                      Record {i + 1} of {domainSetup.dnsRecords.length}
+                      {$t('settings.domains.record_of', { n: i + 1, total: domainSetup.dnsRecords.length })}
                     </span>
 
                     <span
@@ -493,7 +494,7 @@
                             text={field.value}
                             variant="outline"
                             size="icon-sm"
-                            aria-label={'Copy ' + field.label}
+                            aria-label={$t('common.copy_named', { name: field.label })}
                             class="shrink-0"
                           />
                         </div>
@@ -549,7 +550,7 @@
       {:else}
         <Field.Field>
           <Field.Label class="font-bold">{$t('components.settings.domains.your_domain')}</Field.Label>
-          <DomainInput bind:value={customDomain} placeholder="courses.yourwebsite" disabled={$isFreePlan} />
+          <DomainInput bind:value={customDomain} placeholder="cursos.tuempresa.com" disabled={$isFreePlan} />
           {#if errors.customDomain}
             <Field.Error>{errors.customDomain}</Field.Error>
           {/if}
@@ -593,7 +594,7 @@
     <Field.Field>
       <Textarea
         bind:value={customCode}
-        placeholder="e.g <link rel='stylesheet' href='https://example.com/style.css' />"
+        placeholder="Ej.: <link rel='stylesheet' href='https://example.com/style.css' />"
         class="w-4/5"
         rows={7}
         disabled={true}

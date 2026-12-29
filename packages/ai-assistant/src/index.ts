@@ -109,3 +109,6 @@ export {
   type TutorCodePolicy,
   type TutorGroundingScope
 } from './tutor-config';
+
+// Registro del idioma: el español de toda la interfaz
+export { REGISTRO } from './prompt/registro';

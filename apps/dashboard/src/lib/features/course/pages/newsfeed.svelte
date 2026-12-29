@@ -85,11 +85,7 @@
       return snackbar.error('snackbar.course.error.toggle_error');
     }
 
-    const pinStatusMessage = newIsPinned
-      ? t.get('snackbar.course.success.pinned')
-      : t.get('snackbar.course.success.unpinned');
-
-    snackbar.success(`${pinStatusMessage} ${t.get('snackbar.course.success.successfully')}`);
+    snackbar.success(newIsPinned ? 'snackbar.course.success.pinned' : 'snackbar.course.success.unpinned');
   };
 
   const deleteFeed = async (id: string) => {

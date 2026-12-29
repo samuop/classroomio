@@ -28,29 +28,31 @@
   }: OrgLandingPageProps = $props();
 
   function formatCost(cost?: number, currency = 'USD'): string {
-    if (!cost) return labels?.freeLabel ?? 'Free';
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
+    if (!cost) return labels?.freeLabel ?? 'Gratis';
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
   }
 
   type FilterKey = 'ALL' | 'LIVE_CLASS' | 'SELF_PACED' | 'COMPLIANCE' | 'PUBLIC';
 
   const filterDefs: Array<{ key: FilterKey; label: string }> = $derived([
-    { key: 'ALL', label: labels?.filterAllLabel ?? 'All' },
+    { key: 'ALL', label: labels?.filterAllLabel ?? 'Todos' },
     {
       key: 'LIVE_CLASS',
-      label: getCourseTypeLandingMeta({ id: '', title: '', description: '', type: 'LIVE_CLASS' })?.label ?? 'Live class'
+      label:
+        getCourseTypeLandingMeta({ id: '', title: '', description: '', type: 'LIVE_CLASS' })?.label ?? 'Clase en vivo'
     },
     {
       key: 'SELF_PACED',
-      label: getCourseTypeLandingMeta({ id: '', title: '', description: '', type: 'SELF_PACED' })?.label ?? 'Self-paced'
+      label: getCourseTypeLandingMeta({ id: '', title: '', description: '', type: 'SELF_PACED' })?.label ?? 'A tu ritmo'
     },
     {
       key: 'COMPLIANCE',
-      label: getCourseTypeLandingMeta({ id: '', title: '', description: '', type: 'COMPLIANCE' })?.label ?? 'Compliance'
+      label:
+        getCourseTypeLandingMeta({ id: '', title: '', description: '', type: 'COMPLIANCE' })?.label ?? 'Cumplimiento'
     },
     {
       key: 'PUBLIC',
-      label: getCourseTypeLandingMeta({ id: '', title: '', description: '', type: 'PUBLIC' })?.label ?? 'Public'
+      label: getCourseTypeLandingMeta({ id: '', title: '', description: '', type: 'PUBLIC' })?.label ?? 'Público'
     }
   ]);
 
@@ -102,17 +104,16 @@
           <div class="ui:flex ui:flex-col ui:md:flex-row ui:md:items-end ui:justify-between ui:gap-6 ui:mb-8">
             <div>
               <p class="ui:text-[13px] ui:m-0 ui:mb-2 ui:text-[var(--landing-fg-muted)]">
-                {labels?.catalogEyebrow ?? 'Catalog'}
+                {labels?.catalogEyebrow ?? 'Cursos'}
               </p>
               <h2
                 class="ui:text-3xl ui:md:text-[40px] ui:font-medium ui:tracking-tight ui:m-0 ui:leading-[1.1] ui:text-[var(--landing-fg)]"
                 style="letter-spacing: -0.025em;"
               >
-                {labels?.catalogHeading ?? 'Programs starting this season.'}
+                {labels?.catalogHeading ?? 'Cursos disponibles.'}
               </h2>
               <p class="ui:text-base ui:mt-3 ui:max-w-xl ui:m-0 ui:text-[var(--landing-fg-muted)]">
-                {labels?.catalogDescription ??
-                  'Cohort-based and self-paced — every program ends with a reviewed project and a certificate of completion.'}
+                {labels?.catalogDescription ?? 'En grupo o a tu ritmo, con ejercicios y seguimiento.'}
               </p>
             </div>
             {#if hasMoreCourses}
@@ -122,7 +123,7 @@
                 class="ui:rounded-full ui:px-5 ui:font-medium ui:bg-transparent ui:border-[var(--landing-border)] ui:text-[var(--landing-fg)] ui:hover:bg-[var(--landing-bg-section)]"
                 disabled={disableCourseLinks}
               >
-                {labels?.browseCoursesLabel ?? 'Browse all courses →'}
+                {labels?.browseCoursesLabel ?? 'Ver todos los cursos →'}
               </Button>
             {/if}
           </div>
@@ -165,7 +166,7 @@
                 class="ui:rounded-full ui:px-6 ui:font-medium ui:bg-[var(--landing-fg)] ui:text-[var(--landing-bg)] ui:hover:opacity-90"
                 disabled={disableCourseLinks}
               >
-                {labels?.browseCoursesLabel ?? 'View all courses'}
+                {labels?.browseCoursesLabel ?? 'Ver todos los cursos'}
               </Button>
             </div>
           {/if}

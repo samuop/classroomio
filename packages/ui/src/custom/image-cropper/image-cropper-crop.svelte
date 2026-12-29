@@ -24,5 +24,5 @@
   }}
 >
   <CropIcon />
-  <span>Crop</span>
+  <span>Recortar</span>
 </Button>

@@ -18,8 +18,8 @@
   });
 
   function formatCurrency(cost?: number, currency = 'USD') {
-    if (!cost) return labels?.freeLabel ?? 'Free';
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(cost);
+    if (!cost) return labels?.freeLabel ?? 'Gratis';
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency }).format(cost);
   }
 </script>
 
@@ -49,7 +49,7 @@
       {course.price || formatCurrency(course.cost, course.currency)}
     </span>
     <span class="ui:text-sm ui:text-[var(--landing-fg)] ui:underline ui:underline-offset-4" aria-hidden="true">
-      {labels?.enrollLabel ?? 'Enroll →'}
+      {labels?.enrollLabel ?? 'Inscribirme →'}
     </span>
   </div>
 </a>

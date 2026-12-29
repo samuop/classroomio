@@ -1,3 +1,4 @@
+import { t } from '$lib/utils/functions/translations';
 import type { Course, CourseContentItem } from '$features/course/utils/types';
 import { NAV_ITEMS, NAV_ITEM_KEY } from './constants';
 
@@ -61,7 +62,7 @@ export function getCourseSections(course: Course): LandingPageSection[] {
       const lessons = getLessonsFromItems(section.items);
       return {
         id: section.id,
-        title: section.title ?? course.title ?? 'Lessons',
+        title: section.title ?? course.title ?? t.get('course.navItem.lessons.heading'),
         lessons,
         exerciseCount: getExerciseCountFromItems(section.items)
       };
@@ -73,7 +74,7 @@ export function getCourseSections(course: Course): LandingPageSection[] {
   return [
     {
       id: 'ungrouped',
-      title: course.title ?? 'Lessons',
+      title: course.title ?? t.get('course.navItem.lessons.heading'),
       lessons: getLessonsFromItems(course.content.items),
       exerciseCount: getExerciseCountFromItems(course.content.items)
     }

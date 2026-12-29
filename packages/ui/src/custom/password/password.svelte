@@ -29,10 +29,10 @@
     disabled = false,
     'aria-invalid': ariaInvalid,
     autocomplete,
-    showPasswordTooltip = 'Show password',
-    hidePasswordTooltip = 'Hide password',
-    showPasswordAriaLabel = 'Show password',
-    hidePasswordAriaLabel = 'Hide password',
+    showPasswordTooltip = 'Mostrar la contraseña',
+    hidePasswordTooltip = 'Ocultar la contraseña',
+    showPasswordAriaLabel = 'Mostrar la contraseña',
+    hidePasswordAriaLabel = 'Ocultar la contraseña',
     ...restProps
   }: Props & Omit<ComponentProps<typeof InputGroup.Root>, 'class' | 'children'> = $props();
 

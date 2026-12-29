@@ -75,9 +75,9 @@ export function getVideoTitle(video: LessonVideo, index: number): string {
     if (fromKey) return fromKey;
   }
 
-  if (video.type === 'youtube') return 'YouTube video';
-  if (video.type === 'generic') return 'Embedded video';
-  if (video.type === 'google_drive') return 'Google Drive video';
+  if (video.type === 'youtube') return 'Video de YouTube';
+  if (video.type === 'generic') return 'Video incrustado';
+  if (video.type === 'google_drive') return 'Video de Google Drive';
 
   return `Video ${index + 1}`;
 }

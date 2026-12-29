@@ -68,11 +68,12 @@ function buildInviteLink(token: string, org: TOrgUrlIdentity): string {
   return `${getDashboardBaseUrl(org)}/invite/${encodeURIComponent(token)}`;
 }
 
-function getRoleLabel(roleId: number): string {
-  if (roleId === ROLE.ADMIN) return 'Admin';
-  if (roleId === ROLE.TUTOR) return 'Tutor';
-  if (roleId === ROLE.STUDENT) return 'Student';
-  return `Role ${roleId}`;
+/** Como va en el correo y en la pantalla de la invitación: «Te invitaron a unirte a … como …». */
+export function getRoleLabel(roleId: number): string {
+  if (roleId === ROLE.ADMIN) return 'administrador';
+  if (roleId === ROLE.TUTOR) return 'tutor';
+  if (roleId === ROLE.STUDENT) return 'alumno';
+  return 'integrante';
 }
 
 function getInviteStatus(invite: {

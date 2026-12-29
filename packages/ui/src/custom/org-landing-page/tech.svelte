@@ -46,10 +46,10 @@
               <p
                 class="ui:font-mono ui:text-xs ui:tracking-widest ui:uppercase ui:text-[var(--landing-accent)] ui:mb-3"
               >
-                {labels?.catalogEyebrow ?? '// catalog'}
+                {labels?.catalogEyebrow ?? '// cursos'}
               </p>
               <h2 class="ui:text-4xl ui:lg:text-5xl ui:font-extrabold ui:tracking-tight ui:m-0">
-                {labels?.catalogHeading ?? 'Latest courses'}
+                {labels?.catalogHeading ?? 'Últimos cursos'}
               </h2>
             </div>
             {#if hasMoreCourses}
@@ -59,7 +59,7 @@
                 class="ui:rounded-none ui:font-mono ui:text-sm"
                 disabled={disableCourseLinks}
               >
-                {labels?.browseCoursesLabel ?? 'view all →'}
+                {labels?.browseCoursesLabel ?? 'ver todos →'}
               </Button>
             {/if}
           </div>

@@ -63,7 +63,7 @@
             <span class="flex flex-col items-start gap-3 pb-5 lg:flex-row">
               <img
                 src={course.logo || '/images/course-img-template.jpg'}
-                alt="course"
+                alt={$t('courses.course_card.cover_alt')}
                 class="hidden lg:block lg:h-[60px] lg:w-[60px]"
               />
               <div class="w-full">

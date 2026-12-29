@@ -1,7 +1,7 @@
 import * as CONSTANTS from './constants';
 import * as schema from '@db/schema';
 
-import { admin, anonymous } from 'better-auth/plugins';
+import { admin } from 'better-auth/plugins';
 import { sendChangeEmailConfirmation, sendVerificationEmail } from './auth/email-verification';
 
 import { avisarIngreso, errorDeLoDevuelto } from './auth/audit-bridge';
@@ -17,14 +17,16 @@ import { getUserOrgRolesMap } from './queries/organization/organization';
 import { loginLink } from './auth/plugins/login-link';
 import { oAuthProxy } from 'better-auth/plugins/oauth-proxy';
 import { buildTrustedOrigins } from './utils';
-import { sso } from '@better-auth/sso';
 import { syncUserWithProfile } from './auth/hooks/sync-user';
 import { tokenExchange } from './auth/plugins/token-exchange';
 import { rrhhHandoff } from './auth/plugins/rrhh-handoff';
 import { trackLoginHook } from './auth/hooks/track-login';
 
+/** Sin sus dos credenciales, el ingreso con Google no existe: ni el proveedor ni su intermediario. */
+const CON_GOOGLE = !!(process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim());
+
 /**
- * Cloud (multi-tenant) only. Routes OAuth/SSO callbacks to the canonical
+ * Cloud (multi-tenant) only. Routes OAuth callbacks to the canonical
  * production URL while completing the flow on whichever tenant host the
  * user signed in from (<org>.myclassroomio.com or a BYOD domain).
  *
@@ -33,7 +35,7 @@ import { trackLoginHook } from './auth/hooks/track-login';
  * isn't needed there.
  */
 function buildOAuthProxyPlugin() {
-  if (process.env.PUBLIC_IS_SELFHOSTED === 'true') {
+  if (!CON_GOOGLE || process.env.PUBLIC_IS_SELFHOSTED === 'true') {
     return [];
   }
   return [oAuthProxy({ productionURL: CONSTANTS.BASE_URL })];
@@ -57,14 +59,16 @@ export const auth = betterAuth({
     enabled: true,
     sendVerificationEmail
   },
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-      accessType: 'offline',
-      prompt: 'select_account consent'
-    }
-  },
+  socialProviders: CON_GOOGLE
+    ? {
+        google: {
+          clientId: process.env.GOOGLE_CLIENT_ID!,
+          clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+          accessType: 'offline',
+          prompt: 'select_account consent'
+        }
+      }
+    : {},
   trustedOrigins: (request) => buildTrustedOrigins(request?.headers.get('origin')),
   rateLimit: AUTH_RATE_LIMIT,
   advanced: {
@@ -180,11 +184,6 @@ export const auth = betterAuth({
     // own endpoints (list/ban/impersonate) yet. Add it here with a matching
     // `roles` entry if that capability is needed later.
     admin(),
-    anonymous(),
-    sso({
-      // OIDC providers are registered dynamically per organization
-      // via the admin API (auth.api.registerSSOProvider)
-    }),
     ...buildOAuthProxyPlugin(),
     loginLink(),
     tokenExchange(),

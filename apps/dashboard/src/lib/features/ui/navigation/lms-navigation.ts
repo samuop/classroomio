@@ -80,7 +80,7 @@ export const baseNavConfig: NavItemConfig[] = [
     nestedRoutes: [
       {
         path: 'ask',
-        titleKey: 'Ask Question' // Could be translated
+        titleKey: 'page_titles.community_ask'
       }
     ]
   },

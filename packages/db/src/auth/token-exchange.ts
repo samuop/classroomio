@@ -4,7 +4,7 @@ import { and, eq, isNull, or } from 'drizzle-orm';
 import { jwtVerify } from 'jose';
 
 import { getAllActiveTokenAuth } from '@db/queries/organization/token-auth';
-import { ensureOrgMembership } from './hooks/sso-provisioning';
+import { ensureOrgMembership } from './hooks/org-membership';
 import { db } from '@db/drizzle';
 import { ZTokenExchangePayload } from '@cio/utils/validation/organization';
 import type { User } from 'better-auth';

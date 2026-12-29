@@ -434,7 +434,7 @@ async function createStudentOrgInvitesAndSendEmails(input: {
         userAgent: null,
         metadata: {
           roleId: ROLE.STUDENT,
-          roleName: 'Student',
+          roleName: 'alumno',
           expiresAt,
           ...accessFor(email)
         }
@@ -773,7 +773,7 @@ export async function resendAudienceInvite(orgId: string, data: TAudienceInviteB
       userAgent: null,
       metadata: {
         roleId: ROLE.STUDENT,
-        roleName: 'Student',
+        roleName: 'alumno',
         expiresAt,
         courseIds,
         programIds

@@ -19,6 +19,7 @@ import type {
 import { currentOrg } from '$lib/utils/store/org';
 import { get } from 'svelte/store';
 import { isStudentExperience } from '$lib/utils/store/app';
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
 import { snackbar } from '$features/ui/snackbar/store';
 import { t } from '$lib/utils/functions/translations';
 
@@ -155,7 +156,7 @@ class ProgramApi extends BaseApiWithErrors {
       },
       onError: (result) => {
         const message = typeof result === 'string' ? result : result.error;
-        snackbar.error(message || 'Failed to update program');
+        snackbar.error(mensajeEnEspanol(message));
       },
       logContext: 'updateProgram'
     });
@@ -281,7 +282,7 @@ class ProgramApi extends BaseApiWithErrors {
         const result = (await response.json()) as { success?: boolean; error?: string };
 
         if (!result.success) {
-          this.error = result.error ?? 'Failed to add course to program';
+          this.error = mensajeEnEspanol(result.error);
           return false;
         }
       }
@@ -299,7 +300,7 @@ class ProgramApi extends BaseApiWithErrors {
       return true;
     } catch (error) {
       console.error('Error in addCoursesToProgram:', error);
-      this.error = error instanceof Error ? error.message : 'Failed to add courses to program';
+      this.error = mensajeEnEspanol(error instanceof Error ? error.message : null);
       return false;
     } finally {
       this.isLoading = false;

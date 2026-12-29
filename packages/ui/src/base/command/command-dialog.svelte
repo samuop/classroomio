@@ -9,8 +9,8 @@
     open = $bindable(false),
     ref = $bindable(null),
     value = $bindable(''),
-    title = 'Command Palette',
-    description = 'Search for a command to run',
+    title = 'Buscador',
+    description = 'Buscá una página o un curso',
     portalProps,
     children,
     ...restProps

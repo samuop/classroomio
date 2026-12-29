@@ -33,6 +33,19 @@ function platformAdminWhere(profileId: string) {
   );
 }
 
+/** Las direcciones de quienes operan la plataforma, para avisarles de algo. */
+export async function listPlatformAdminEmails(): Promise<string[]> {
+  const filas = await db
+    .select({ email: schema.user.email })
+    .from(schema.user)
+    .where(
+      and(eq(schema.user.role, PLATFORM_ROLE.ADMIN), or(isNull(schema.user.banned), eq(schema.user.banned, false)))
+    );
+
+  // `ana+algo@x.com` es la misma casilla que `ana@x.com`: un aviso alcanza.
+  return [...new Set(filas.map(({ email }) => email.toLowerCase().replace(/[+][^@]*(?=@)/, '')))];
+}
+
 /** Whether `profileId` operates the platform. */
 export async function isPlatformAdmin(profileId: string): Promise<boolean> {
   const rows = await db.select({ id: schema.user.id }).from(schema.user).where(platformAdminWhere(profileId)).limit(1);

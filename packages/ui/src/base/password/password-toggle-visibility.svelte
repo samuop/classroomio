@@ -13,7 +13,7 @@
 
 <Toggle
   bind:ref
-  aria-label={state.root.opts.hidden.current ? 'Show password' : 'Hide password'}
+  aria-label={state.root.opts.hidden.current ? 'Mostrar la contraseña' : 'Ocultar la contraseña'}
   bind:pressed={state.root.opts.hidden.current}
   class={cn(
     'ui:data-[state=off]:text-muted-foreground ui:data-[state=on]:text-muted-foreground ui:hover:data-[state=off]:text-accent-foreground ui:hover:data-[state=on]:text-accent-foreground ui:absolute ui:top-1/2 ui:right-0 ui:size-9 ui:min-w-0 ui:-translate-y-1/2 ui:p-0 ui:hover:bg-transparent! ui:data-[state=on]:bg-transparent',

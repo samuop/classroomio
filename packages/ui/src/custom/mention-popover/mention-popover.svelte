@@ -23,7 +23,7 @@
     onSelect,
     icon,
     typeLabel,
-    emptyMessage = 'No results',
+    emptyMessage = 'Sin resultados',
     class: className
   }: Props = $props();
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatDisplayDateTime } from '$lib/utils/functions/date';
   import { hasSections, questionnaire } from './store';
   import { SafeHtmlContent } from '@cio/ui/custom/safe-html-content';
   import { t } from '$lib/utils/functions/translations';
@@ -55,7 +56,7 @@
           |
           <p class="mx-2 dark:text-white">
             <strong>{$t('course.navItem.lessons.exercises.all_exercises.view_mode.due')}:</strong>
-            {new Date($questionnaire.dueBy).toLocaleString()}
+            {formatDisplayDateTime($questionnaire.dueBy)}
           </p>
         {/if}
       </div>

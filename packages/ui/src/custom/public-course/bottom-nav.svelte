@@ -28,9 +28,9 @@
     onPrev,
     onNext,
     onOpenSheet,
-    openSheetLabel = 'Open course outline',
-    prevLabel = 'Previous lesson',
-    nextLabel = 'Next lesson',
+    openSheetLabel = 'Ver el contenido del curso',
+    prevLabel = 'Lección anterior',
+    nextLabel = 'Lección siguiente',
     class: className
   }: Props = $props();
 </script>

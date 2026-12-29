@@ -14,7 +14,7 @@
 
   function exportAudience() {
     isLoading = true;
-    alert('This feature is coming soon');
+    alert($t('common.coming_soon'));
     isLoading = false;
   }
 

@@ -77,7 +77,7 @@
   className="mt-5"
   labelClassName="font-bold"
   label={$t('course.navItem.landing_page.editor.instructor_form.role')}
-  placeholder="e.g Software developer"
+  placeholder="Ej.: Jefa de capacitación"
   bind:value={role}
 />
 

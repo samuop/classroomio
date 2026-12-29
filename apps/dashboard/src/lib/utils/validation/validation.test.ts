@@ -139,7 +139,7 @@ describe('mapZodErrorsToTranslations fallback keys', () => {
     });
   });
 
-  it('falls back to the original Zod message when no translations are available', () => {
+  it('sin traducción muestra un texto en español, no el mensaje en inglés de Zod', () => {
     mockGet.mockReturnValue(null);
 
     const schema = z.object({
@@ -151,10 +151,9 @@ describe('mapZodErrorsToTranslations fallback keys', () => {
       throw new Error('Expected validation to fail');
     }
 
-    const zodMessage = result.error.issues[0].message;
-
+    expect(result.error.issues[0].message).toMatch(/^Too small/);
     expect(mapZodErrorsToTranslations(result.error)).toEqual({
-      title: zodMessage
+      title: 'Falta un dato o alguno no es válido. Revisá lo que cargaste.'
     });
   });
 });

@@ -2,6 +2,7 @@ import { BaseApiWithErrors } from '$lib/utils/services/api';
 import type { TResetPasswordForm } from '../utils/types';
 import { authClient } from '$lib/utils/services/auth/client';
 import { goto } from '$app/navigation';
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
 import { resetPasswordValidation } from '../utils/validation';
 import { resolve } from '$app/paths';
 import { snackbar } from '$features/ui/snackbar/store';
@@ -24,7 +25,7 @@ export class ResetApi extends BaseApiWithErrors {
         token: fields.token // required
       });
 
-      if (error) throw new Error(error.message);
+      if (error) throw new Error(mensajeEnEspanol(error.message, error.code));
 
       this.success = true;
       snackbar.success();
@@ -32,7 +33,7 @@ export class ResetApi extends BaseApiWithErrors {
       goto(resolve('/login', {}));
     } catch (error) {
       console.error(error);
-      const message = error instanceof Error ? error.message : String(error);
+      const message = mensajeEnEspanol(error instanceof Error ? error.message : error);
       snackbar.error(message);
     } finally {
       this.isLoading = false;

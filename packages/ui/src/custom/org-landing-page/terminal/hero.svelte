@@ -17,14 +17,14 @@
   const learnersCount = $derived(courses.reduce((sum, course) => sum + (course.totalStudents ?? 0), 0));
   const tracksCount = $derived(new Set(courses.map((course) => course.type).filter(Boolean)).size);
 
-  const numberFormatter = new Intl.NumberFormat('en-US');
+  const numberFormatter = new Intl.NumberFormat('es-AR');
   const learnersFormatted = $derived(numberFormatter.format(learnersCount));
 
   function priceLabel(course: CourseItem): string {
     if (course.price) return course.price;
-    if (!course.cost) return 'Free';
+    if (!course.cost) return 'Gratis';
 
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('es-AR', {
       style: 'currency',
       currency: course.currency ?? 'USD',
       maximumFractionDigits: 0
@@ -34,7 +34,7 @@
   function durationLabel(course: CourseItem): string {
     if (course.duration) return course.duration;
     if (course.lessonCount && course.lessonCount > 0) {
-      return `${course.lessonCount} ${course.lessonCount === 1 ? 'lesson' : 'lessons'}`;
+      return `${course.lessonCount} ${course.lessonCount === 1 ? 'lección' : 'lecciones'}`;
     }
 
     return '—';
@@ -127,15 +127,15 @@
           <span style="color: var(--landing-accent);">&gt;</span>
           <span
             ><span class="ui:font-medium ui:text-[var(--landing-fg)]">{programsCount}</span>
-            {programsCount === 1 ? 'program' : 'programs'} running</span
+            {programsCount === 1 ? 'curso' : 'cursos'}</span
           >
           {#if learnersCount > 0}
             <span class="ui:inline-block ui:w-px ui:h-3 ui:bg-[var(--landing-border)]"></span>
-            <span><span class="ui:font-medium ui:text-[var(--landing-fg)]">{learnersFormatted}</span> learners</span>
+            <span><span class="ui:font-medium ui:text-[var(--landing-fg)]">{learnersFormatted}</span> alumnos</span>
           {/if}
           {#if tracksCount > 1}
             <span class="ui:inline-block ui:w-px ui:h-3 ui:bg-[var(--landing-border)]"></span>
-            <span><span class="ui:font-medium ui:text-[var(--landing-fg)]">{tracksCount}</span> tracks</span>
+            <span><span class="ui:font-medium ui:text-[var(--landing-fg)]">{tracksCount}</span> modalidades</span>
           {/if}
         </span>
       {/if}
@@ -162,7 +162,7 @@
             <span
               class="ui:flex-1 ui:text-center ui:font-mono ui:text-xs ui:truncate ui:text-[var(--landing-fg-muted)]"
             >
-              {orgSlug}/preview
+              {orgSlug}
             </span>
           </div>
           <img src={hero.image} alt={orgName} class="ui:block ui:w-full ui:h-auto" />
@@ -189,11 +189,11 @@
             <span
               class="ui:flex-1 ui:text-center ui:font-mono ui:text-xs ui:truncate ui:text-[var(--landing-fg-muted)]"
             >
-              {orgSlug}/main · catalog
+              {orgSlug} · cursos
             </span>
             <span class="ui:font-mono ui:text-[11px] ui:text-[var(--landing-fg-faint)]">
               {programsCount}
-              {programsCount === 1 ? 'program' : 'programs'}
+              {programsCount === 1 ? 'curso' : 'cursos'}
             </span>
           </div>
 
@@ -203,12 +203,12 @@
               style="background: rgba(255,255,255,0.02); border: 1px solid var(--landing-border-soft);"
             >
               <span style="color: var(--landing-accent);">&gt;</span>
-              <span>list programs --org {orgSlug}</span>
+              <span>cursos --empresa {orgSlug}</span>
             </div>
 
             <div class="ui:py-1 ui:text-[12px] ui:text-[var(--landing-fg-faint)]">
-              ● Loaded {programsCount}
-              {programsCount === 1 ? 'program' : 'programs'}
+              ● {programsCount}
+              {programsCount === 1 ? 'curso' : 'cursos'}
             </div>
 
             <div class="ui:mt-2 ui:flex ui:flex-col">
@@ -237,9 +237,9 @@
             style="border-top: 1px solid var(--landing-border-soft);"
           >
             <div class="ui:flex ui:gap-4">
-              <span>Enter enroll</span>
-              <span>↑/↓ navigate</span>
-              <span>^q quit</span>
+              <span>Enter: inscribirme</span>
+              <span>↑/↓: recorrer</span>
+              <span>^q: salir</span>
             </div>
             <div class="ui:text-[var(--landing-fg-muted)]">{orgSlug}-cli</div>
           </div>

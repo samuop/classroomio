@@ -78,7 +78,7 @@
             <!-- Full name -->
             <Field.Field>
               <Field.Label>{$t('onboarding.fullname')}</Field.Label>
-              <Input bind:value={fields.fullname} name="fullname" type="text" placeholder="e.g Joke Silva" />
+              <Input bind:value={fields.fullname} name="fullname" type="text" placeholder="Ej.: Ana Pérez" />
               {#if onboardingApi.errors.fullname}
                 <Field.Error>{onboardingApi.errors.fullname}</Field.Error>
               {/if}
@@ -87,7 +87,7 @@
             <!-- Org name -->
             <Field.Field>
               <Field.Label>{$t('onboarding.name')}</Field.Label>
-              <Input bind:value={fields.orgName} name="orgname" type="text" placeholder="e.g My School Name" />
+              <Input bind:value={fields.orgName} name="orgname" type="text" placeholder="Ej.: Academia Central" />
               {#if onboardingApi.errors.orgName}
                 <Field.Error>{onboardingApi.errors.orgName}</Field.Error>
               {/if}

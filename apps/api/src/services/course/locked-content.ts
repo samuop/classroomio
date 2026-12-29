@@ -3,6 +3,7 @@ import type { LessonById } from '@cio/db/queries/lesson';
 
 import { exerciseInCourse, lessonInCourse } from '@api/services/course/course-binding';
 import { exerciseForStudent } from '@api/services/exercise/answer-key';
+import { paraElAlumno } from '@api/services/exercise/orden-de-opciones';
 import { getExercise } from '@api/services/exercise/exercise';
 import { getLesson } from '@api/services/lesson/lesson';
 import { AppError, ErrorCodes } from '@api/utils/errors';
@@ -89,8 +90,8 @@ export async function exerciseForViewer(courseId: string, exerciseId: string, us
   if (isLocked(exercise)) return exerciseWithoutContent(exercise);
 
   // Abierto, para un alumno: las preguntas sí, la clave de respuestas según
-  // haya entregado (ver answer-key.ts).
-  return exerciseForStudent(exercise, userId);
+  // haya entregado (ver answer-key.ts), y las opciones en su propio orden.
+  return paraElAlumno(await exerciseForStudent(exercise, userId), userId);
 }
 
 export async function exercisesForViewer<T extends { description?: string | null; isUnlocked?: boolean | null }>(

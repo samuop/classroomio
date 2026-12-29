@@ -117,7 +117,7 @@ export const Svg = Node.create<SvgOptions>({
 
       const iframe = document.createElement('iframe');
       iframe.setAttribute('sandbox', '');
-      iframe.setAttribute('title', 'Embedded diagram');
+      iframe.setAttribute('title', 'Diagrama');
       iframe.srcdoc = svgSrcdoc(markup);
       iframe.style.border = 'none';
       iframe.style.overflow = 'hidden';

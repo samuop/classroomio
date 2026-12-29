@@ -33,14 +33,14 @@ export const landingPageThemes = [
 ] as const satisfies OrgLandingPageTheme[];
 
 export const defaultLandingPageHero: OrgLandingPageHero = {
-  heading: 'Become a Certified AI Engineer',
-  subheading: 'Master the skills, earn your certification, and prove your expertise with hands-on training programs.',
+  heading: 'Capacitate a tu ritmo',
+  subheading: 'Cursos prácticos para aplicar en tu trabajo, con seguimiento y certificado.',
   primaryAction: {
-    label: 'Get Started',
+    label: 'Empezar',
     href: '#courses'
   },
   secondaryAction: {
-    label: 'View Programs',
+    label: 'Ver los cursos',
     href: '/courses'
   },
   image: '/images/learn-on-cio.jpg'
@@ -71,9 +71,9 @@ export function createDefaultFooterConfig(): OrgLandingPageFooterConfig {
     bottom: {
       text: '',
       links: [
-        { id: newFooterLinkId(), label: 'Terms', href: '/terms' },
-        { id: newFooterLinkId(), label: 'Privacy', href: '/privacy' },
-        { id: newFooterLinkId(), label: 'Contact', href: '#contact' }
+        { id: newFooterLinkId(), label: 'Términos', href: '/terms' },
+        { id: newFooterLinkId(), label: 'Privacidad', href: '/privacy' },
+        { id: newFooterLinkId(), label: 'Contacto', href: '#contact' }
       ]
     }
   };
@@ -83,8 +83,8 @@ export const defaultLandingPageSettings: OrgLandingPageJson = {
   theme: 'minimal',
   hero: defaultLandingPageHero,
   navItems: [
-    { label: 'Programs', href: '#courses' },
-    { label: 'Contact', href: '#contact' }
+    { label: 'Cursos', href: '#courses' },
+    { label: 'Contacto', href: '#contact' }
   ],
   footer: createDefaultFooterConfig()
 };
@@ -396,7 +396,7 @@ function normalizeEmbedCode(embed: {
 
   const height = typeof embed.height === 'number' && Number.isFinite(embed.height) ? embed.height : 560;
   const allowFullscreen = embed.allowFullscreen !== false;
-  const title = normalizeText(embed.title, 'Section title');
+  const title = normalizeText(embed.title, 'Título de la sección');
   const sandbox =
     typeof embed.sandbox === 'string' && embed.sandbox.trim().length > 0 ? ` sandbox="${embed.sandbox.trim()}"` : '';
 
@@ -415,7 +415,7 @@ function normalizeCallout(callout: NonNullable<LegacyLandingPageJson['callout']>
     heading,
     description: normalizeText(callout.description, ''),
     action: {
-      label: normalizeText(callout.action?.label, 'Get Started'),
+      label: normalizeText(callout.action?.label, 'Empezar'),
       href: normalizeHref(callout.action?.href, '#')
     }
   };
@@ -540,7 +540,7 @@ export function normalizeLandingPageSettings(value: unknown): OrgLandingPageJson
       footer: resolveFooterConfig(landingPage),
       embed: landingPage.embed
         ? {
-            title: normalizeText(landingPage.embed.title, 'Section title'),
+            title: normalizeText(landingPage.embed.title, 'Título de la sección'),
             description: normalizeText(landingPage.embed.description, ''),
             code: normalizeEmbedCode(landingPage.embed),
             secondaryAction: landingPage.embed.secondaryAction
@@ -586,7 +586,7 @@ export function normalizeLandingPageSettings(value: unknown): OrgLandingPageJson
       footer: resolveFooterConfig(landingPage),
       embed: landingPage.embed
         ? {
-            title: normalizeText(landingPage.embed.title, 'Section title'),
+            title: normalizeText(landingPage.embed.title, 'Título de la sección'),
             description: normalizeText(landingPage.embed.description, ''),
             code: normalizeEmbedCode(landingPage.embed)
           }
@@ -623,7 +623,7 @@ export function normalizeLandingPageSettings(value: unknown): OrgLandingPageJson
     footer: resolveFooterConfig(landingPage),
     embed: landingPage.embed
       ? {
-          title: normalizeText(landingPage.embed.title, 'Section title'),
+          title: normalizeText(landingPage.embed.title, 'Título de la sección'),
           description: normalizeText(landingPage.embed.description, ''),
           code: normalizeEmbedCode(landingPage.embed),
           secondaryAction: landingPage.embed.secondaryAction

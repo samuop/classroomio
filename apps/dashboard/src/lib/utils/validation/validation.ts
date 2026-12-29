@@ -1,6 +1,7 @@
 import * as z from 'zod';
 
 import type { ZodError } from 'zod';
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
 import { t } from '$lib/utils/functions/translations';
 
 /**
@@ -46,7 +47,9 @@ export function mapZodErrorsToTranslations(error: ZodError, entityName?: string)
     let translatedMessage: string | null = null;
     for (const key of translationKeys) {
       if (key === 'validations.generic.custom') {
-        translatedMessage = t.get(issue.message);
+        // Una clave de `es.json`, o el texto del esquema, que está en inglés.
+        const deLaClave = t.get(issue.message);
+        translatedMessage = deLaClave === issue.message ? mensajeEnEspanol(issue.message) : deLaClave;
         break;
       }
 
@@ -63,12 +66,12 @@ export function mapZodErrorsToTranslations(error: ZodError, entityName?: string)
         }
       } catch (_error) {
         console.log('t.get validation error', _error);
-        translatedMessage = issue.message;
+        translatedMessage = mensajeEnEspanol(issue.message);
         break;
       }
     }
 
-    errors[fieldPath] = translatedMessage || issue.message;
+    errors[fieldPath] = translatedMessage || mensajeEnEspanol(issue.message);
   });
 
   return errors;

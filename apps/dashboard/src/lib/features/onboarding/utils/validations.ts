@@ -1,3 +1,4 @@
+import { t } from '$lib/utils/functions/translations';
 import type { OnboardingField, OnboardingStep } from './types';
 import { ZOnboardingCreateOrg, ZOnboardingUpdateMetadata } from '@cio/utils/validation/onboarding';
 
@@ -8,7 +9,7 @@ import { mapZodErrorsToTranslations } from '$lib/utils/validation';
 export const onboardingValidation = (field: OnboardingField, step: OnboardingStep) => {
   if (step === ONBOARDING_STEPS.ORG_SETUP) {
     if (blockedSubdomain.includes(field.siteName || '')) {
-      return { siteName: 'Sitename already exists.' };
+      return { siteName: t.get('settings.domains.errors.site_name_taken') };
     }
 
     const result = ZOnboardingCreateOrg.safeParse(field);

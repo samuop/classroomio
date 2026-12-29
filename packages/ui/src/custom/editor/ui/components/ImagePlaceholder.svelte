@@ -7,7 +7,7 @@
   import { buttonVariants } from '$src/base/button';
 
   function handleClick() {
-    const imageUrl = prompt('Please enter the image URL');
+    const imageUrl = prompt('Pegá la dirección de la imagen');
     if (imageUrl) {
       editor.chain().focus().setImage({ src: imageUrl }).run();
     }

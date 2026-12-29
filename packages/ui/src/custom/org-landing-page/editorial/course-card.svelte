@@ -35,8 +35,8 @@
   });
 
   function formatCost(cost?: number, currency = 'USD'): string {
-    if (!cost) return labels?.freeLabel ?? 'Free';
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
+    if (!cost) return labels?.freeLabel ?? 'Gratis';
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
   }
 </script>
 
@@ -115,7 +115,7 @@
         class="ui:inline-flex ui:items-center ui:gap-1 ui:text-sm ui:font-medium ui:text-[var(--landing-accent)]"
         aria-hidden="true"
       >
-        {labels?.enrollLabel ?? 'Enroll'} <span>→</span>
+        {labels?.enrollLabel ?? 'Inscribirme'} <span>→</span>
       </span>
     </div>
   </div>

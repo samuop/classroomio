@@ -16,6 +16,7 @@ import { buildEmailFromName } from '@cio/email';
 import { resolveSenderName } from '@api/services/organization/sender-name';
 import { isNotificationEnabled } from '@api/services/organization/notifications';
 import { enqueueRawEmail } from '@api/services/jobs';
+import { correoDeCambioDeEstado, correoDeEntregaNueva } from '@api/services/submission/correos-de-entrega';
 import {
   createSubmission,
   deleteSubmission,
@@ -956,11 +957,8 @@ async function sendSubmissionUpdateEmail(submissionId: string, newStatusId: numb
   // Get organization name
   const orgResult = await getOrganizationByCourseId(fullSubmission.courseId || '');
 
-  const orgName = orgResult?.orgName || 'ClassroomIO';
-
   if (!(await isNotificationEnabled(orgResult?.orgId, 'submissionStatusChanged'))) return;
 
-  const statusText = LEGACY_BOARD_STATUS_LABELS[newStatusId] || 'Updated';
   const baseUrl = getDashboardBaseUrl();
   const exerciseLink = `${baseUrl}/courses/${fullSubmission.courseId}/exercises/${fullSubmission.exercise.id}`;
 
@@ -969,35 +967,21 @@ async function sendSubmissionUpdateEmail(submissionId: string, newStatusId: numb
   const totalMark = answers.reduce((sum: number, a: any) => sum + (a.point || 0), 0);
   const maxMark = (fullSubmission.exercise.questions || []).reduce((sum: number, q: any) => sum + (q.points || 0), 0);
 
-  let content = `
-    <p>Hello ${fullSubmission.groupmember.profile.fullname || 'Student'},</p>
-    <p>The status of your submitted exercise on <strong>${fullSubmission.exercise.title}</strong> has been updated to ${statusText}</p>
-  `;
-
-  if (newStatusId === 3) {
-    content += `
-      <p>Your score was ${totalMark}/${maxMark}</p>
-      <a class="button" href="${exerciseLink}">View your Result</a>
-    `;
-  } else {
-    content += `<a class="button" href="${exerciseLink}">Open Exercise</a>`;
-  }
-
-  if (fullSubmission.lesson?.title) {
-    content += `
-      <p>This exercise is for <strong>${fullSubmission.lesson.title}</strong> in a course you are taking titled <strong>${course.title}</strong></p>
-    `;
-  } else {
-    content += `
-      <p>This exercise is in a course you are taking titled <strong>${course.title}</strong></p>
-    `;
-  }
-
   await enqueueRawEmail({
+    ...correoDeCambioDeEstado({
+      alumno: fullSubmission.groupmember.profile.fullname,
+      ejercicio: fullSubmission.exercise.title,
+      curso: course.title,
+      leccion: fullSubmission.lesson?.title,
+      estado: newStatusId,
+      nota: totalMark,
+      maximo: maxMark,
+      enlace: exerciseLink
+    }),
     from: buildEmailFromName(await resolveSenderName(orgResult?.orgId)),
     to: fullSubmission.groupmember.profile.email,
-    subject: 'Submission Update',
-    content,
+    orgId: orgResult?.orgId,
+    template: 'submissionStatusChanged',
     idempotencyKey: `submission-update:${submissionId}:${newStatusId}`
   });
 }
@@ -1035,22 +1019,11 @@ async function sendExerciseSubmissionUpdateEmail(courseId: string, exerciseId: s
   // Get organization name
   const orgResult = await getOrganizationByCourseId(courseId);
 
-  const orgName = orgResult?.orgName || 'ClassroomIO';
-
   if (!(await isNotificationEnabled(orgResult?.orgId, 'exerciseSubmitted'))) return;
 
   const baseUrl = getDashboardBaseUrl();
   const exerciseLink = `${baseUrl}/courses/${courseId}/exercises/${exerciseId}`;
   const submissionLink = `${baseUrl}/courses/${courseId}/submissions`;
-
-  const content = `
-    <p>Hello,</p>
-    <p>A student ${student.fullname || student.username} just submitted an exercise <a href="${exerciseLink}">${exercise.title}</a></p>
-    <p>You can get started grading by clicking "Open Submissions"</p>
-    <div>
-      <a class="button" href="${submissionLink}">Open Submissions</a>
-    </div>
-  `;
 
   const tutorEmails = tutorsResult.map((tutor) => tutor.email).filter((email): email is string => Boolean(email));
   if (tutorEmails.length === 0) return;
@@ -1058,8 +1031,14 @@ async function sendExerciseSubmissionUpdateEmail(courseId: string, exerciseId: s
   await enqueueRawEmail({
     from: buildEmailFromName(await resolveSenderName(orgResult?.orgId)),
     to: tutorEmails,
-    subject: `[Submitted]: ${exercise.title}`,
-    content,
+    ...correoDeEntregaNueva({
+      alumno: student.fullname || student.username || 'Un alumno',
+      ejercicio: exercise.title,
+      enlaceAlEjercicio: exerciseLink,
+      enlaceALasEntregas: submissionLink
+    }),
+    orgId: orgResult?.orgId,
+    template: 'exerciseSubmitted',
     idempotencyKey: `exercise-submitted:${courseId}:${exerciseId}:${submittedBy}`
   });
 }

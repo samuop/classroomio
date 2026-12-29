@@ -39,7 +39,7 @@
                     selectedIds = selectedIds.filter((id) => id !== tutor.id.toString());
                   }}
                   class="h-5 w-5 rounded-sm hover:bg-gray-200"
-                  aria-label={`Remove ${tutor.text}`}
+                  aria-label={`Quitar a ${tutor.text}`}
                 >
                   <XIcon size={14} />
                 </Button>

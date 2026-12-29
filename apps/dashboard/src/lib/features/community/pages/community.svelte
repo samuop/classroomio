@@ -97,7 +97,10 @@
               {question.title}
             </Item.Title>
             <Item.Description>
-              {question?.authorFullname} asked {calDateDiff(question.createdAt || new Date())}
+              {$t('community.asked_by', {
+                name: question?.authorFullname ?? $t('common.unknown_person'),
+                when: calDateDiff(question.createdAt || new Date())
+              })}
             </Item.Description>
             <Button
               class="m-0! justify-start! px-0! py-0! underline"

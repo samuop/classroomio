@@ -59,14 +59,14 @@
     </div>
     <p class="ui:shrink-0 ui:text-sm ui:text-muted-foreground">
       {labels.section}
-      {sectionNumber} of {totalSections}
+      {sectionNumber} de {totalSections}
     </p>
   </div>
 
   <div class="ui:flex ui:flex-1 ui:flex-col">
     <p class="ui:text-sm ui:font-semibold ui:uppercase ui:tracking-[0.18em] ui:text-muted-foreground">
       {labels.section}
-      {sectionNumber} of {totalSections}
+      {sectionNumber} de {totalSections}
     </p>
     <span class={`ui:mt-8 ui:h-1 ui:w-14 ui:rounded-full ${ACCENT_CLASSES[colorTheme]}`}></span>
 

@@ -3,7 +3,7 @@ import bcrypt from 'bcrypt';
 
 import { db, eq } from '@db/drizzle';
 import { type BetterAuthOptions } from 'better-auth';
-import { sendEmail } from '@cio/email';
+import { enviarDirecto } from './envio-directo';
 
 /**
  * Configuration for the email and password options
@@ -41,7 +41,7 @@ async function sendResetPassword(options: ResetPasswordOptions) {
     throw new Error('Profile not found');
   }
 
-  await sendEmail('forgotPassword', {
+  await enviarDirecto('forgotPassword', {
     to: user.email,
     fields: {
       name: profile.fullname,
@@ -59,7 +59,7 @@ async function onPasswordReset(options: OnPasswordResetEmail) {
     throw new Error('Profile not found');
   }
 
-  await sendEmail('onPasswordReset', {
+  await enviarDirecto('onPasswordReset', {
     to: user.email,
     fields: {
       name: profile.fullname

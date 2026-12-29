@@ -26,7 +26,7 @@ import { mediaRouter } from '@api/routes/media';
 import { mountQueueDashboard } from '@api/routes/admin/queues';
 import { onboardingRouter } from '@api/routes/onboarding';
 import { organizationRouter } from '@api/routes/organization';
-import { organizationSsoRouter } from '@api/routes/organization/sso';
+import { failedEmailsRouter } from '@api/routes/organization/failed-emails';
 import { organizationTokenAuthRouter } from '@api/routes/organization/token-auth';
 import { platformRouter } from '@api/routes/platform';
 import { prettyJSON } from 'hono/pretty-json';
@@ -37,7 +37,6 @@ import { publicWidgetsRouter } from '@api/routes/widgets';
 import rateLimiter from '@api/middlewares/rate-limiter';
 import { secureHeaders } from 'hono/secure-headers';
 import { signupGuard } from '@api/middlewares/signup-guard';
-import { ssoDiscoveryRouter } from '@api/routes/sso/discovery';
 import { v1Router } from '@api/routes/v1';
 
 // Los ingresos, cierres de sesión y cambios de cuenta pasan por Better Auth, que
@@ -209,9 +208,8 @@ export const app = new Hono()
   .route('/media', mediaRouter)
   .route('/jobs', jobsRouter)
   .route('/organization', organizationRouter)
-  .route('/organization/sso', organizationSsoRouter)
   .route('/organization/token-auth', organizationTokenAuthRouter)
-  .route('/sso', ssoDiscoveryRouter)
+  .route('/organization/failed-emails', failedEmailsRouter)
   .route('/dash', dashAnalyticsRouter)
   .route('/community', communityRouter)
   .route('/invite', inviteRouter)

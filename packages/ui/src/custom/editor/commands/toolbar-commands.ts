@@ -142,7 +142,7 @@ const commands: Record<string, EdraToolBarCommands[]> = {
         if (editor.isActive('link')) {
           editor.chain().focus().unsetLink().run();
         } else {
-          const url = window.prompt('Enter the URL of the link:');
+          const url = window.prompt('Pegá la dirección del enlace:');
           if (url) {
             editor.chain().focus().toggleLink({ href: url }).run();
           }
@@ -459,7 +459,7 @@ const commands: Record<string, EdraToolBarCommands[]> = {
       tooltip: 'Tabla',
       onClick: (editor) => {
         if (editor.isActive('table')) {
-          const del = confirm('Do you really want to delete this table??');
+          const del = confirm('¿Seguro que querés eliminar esta tabla?');
           if (del) {
             editor.chain().focus().deleteTable().run();
             return;

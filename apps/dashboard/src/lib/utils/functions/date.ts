@@ -62,7 +62,11 @@ export const instanteDelServidor = (valor: string | number | Date): Date => {
   return new Date(`${texto.replace(' ', 'T').replace(/(\.\d{3})\d+$/, '$1')}Z`);
 };
 
-/** Igual, con la hora: para registros donde el momento del día importa. */
+/** «martes 29 de diciembre»: el día de hoy, en el saludo. */
+export const formatLongDay = (date: string | number | Date): string =>
+  dayjs(date).tz(DISPLAY_TIMEZONE).format('dddd D [de] MMMM');
+
+/** Igual que `formatDisplayDate`, con la hora: donde el momento del día importa. */
 export const formatDisplayDateTime = (date: string | number | Date | null | undefined): string => {
   if (!date) return '';
 

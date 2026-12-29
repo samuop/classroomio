@@ -24,8 +24,8 @@
     next = null,
     hrefFor,
     onNavigate,
-    prevLabel = 'Previous',
-    nextLabel = 'Next',
+    prevLabel = 'Anterior',
+    nextLabel = 'Siguiente',
     class: className
   }: Props = $props();
 

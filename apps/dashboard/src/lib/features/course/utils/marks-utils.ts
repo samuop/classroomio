@@ -1,3 +1,4 @@
+import { t } from '$lib/utils/functions/translations';
 import type { CourseContentItem, CourseMembers } from '$features/course/utils/types';
 import type { Marks } from './types';
 import { ContentType } from '@cio/utils/constants/content';
@@ -168,7 +169,7 @@ export function generateMarksCSV(
       rowData[ex.title] = marks[ex.id] ?? '-';
     });
     const avg = calculateStudentAverage(marks, exercises);
-    rowData['Avg grade'] = avg != null ? avg : '-';
+    rowData[t.get('course.navItem.marks.export.average')] = avg != null ? avg : '-';
     return rowData;
   });
 
@@ -198,7 +199,13 @@ export function generateMarksPDF(
 ): void {
   try {
     const doc = new jsPDF({ orientation: 'landscape' });
-    const head = [['Student', ...exercises.map((ex) => ex.title), 'Avg grade']];
+    const head = [
+      [
+        t.get('course.navItem.marks.export.student'),
+        ...exercises.map((ex) => ex.title),
+        t.get('course.navItem.marks.export.average')
+      ]
+    ];
 
     const body = students.map((student) => {
       const marks = studentMarksByExerciseId[student.id] || {};

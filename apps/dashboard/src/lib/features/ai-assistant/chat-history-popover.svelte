@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatDisplayDate } from '$lib/utils/functions/date';
   import MessageSquareIcon from '@lucide/svelte/icons/message-square';
   import TrashIcon from '@lucide/svelte/icons/trash-2';
   import { t } from '$lib/utils/functions/translations';
@@ -38,7 +39,7 @@
           <div class="min-w-0">
             <p class="truncate text-xs font-medium">{conversation.title || $t('ai_assistant.untitled')}</p>
             <p class="ui:text-muted-foreground text-[10px]">
-              {new Date(conversation.updatedAt).toLocaleDateString()}
+              {formatDisplayDate(conversation.updatedAt)}
             </p>
           </div>
         </button>

@@ -36,7 +36,7 @@
 >
   <Dialog.Content class="w-[700px]! max-w-none!">
     <Dialog.Header>
-      <Dialog.Title>Welcome</Dialog.Title>
+      <Dialog.Title>Te damos la bienvenida</Dialog.Title>
     </Dialog.Header>
     <p class="text-md text-black dark:text-white">
       {$t('welcome_modal.we_at')}
@@ -45,6 +45,6 @@
       <span class="ui:text-primary">{$t('welcome_modal.thank_you')};</span>
       {$t('welcome_modal.deeply_appreciate')}
     </p>
-    <img src="/images/welcome-img.svg" alt="A welcome banner" class="my-6 w-full" />
+    <img src="/images/welcome-img.svg" alt="" class="my-6 w-full" />
   </Dialog.Content>
 </Dialog.Root>

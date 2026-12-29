@@ -241,14 +241,14 @@
               <StarIcon size={16} class="fill-yellow-400 text-yellow-400" />
               <span class="font-semibold">{averageRating}</span>
               <span class="text-gray-500 dark:text-gray-400"
-                >({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})</span
+                >({reviews.length} {reviews.length === 1 ? 'reseña' : 'reseñas'})</span
               >
             </div>
           {/if}
           {#if studentCount > 0}
             <div class="flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
               <UsersIcon size={16} />
-              <span>{studentCount} {studentCount === 1 ? 'student' : 'students'}</span>
+              <span>{studentCount} {studentCount === 1 ? 'alumno' : 'alumnos'}</span>
             </div>
           {/if}
           {#if lessons.length > 0}
@@ -345,7 +345,11 @@
                 gradientOpacity={0.15}
                 class="inline-block w-auto border-0 bg-transparent py-0 dark:bg-transparent"
               >
-                <Image src={certificate?.templateUrl} alt="certificate template" className="max-h-[215px] w-auto" />
+                <Image
+                  src={certificate?.templateUrl}
+                  alt={$t('course.navItem.landing_page.certificate_alt')}
+                  className="max-h-[215px] w-auto"
+                />
               </MagicCard>
             </BlurFade>
           </NavSection>
@@ -563,7 +567,7 @@
             </h3>
             <div class="mb-4 flex items-center gap-4">
               <img
-                alt="Author Avatar"
+                alt=""
                 class="block h-20 w-20 rounded-full object-cover ring-2 ring-gray-200 dark:ring-neutral-700"
                 src={instructorImageUrl}
               />

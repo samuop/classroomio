@@ -26,8 +26,8 @@
     title,
     subtitle = '',
     fileUrl = null,
-    viewLabel = 'View',
-    downloadLabel = 'Download',
+    viewLabel = 'Ver',
+    downloadLabel = 'Descargar',
     actions,
     header,
     class: className = ''

@@ -107,7 +107,7 @@
   });
 </script>
 
-<div class={className} aria-label="bot" role="img" onmouseenter={blink}>
+<div class={className} aria-hidden="true" role="img" onmouseenter={blink}>
   <svg
     bind:this={svgEl}
     xmlns="http://www.w3.org/2000/svg"

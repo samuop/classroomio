@@ -1,4 +1,5 @@
 import { getErrMsg } from './utils';
+import { errorEnEspanol, mensajeEnEspanol } from './mensaje-en-espanol';
 import type { InferResponseType } from '@cio/api/rpc-types';
 import { ApiError, type ZodValidationError, type ZodValidatorMesssage } from './types';
 import { mapZodErrorsToTranslations } from '$lib/utils/validation/validation';
@@ -47,7 +48,9 @@ export class BaseApi {
       const result = (await response.json()) as unknown;
 
       if (typeof result === 'object' && result !== null && 'success' in result) {
-        const apiResult = result as { success: boolean; data?: unknown; error?: string; message?: string };
+        const respuesta = result as { success: boolean; data?: unknown; error?: string; message?: string };
+        // Los errores del servidor están en inglés; lo que se muestra, no.
+        const apiResult = respuesta.success === false ? errorEnEspanol(respuesta) : respuesta;
 
         if (apiResult.success === false) {
           console.log('apiResult false', apiResult);
@@ -87,23 +90,14 @@ export class BaseApi {
     if (error instanceof ApiError) {
       console.log('instance of ApiError', error);
       try {
-        const json = JSON.parse(error.message) as T;
-        return json;
+        return errorEnEspanol(JSON.parse(error.message) as T);
       } catch (e) {
         console.log('error parsing json', e);
-        return error.message;
+        return mensajeEnEspanol(error.message);
       }
     }
 
-    if (error instanceof Error) {
-      return error.message;
-    }
-
-    if (typeof error === 'string') {
-      return error;
-    }
-
-    return `${error}`;
+    return mensajeEnEspanol(error instanceof Error ? error.message : error);
   }
 
   resetErrors() {

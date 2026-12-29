@@ -12,7 +12,7 @@
   import VideoIcon from '@lucide/svelte/icons/video';
   import { Button } from '@cio/ui/base/button';
   import { HoverableItem, AttachmentIcon } from '@cio/ui/custom/moving-icons';
-  import formatDate from '$lib/utils/functions/formatDate';
+  import { formatDisplayDateTime as formatDate } from '$lib/utils/functions/date';
   import { t } from '$lib/utils/functions/translations';
   import { isOrgStudent } from '$lib/utils/store/app';
   import { contentApi, courseApi, exerciseApi, lessonApi } from '$features/course/api';

@@ -25,8 +25,8 @@
 
   function priceLabel(c: CourseItem): string {
     if (c.price) return c.price;
-    if (!c.cost) return labels?.freeLabel ?? 'Free';
-    return new Intl.NumberFormat('en-US', {
+    if (!c.cost) return labels?.freeLabel ?? 'Gratis';
+    return new Intl.NumberFormat('es-AR', {
       style: 'currency',
       currency: c.currency ?? 'USD',
       maximumFractionDigits: 0

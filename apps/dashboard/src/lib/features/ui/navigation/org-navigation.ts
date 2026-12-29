@@ -158,7 +158,7 @@ export const baseNavConfig: NavItemConfig[] = [
     nestedRoutes: [
       {
         path: 'ask',
-        titleKey: 'Ask Question' // Could be translated
+        titleKey: 'page_titles.community_ask'
       }
     ]
   },
@@ -264,7 +264,7 @@ export const baseNavConfig: NavItemConfig[] = [
       }
     ],
     nestedRoutes: [
-      // Hidden for this deployment: billing, domains, sso, token-auth.
+      // Hidden for this deployment: billing, domains, token-auth.
       {
         path: 'ai-credits',
         titleKey: 'settings.tabs.ai_credits_tab'

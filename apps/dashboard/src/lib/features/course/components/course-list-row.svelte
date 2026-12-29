@@ -193,11 +193,11 @@
 
     <!-- Lessons / exercises -->
     <div class="flex flex-col gap-1 tabular-nums">
-      <p class="flex items-center gap-1.5 text-sm" aria-label="{lessonCount} lessons">
+      <p class="flex items-center gap-1.5 text-sm" aria-label={$t('course.navItem.landing_page.lessons_count', { count: lessonCount })}>
         <CourseContentIcon type={ContentType.Lesson} size={14} />
         <span class="font-medium">{lessonCount}</span>
       </p>
-      <p class="flex items-center gap-1.5 text-sm" aria-label="{exerciseCount} exercises">
+      <p class="flex items-center gap-1.5 text-sm" aria-label="{exerciseCount} {exerciseCount === 1 ? 'ejercicio' : 'ejercicios'}">
         <CourseContentIcon type={ContentType.Exercise} size={14} />
         <span class="font-medium">{exerciseCount}</span>
       </p>

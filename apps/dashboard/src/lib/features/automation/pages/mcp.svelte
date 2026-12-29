@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatDisplayDate } from '$lib/utils/functions/date';
   import { automationApi } from '$features/automation/api/automation.svelte';
   import {
     getClaudeCodeSnippet,
@@ -182,16 +183,16 @@
                   </Badge>
                 </Table.Cell>
                 <Table.Cell class="ui:text-muted-foreground text-sm">
-                  {new Date(key.createdAt).toLocaleDateString()}
+                  {formatDisplayDate(key.createdAt)}
                 </Table.Cell>
                 <Table.Cell class="ui:text-muted-foreground text-sm">
-                  {key.lastUsedAt ? new Date(key.lastUsedAt).toLocaleDateString() : $t('automation.keys.never_used')}
+                  {key.lastUsedAt ? formatDisplayDate(key.lastUsedAt) : $t('automation.keys.never_used')}
                 </Table.Cell>
                 <Table.Cell>
                   {#if !key.revokedAt}
                     <DropdownMenu.Root>
                       <DropdownMenu.Trigger class="inline-flex items-center justify-center">
-                        <IconButton aria-label="actions">
+                        <IconButton aria-label={$t('common.actions')}>
                           <EllipsisVerticalIcon size={16} />
                         </IconButton>
                       </DropdownMenu.Trigger>

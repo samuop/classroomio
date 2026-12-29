@@ -1,5 +1,5 @@
 import { type BetterAuthOptions } from 'better-auth';
-import { sendEmail } from '@cio/email';
+import { enviarDirecto } from './envio-directo';
 
 type EmailVerificationOptions = Parameters<
   NonNullable<NonNullable<BetterAuthOptions['emailVerification']>['sendVerificationEmail']>
@@ -38,7 +38,7 @@ export const sendVerificationEmail = async (options: EmailVerificationOptions) =
   // Remove trigger=app or trigger%3Dapp from the URL
   const link = url.replace('trigger=app', '').replace('trigger%3Dapp', '');
 
-  await sendEmail('verifyEmail', {
+  await enviarDirecto('verifyEmail', {
     to: user.email,
     fields: {
       link,
@@ -56,7 +56,7 @@ export const sendChangeEmailConfirmation = async (options: ChangeEmailConfirmati
   const { user, newEmail, url } = options;
   console.log('\nsendChangeEmailConfirmation', options);
 
-  await sendEmail('verifyEmail', {
+  await enviarDirecto('verifyEmail', {
     to: user.email,
     fields: {
       link: url,

@@ -189,7 +189,7 @@ Ahora Better Auth avisa y la API escribe:
 
 | Aviso (en `packages/db/src/auth.ts`) | Fila |
 | --- | --- |
-| `databaseHooks.session.create.after` | `INGRESO`, con `metadata.metodo` (contraseña, cuenta externa, sso, enlace de ingreso, token de empresa, suplantación…) y el `session_id` NUEVO: el mismo que firma después cada acción de esa sesión. |
+| `databaseHooks.session.create.after` | `INGRESO`, con `metadata.metodo` (contraseña, cuenta externa, enlace de ingreso, token de empresa, suplantación…) y el `session_id` NUEVO: el mismo que firma después cada acción de esa sesión. |
 | `databaseHooks.session.delete.after` | `CERRO_SESION`, con `metadata.motivo` (salió, venció, cambio de contraseña, la cerró un administrador). |
 | `hooks.after` de un endpoint de `ENDPOINTS_DE_CUENTA` que salió bien | La acción declarada: `CAMBIO_SU_CONTRASENA`, `PIDIO_RECUPERAR_CONTRASENA`, `ADMIN_BLOQUEO_USUARIO`… |
 | `hooks.after` de uno que falló | Incidencia `REQUEST_FAILED` con `message` `<ACCION>_FALLIDO: <código>`; el ingreso con clave mala es `INGRESO_FALLIDO: INVALID_EMAIL_OR_PASSWORD`. |

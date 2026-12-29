@@ -8,6 +8,9 @@ export type ApiErrorBody = {
 
 /**
  * Parses `this.error` / ApiError.message when the API returned a JSON body with `success: false`.
+ *
+ * The text comes as the server wrote it (some callers look for words in it): pass it
+ * through `mensajeEnEspanol` before showing it.
  */
 export function tryParseApiErrorBody(raw: string | null | undefined): ApiErrorBody | null {
   if (!raw?.trim()) {

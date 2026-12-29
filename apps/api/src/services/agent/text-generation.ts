@@ -1,5 +1,5 @@
 import { generateText } from 'ai';
-import { AIProvider, type AIProviderConfig, createModel, resolveModelName } from '@cio/ai-assistant';
+import { AIProvider, type AIProviderConfig, createModel, REGISTRO, resolveModelName } from '@cio/ai-assistant';
 
 // Lightweight models for short field-generation tasks. Google is resolved at
 // call time from the GOOGLE_MODEL env (via resolveModelName) so it never points
@@ -41,6 +41,7 @@ export async function generateFieldText(
   const systemPrompt = [
     'You are a content writer helping build a landing page for an online course platform.',
     `Write text that matches the following description. Use a ${tone} tone.`,
+    `Always write in ${REGISTRO}, whatever the language of the description or the context.`,
     contextLine,
     formatLine
   ]

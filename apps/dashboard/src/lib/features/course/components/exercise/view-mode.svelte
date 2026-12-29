@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatDisplayDateTime } from '$lib/utils/functions/date';
   import { get } from 'svelte/store';
   import { untrack } from 'svelte';
   import { fly } from 'svelte/transition';
@@ -786,7 +787,7 @@
           |
           <p class="mx-2 dark:text-white">
             <strong>{$t('course.navItem.lessons.exercises.all_exercises.view_mode.due')}:</strong>
-            {new Date($questionnaire.dueBy).toLocaleString()}
+            {formatDisplayDateTime($questionnaire.dueBy)}
           </p>
         {/if}
       </div>

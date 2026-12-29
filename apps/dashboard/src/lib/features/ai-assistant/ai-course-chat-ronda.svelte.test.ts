@@ -428,6 +428,7 @@ describe('una ronda que falla: la banda de error se queda', () => {
   it(
     'un error del proveedor a mitad de ronda: lo hecho se ve, y el error sigue con su «Reintentar»',
     async () => {
+      const MUCHA_DEMANDA = 'El asistente está con mucha demanda. Probá de nuevo en unos minutos.';
       responder(() =>
         respuestaSse(
           sse([
@@ -453,12 +454,12 @@ describe('una ronda que falla: la banda de error se queda', () => {
       render(AiCourseChat);
       await escribirYMandar('Escribí la lección de arqueo');
 
-      expect(await screen.findByText('Error del agente: the model is overloaded')).toBeInTheDocument();
+      expect(await screen.findByText(MUCHA_DEMANDA)).toBeInTheDocument();
       await waitFor(() => expect(falso.aiAssistantApi.loadConversation).toHaveBeenCalled());
       await new Promise((resolver) => setTimeout(resolver, 50));
 
       expect(screen.getByText('Escribí la mitad.')).toBeInTheDocument();
-      expect(screen.getByText('Error del agente: the model is overloaded')).toBeInTheDocument();
+      expect(screen.getByText(MUCHA_DEMANDA)).toBeInTheDocument();
       expect(screen.getByRole('button', { name: texto('ai_assistant.error_retry') })).toBeInTheDocument();
     },
     20_000
@@ -495,7 +496,9 @@ describe('una ronda que falla: la banda de error se queda', () => {
     render(AiCourseChat);
     await escribirYMandar('Escribí la lección de arqueo');
 
-    expect(await screen.findByText('No AI credits left')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Se terminó el cupo de inteligencia artificial de este mes.')
+    ).toBeInTheDocument();
     await new Promise((resolver) => setTimeout(resolver, 50));
 
     expect(falso.aiAssistantApi.leerRondaViva).not.toHaveBeenCalled();

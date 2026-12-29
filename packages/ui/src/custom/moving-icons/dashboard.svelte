@@ -30,7 +30,7 @@
   }
 </script>
 
-<div class={className} aria-label="layout-grid" role="img" onmouseenter={handleMouseEnter}>
+<div class={className} aria-hidden="true" role="img" onmouseenter={handleMouseEnter}>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size}

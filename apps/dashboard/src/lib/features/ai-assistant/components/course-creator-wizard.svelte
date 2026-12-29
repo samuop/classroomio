@@ -476,7 +476,7 @@
                   <button
                     type="button"
                     onclick={() => removeDoc(doc.id)}
-                    aria-label="remove"
+                    aria-label={$t('common.remove')}
                     class="ui:text-muted-foreground hover:ui:text-foreground"
                   >
                     <XIcon class="size-3.5" />
@@ -511,7 +511,7 @@
                 <button
                   type="button"
                   onclick={() => removeUrlField(index)}
-                  aria-label="remove url"
+                  aria-label={$t('common.remove')}
                   class="ui:text-muted-foreground hover:ui:text-foreground"
                 >
                   <XIcon class="size-3.5" />

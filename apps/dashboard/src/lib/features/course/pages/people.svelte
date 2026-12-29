@@ -148,7 +148,7 @@
                     {#if person.profile.avatar_url}
                       <Avatar.Image
                         src={person.profile.avatar_url}
-                        alt={person.profile.fullname ? person.profile.fullname : 'User'}
+                        alt={person.profile.fullname ? person.profile.fullname : $t('common.person')}
                       />
                     {/if}
                     <Avatar.Fallback>

@@ -7,7 +7,7 @@
   import { buttonVariants } from '$src/base/button';
 
   function handleClick() {
-    const audioUrl = prompt('Please enter the audio URL');
+    const audioUrl = prompt('Pegá la dirección del audio');
     if (audioUrl) {
       editor.chain().focus().setAudio(audioUrl).run();
     }
@@ -17,6 +17,6 @@
 <MediaPlaceHolder
   class={buttonVariants({ variant: 'secondary', class: 'my-2 w-full justify-start p-6' })}
   icon={Audio}
-  title="Insert an audio"
+  title="Insertar un audio"
   onClick={handleClick}
 />

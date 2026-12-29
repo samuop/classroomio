@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatDisplayDate } from '$lib/utils/functions/date';
   import { onMount } from 'svelte';
   import { Button } from '@cio/ui/base/button';
   import { Badge } from '@cio/ui/base/badge';
@@ -47,15 +48,15 @@
   function summarizeDeadline(goal: ProgramGoal) {
     if (goal.deadlineKind === 'none') return $t('programs.goals.lms.no_deadline');
     if (goal.deadlineKind === 'absolute' && goal.deadlineDate) {
-      return new Date(goal.deadlineDate).toLocaleDateString();
+      return formatDisplayDate(goal.deadlineDate);
     }
 
     if (goal.deadlineKind === 'relative_to_join' && goal.relativeDays) {
-      return `+${goal.relativeDays}d after join`;
+      return $t('programs.goals.deadline_after_join', { days: goal.relativeDays });
     }
 
     if (goal.deadlineKind === 'recurring' && goal.recurringMonths) {
-      return `Repeats every ${goal.recurringMonths}mo`;
+      return $t('programs.goals.deadline_recurring', { months: goal.recurringMonths });
     }
 
     return $t('programs.goals.lms.no_deadline');
@@ -107,7 +108,7 @@
                 <p class="ui:text-muted-foreground mt-1 text-sm">{goal.description}</p>
               {/if}
               <p class="ui:text-muted-foreground mt-2 text-xs">
-                {goal.courseIds.length} courses · {summarizeDeadline(goal)}
+                {$t('programs.goals.course_count', { count: goal.courseIds.length })} · {summarizeDeadline(goal)}
               </p>
             </div>
             {#if canManage}

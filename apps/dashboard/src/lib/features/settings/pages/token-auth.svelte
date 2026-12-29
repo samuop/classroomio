@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatDisplayDate } from '$lib/utils/functions/date';
   import { page } from '$app/stores';
   import { Spinner } from '@cio/ui/base/spinner';
   import { currentOrg, isEnterprisePlan } from '$lib/utils/store/org';
@@ -99,9 +100,7 @@ main();`);
             </div>
             {#if tokenAuthApi.tokenAuth?.createdAt}
               <p class="ui:text-muted-foreground text-sm">
-                {$t('settings.token_auth.created_at')}: {new Date(
-                  tokenAuthApi.tokenAuth.createdAt
-                ).toLocaleDateString()}
+                {$t('settings.token_auth.created_at')}: {formatDisplayDate(tokenAuthApi.tokenAuth.createdAt)}
               </p>
             {/if}
             {#if tokenAuthApi.tokenAuth?.secretLast4}

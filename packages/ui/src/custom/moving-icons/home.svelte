@@ -36,7 +36,7 @@
 <div
   class={className}
   aria-hidden={ariaHidden ? true : undefined}
-  aria-label={ariaHidden ? undefined : 'house'}
+  aria-label={ariaHidden ? undefined : 'Inicio'}
   role={ariaHidden ? undefined : 'img'}
   onmouseenter={handleMouseEnter}
 >

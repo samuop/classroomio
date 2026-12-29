@@ -31,7 +31,7 @@
         disabled={$isLoading}
       >
         <WandSparklesIcon size={16} />
-        AI
+        IA
       </Button>
     </Popover.Trigger>
     <Popover.Content align="start" class="w-80">

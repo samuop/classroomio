@@ -22,8 +22,8 @@
   });
 
   function formatCurrency(cost?: number, currency = 'USD') {
-    if (!cost) return labels?.freeLabel ?? 'Free';
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(cost);
+    if (!cost) return labels?.freeLabel ?? 'Gratis';
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency }).format(cost);
   }
 </script>
 
@@ -90,7 +90,7 @@
         class="ui:inline-flex ui:items-center ui:gap-1 ui:text-xs ui:font-semibold ui:text-[var(--landing-accent)]"
         aria-hidden="true"
       >
-        {labels?.enrollLabel ?? 'Enroll'}
+        {labels?.enrollLabel ?? 'Inscribirme'}
         <ArrowRightIcon class="ui:size-3.5" />
       </span>
     </div>

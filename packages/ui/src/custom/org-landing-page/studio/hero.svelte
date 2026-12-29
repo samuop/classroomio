@@ -17,8 +17,8 @@
 
   const statusLabel = $derived(
     programsCount > 0
-      ? `Now in session · ${programsCount} ${programsCount === 1 ? 'program' : 'programs'} running`
-      : 'Studio opening soon'
+      ? `Inscripción abierta · ${programsCount} ${programsCount === 1 ? 'curso' : 'cursos'}`
+      : 'Próximamente'
   );
 
   const marqueeItems = $derived(courses.slice(0, 10));

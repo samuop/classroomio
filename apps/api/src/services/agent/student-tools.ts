@@ -19,6 +19,7 @@ import {
   type CourseSearchHit
 } from './course-search-merge';
 import { IDIOMA } from '@cio/utils/constants';
+import { paraElAlumno } from '@api/services/exercise/orden-de-opciones';
 
 /**
  * Student agent tools — read-only, course-scoped.
@@ -306,7 +307,9 @@ export function buildStudentAgentTools(
             return { error: CONTENIDO_BLOQUEADO };
           }
 
-          const questions = (exercise.questions ?? []).map((q) =>
+          // En el mismo orden en que las ve ESTE alumno: si no, «la segunda» del
+          // tutor y la del alumno serían dos opciones distintas.
+          const questions = (paraElAlumno(exercise, userId).questions ?? []).map((q) =>
             stripAnswerKeysFromQuestion({
               id: q.id,
               title: q.title,

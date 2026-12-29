@@ -93,7 +93,7 @@
           <iframe
             sandbox=""
             srcdoc={svgSrcdoc(segment.content)}
-            title="Embedded diagram"
+            title="Diagrama"
             style="border:none;overflow:hidden;width:{dims.width};height:{dims.height};max-width:100%"
           ></iframe>
           {@render svgOverlay(svgOrdinals[i], segment.content)}
@@ -102,7 +102,7 @@
         <iframe
           sandbox=""
           srcdoc={svgSrcdoc(segment.content)}
-          title="Embedded diagram"
+          title="Diagrama"
           style="border:none;overflow:hidden;width:{dims.width};height:{dims.height}"
         ></iframe>
       {/if}

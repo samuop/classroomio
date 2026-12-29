@@ -95,7 +95,7 @@
   });
 </script>
 
-<div class={className} aria-label="sliders-horizontal" role="img">
+<div class={className} aria-hidden="true" role="img">
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size}

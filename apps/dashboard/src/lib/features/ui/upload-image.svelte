@@ -48,7 +48,7 @@
 
     const validation = validateImageUpload(file);
     if (!validation.isValid) {
-      snackbar.error(validation.error || 'Invalid file type');
+      snackbar.error(validation.error || 'validations.file.image_type');
       errorMessage = $t('snackbar.landing_page_settings.error.try_again');
 
       cropperSrc = '';
@@ -75,12 +75,12 @@
 
     // Check if error is due to file size
     if (file.size > maxFileSizeInBytes) {
-      errorMessage = `${$t('settings.profile.profile_picture.validation_error')} File size exceeds ${maxFileSizeInMb}MB limit`;
+      errorMessage = $t('validations.file.too_big', { mb: maxFileSizeInMb });
       return;
     }
 
     // Otherwise, it's an unsupported file type
-    errorMessage = `${$t('settings.profile.profile_picture.validation_error')} Unsupported file type: ${file.type}`;
+    errorMessage = $t('validations.file.image_type');
   };
 </script>
 

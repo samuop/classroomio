@@ -84,7 +84,7 @@
 >
   <div class="ui:origin-center" style:width="{width}px" style:height="{height}px" style:transform="scale({scale})">
     <iframe
-      title="Certificate preview"
+      title="Vista previa del certificado"
       sandbox="allow-same-origin"
       class="ui:h-full ui:w-full ui:rounded-sm ui:border-0 ui:shadow-[0_18px_40px_rgba(0,0,0,0.18),0_6px_12px_rgba(0,0,0,0.12)]"
       style:width="{width}px"
@@ -100,7 +100,7 @@
       <button
         type="button"
         class="ui:flex ui:size-7 ui:items-center ui:justify-center ui:rounded-full ui:transition-colors hover:ui:bg-muted"
-        aria-label="Zoom out"
+        aria-label="Alejar"
         onclick={handleZoomOut}
       >
         <MinusIcon class="ui:size-3.5" />
@@ -111,7 +111,7 @@
       <button
         type="button"
         class="ui:flex ui:size-7 ui:items-center ui:justify-center ui:rounded-full ui:transition-colors hover:ui:bg-muted"
-        aria-label="Zoom in"
+        aria-label="Acercar"
         onclick={handleZoomIn}
       >
         <PlusIcon class="ui:size-3.5" />
@@ -119,7 +119,7 @@
       <button
         type="button"
         class="ui:flex ui:size-7 ui:items-center ui:justify-center ui:rounded-full ui:transition-colors hover:ui:bg-muted"
-        aria-label="Fit to viewport"
+        aria-label="Ajustar a la pantalla"
         onclick={handleFit}
       >
         <MaximizeIcon class="ui:size-3.5" />

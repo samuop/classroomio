@@ -10,16 +10,13 @@
   import { classroomio } from '$lib/utils/services/api';
   import * as Page from '@cio/ui/base/page';
   import { coursesApi } from '$features/course/api';
+  import { formatLongDay } from '$lib/utils/functions/date';
   import type { PendingOrgInvite } from '$features/lms/utils/types';
 
   let pendingInvite = $state<PendingOrgInvite | null>(null);
   let showInviteModal = $state(false);
 
-  const todayLabel = new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric'
-  }).format(new Date());
+  const todayLabel = formatLongDay(new Date());
 
   const firstName = $derived($profile.fullname?.trim().split(/\s+/)[0] || $t('dashboard.learner'));
 

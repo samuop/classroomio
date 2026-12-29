@@ -88,7 +88,8 @@
                     {$t('programs.goals.tile.on_track')}
                   </span>
                   <span class="ui:text-muted-foreground">
-                    <span class="font-medium">{totalLearners}</span> learners
+                    <span class="font-medium">{totalLearners}</span>
+                    {totalLearners === 1 ? 'alumno' : 'alumnos'}
                   </span>
                   {#if atRiskLearners > 0}
                     <span class="text-amber-700">
@@ -109,8 +110,8 @@
                 <Table.Root>
                   <Table.Header>
                     <Table.Row>
-                      <Table.Head>Goal</Table.Head>
-                      <Table.Head>Type</Table.Head>
+                      <Table.Head>{$t('programs.goals.column_goal')}</Table.Head>
+                      <Table.Head>{$t('programs.goals.column_type')}</Table.Head>
                       <Table.Head>{$t('programs.goals.status.completed')}</Table.Head>
                       <Table.Head>{$t('programs.goals.status.in_progress')}</Table.Head>
                       <Table.Head>{$t('programs.goals.status.at_risk')}</Table.Head>

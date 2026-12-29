@@ -37,6 +37,7 @@ import { get } from 'svelte/store';
 import { goto } from '$app/navigation';
 import { mapZodErrorsToTranslations } from '$lib/utils/validation';
 import { resolve } from '$app/paths';
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
 import { snackbar } from '$features/ui/snackbar/store';
 import { t } from '$lib/utils/functions/translations';
 import { uploadImage } from '$lib/utils/services/upload';
@@ -357,10 +358,10 @@ class OrgApi extends BaseApiWithErrors {
       onError: (error) => {
         console.error('Error updating organization:', error);
 
-        const message = error instanceof Error ? error.message : `${error}`;
+        const message = mensajeEnEspanol(typeof error === 'string' ? error : 'error' in error ? error.error : null);
         this.errors.general = message;
 
-        snackbar.error(`${t.get('snackbar.update_failed')}: ${message}`);
+        snackbar.error(message);
       }
     });
   }

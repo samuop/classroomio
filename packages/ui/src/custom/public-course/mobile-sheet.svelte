@@ -26,11 +26,11 @@
     activeSlug = null,
     onItemClick,
     hrefFor,
-    title = 'Course outline',
+    title = 'Contenido del curso',
     showPoweredBy = true,
     courseSlug = null,
     orgSlug = null,
-    poweredByLabel = 'Powered by',
+    poweredByLabel = 'Desarrollado por',
     poweredByBrand = 'ClassroomIO'
   }: Props = $props();
 

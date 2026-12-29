@@ -24,13 +24,7 @@
   }
 </script>
 
-<div
-  class={className}
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
-  aria-label="cloud-upload"
-  role="img"
->
+<div class={className} onmouseenter={handleMouseEnter} onmouseleave={handleMouseLeave} aria-hidden="true" role="img">
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size}

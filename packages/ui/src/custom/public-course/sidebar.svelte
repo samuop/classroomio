@@ -38,7 +38,7 @@
     showPoweredBy = true,
     courseSlug = null,
     orgSlug = null,
-    poweredByLabel = 'Powered by',
+    poweredByLabel = 'Desarrollado por',
     poweredByBrand = 'ClassroomIO',
     class: className
   }: Props = $props();

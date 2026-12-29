@@ -5,10 +5,9 @@ import { and, eq, ne } from 'drizzle-orm';
 import { User } from 'better-auth';
 import { db } from '@db/drizzle';
 import { getOrganizationCount } from '@db/queries/organization';
-import { ssoProvisioningHook } from './sso-provisioning';
 
 /**
- * True if the user has any non-credential account (OAuth/SSO). Those providers verify email.
+ * True if the user has any non-credential account (OAuth). Those providers verify email.
  */
 export async function hasVerifiedEmailProvider(userId: string): Promise<boolean> {
   const accounts = await db
@@ -80,9 +79,6 @@ export const createProfileHook = async (user: User, _request?: Request) => {
       verifiedAt
     });
     console.debug('newProfile', newProfile);
-
-    // Run SSO provisioning hook for JIT org membership (email-domain match)
-    await ssoProvisioningHook(user);
   } catch (error) {
     console.error('Error creating profile for user:', error);
   }

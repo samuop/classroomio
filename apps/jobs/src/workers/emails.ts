@@ -57,10 +57,10 @@ worker.on('failed', async (job, err) => {
   const isFinalAttempt = job.attemptsMade >= (job.opts.attempts ?? 1);
   if (!isFinalAttempt) return;
 
-  // BullMQ exhausted retries — write a dead-letter row so an operator can
-  // inspect the payload + error and replay if needed.
+  // BullMQ exhausted retries — write a dead-letter row: it is what the bell in
+  // the dashboard shows and what `failedEmailsNotice` tells the operator about.
   await recordDeadLetterJob({
-    organizationId: null,
+    organizationId: (job.data as { orgId?: string | null }).orgId ?? null,
     domain: 'emails',
     runId: null,
     queueName: QUEUE_NAMES.emails,

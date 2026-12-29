@@ -7,6 +7,7 @@ import {
   llamadaDeIA,
   opcionesDeIA
 } from '$lib/utils/services/api';
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
 import { t } from '$lib/utils/functions/translations';
 import { esTiempoAgotado, leerErrorDeApi } from '../utils/errores-del-chat';
 import { rondaVivaDe, type RondaViva } from '../utils/ronda-cortada';
@@ -350,21 +351,23 @@ class AiAssistantApi extends BaseApiWithErrors {
         return result.data;
       }
 
-      this.error = result.error ?? 'Failed to research the topic';
+      this.error = result.error ? mensajeEnEspanol(result.error) : t.get('course.creator.guide.research.failed');
     } catch (error) {
       console.error('Error researching topic:', error);
       // Un vencimiento se dice en castellano y con lo que conviene hacer: el
       // texto crudo («Request timeout») era lo único que veía la docente, y
       // ganaba sobre la traducción de quien muestra este error. Lo mismo el
-      // tope de fuentes. Del resto se muestra el texto del servidor, no el
-      // JSON entero del cuerpo.
+      // tope de fuentes. Del resto se muestra el texto del servidor, en
+      // español, no el JSON entero del cuerpo.
       const { code, detalle } = leerErrorDeApi(error);
 
       this.error = esTiempoAgotado(error)
         ? t.get('ai_assistant.error_timeout')
         : code === 'SOURCE_LIMIT_REACHED'
           ? t.get('course.sources.error_source_limit')
-          : (detalle ?? (error instanceof Error ? error.message : t.get('course.creator.guide.research.failed')));
+          : detalle
+            ? mensajeEnEspanol(detalle, code)
+            : t.get('course.creator.guide.research.failed');
     }
 
     return null;

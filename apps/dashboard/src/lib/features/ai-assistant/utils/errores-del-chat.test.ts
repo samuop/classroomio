@@ -105,8 +105,24 @@ describe('el mensaje de la banda del chat', () => {
   });
 
   it('un 403 con otro código conserva el texto del servidor', () => {
-    expect(mensajeDelErrorDelChat(new ApiError(cuerpo('OTRO', 'Motivo propio'), 403))).toEqual({
-      texto: 'Motivo propio'
+    expect(mensajeDelErrorDelChat(new ApiError(cuerpo('OTRO', 'Este curso está cerrado'), 403))).toEqual({
+      texto: 'Este curso está cerrado'
+    });
+  });
+
+  it('el texto en inglés del servidor se muestra en español, por su código', () => {
+    expect(mensajeDelErrorDelChat(new ApiError(cuerpo('TOKEN_LIMIT_REACHED', 'Token limit reached'), 402))).toEqual({
+      texto: 'Se terminó el cupo de inteligencia artificial de este mes.'
+    });
+  });
+
+  it('traducir no tapa lo que se reconoce por el texto: la conversación muy larga, el límite del proveedor', () => {
+    expect(mensajeDelErrorDelChat(new ApiError(cuerpo('X', 'maximum context length exceeded'), 400))).toEqual({
+      clave: 'ai_assistant.error_context_too_long'
+    });
+    expect(mensajeDelErrorDelChat(new ApiError(cuerpo('X', 'Quota exceeded. Please retry in 12.3s'), 429))).toEqual({
+      clave: 'ai_assistant.error_rate_limit_with_wait',
+      valores: { seconds: 13 }
     });
   });
 

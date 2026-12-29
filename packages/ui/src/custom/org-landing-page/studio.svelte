@@ -45,10 +45,10 @@
             <div>
               <p class="ui:text-sm ui:text-[var(--landing-fg-muted)] ui:mb-1.5 ui:inline-flex ui:items-center ui:gap-2">
                 <span class="ui:size-1.5 ui:rounded-full ui:bg-[var(--landing-accent)]"></span>
-                {labels?.catalogEyebrow ?? 'Catalog'}
+                {labels?.catalogEyebrow ?? 'Cursos'}
               </p>
               <h2 class="ui:text-3xl ui:lg:text-4xl ui:font-semibold ui:tracking-tight ui:m-0">
-                {labels?.catalogHeading ?? 'Programs your team can actually finish.'}
+                {labels?.catalogHeading ?? 'Cursos que tu equipo termina.'}
               </h2>
             </div>
             {#if hasMoreCourses}
@@ -59,7 +59,7 @@
                   class="ui:rounded-md"
                   disabled={disableCourseLinks}
                 >
-                  {labels?.browseCoursesLabel ?? 'Browse all →'}
+                  {labels?.browseCoursesLabel ?? 'Ver todos →'}
                 </Button>
               </div>
             {/if}

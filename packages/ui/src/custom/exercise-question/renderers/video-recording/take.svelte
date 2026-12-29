@@ -271,10 +271,9 @@
       onAnswerChange({ ...result, playbackUrl: previewUrl });
       recordingState = 'uploaded';
     } catch (error) {
-      uploadError =
-        error instanceof Error
-          ? error.message
-          : label('video_recording.take.upload_failed', 'Upload failed. Try again.');
+      // El error de la red o del servidor viene en inglés: va a la consola.
+      console.error('Recording upload failed:', error);
+      uploadError = label('video_recording.take.upload_failed', 'No se pudo subir la grabación. Probá de nuevo.');
       recordingState = 'failed';
     }
   }

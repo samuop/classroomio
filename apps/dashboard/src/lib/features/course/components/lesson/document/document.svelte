@@ -364,18 +364,18 @@
         <!-- Navigation Controls -->
         {#if !isLoading && !error}
           <div class="flex items-center space-x-1">
-            <IconButton onclick={prevPage} disabled={pageNum <= 1} tooltip="Previous page (←)">
+            <IconButton onclick={prevPage} disabled={pageNum <= 1} tooltip={$t('common.pdf.previous')}>
               <ChevronLeftIcon size={16} />
             </IconButton>
 
-            <IconButton onclick={nextPage} disabled={pageNum >= pageCount} tooltip="Next page (→)">
+            <IconButton onclick={nextPage} disabled={pageNum >= pageCount} tooltip={$t('common.pdf.next')}>
               <ChevronRightIcon size={16} />
             </IconButton>
           </div>
 
           <!-- Zoom Controls -->
           <div class="flex items-center space-x-1">
-            <IconButton onclick={zoomOut} disabled={scale <= 0.5} tooltip="Zoom out (-)">
+            <IconButton onclick={zoomOut} disabled={scale <= 0.5} tooltip={$t('common.pdf.zoom_out')}>
               <ZoomOutIcon size={16} />
             </IconButton>
 
@@ -383,13 +383,13 @@
               {Math.round(scale * 100)}%
             </span>
 
-            <IconButton onclick={zoomIn} disabled={scale >= 3.0} tooltip="Zoom in (+)">
+            <IconButton onclick={zoomIn} disabled={scale >= 3.0} tooltip={$t('common.pdf.zoom_in')}>
               <ZoomInIcon size={16} />
             </IconButton>
           </div>
         {/if}
 
-        <CloseButton onClick={closePDFViewer} tooltip="Close (Esc)" />
+        <CloseButton onClick={closePDFViewer} tooltip={$t('common.pdf.close')} />
       </div>
     </div>
 

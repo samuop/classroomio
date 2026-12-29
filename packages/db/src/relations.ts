@@ -35,7 +35,6 @@ import {
   quizPlay,
   role,
   session,
-  ssoProvider,
   submission,
   submissionstatus,
   tag,
@@ -48,8 +47,7 @@ import { relations } from 'drizzle-orm/relations';
 
 export const userRelations = relations(user, ({ many }) => ({
   sessions: many(session),
-  accounts: many(account),
-  ssoProviders: many(ssoProvider)
+  accounts: many(account)
 }));
 
 export const sessionRelations = relations(session, ({ one }) => ({
@@ -62,13 +60,6 @@ export const sessionRelations = relations(session, ({ one }) => ({
 export const accountRelations = relations(account, ({ one }) => ({
   user: one(user, {
     fields: [account.userId],
-    references: [user.id]
-  })
-}));
-
-export const ssoProviderRelations = relations(ssoProvider, ({ one }) => ({
-  user: one(user, {
-    fields: [ssoProvider.userId],
     references: [user.id]
   })
 }));

@@ -19,8 +19,8 @@
   const primaryTag = $derived(getPrimaryCourseTag(course));
 
   function formatCurrency(cost?: number, currency = 'USD') {
-    if (!cost) return labels?.freeLabel ?? 'Free';
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(cost);
+    if (!cost) return labels?.freeLabel ?? 'Gratis';
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency }).format(cost);
   }
 </script>
 
@@ -92,7 +92,7 @@
         aria-disabled={disableCourseLinks}
         tabindex={disableCourseLinks ? -1 : undefined}
       >
-        {labels?.enrollLabel ?? 'Details'}
+        {labels?.enrollLabel ?? 'Ver el curso'}
       </Button>
     </div>
   </Card.Content>

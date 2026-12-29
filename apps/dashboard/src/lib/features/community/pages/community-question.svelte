@@ -192,7 +192,9 @@
                 {#if communityApi.question?.authorAvatarUrl}
                   <Avatar.Image
                     src={communityApi.question.authorAvatarUrl}
-                    alt={communityApi.question?.authorFullname ? communityApi.question.authorFullname : 'User'}
+                    alt={communityApi.question?.authorFullname
+                      ? communityApi.question.authorFullname
+                      : $t('common.person')}
                   />
                 {/if}
                 <Avatar.Fallback>

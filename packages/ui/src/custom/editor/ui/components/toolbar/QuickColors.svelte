@@ -60,7 +60,7 @@
     </EdraToolTip>
   </Popover.Trigger>
   <Popover.Content class="ui:size-fit ui:shadow-lg" portalProps={{ disabled: true, to: undefined }}>
-    <div class="ui:text-muted-foreground ui:my-2 ui:text-xs">Text Colors</div>
+    <div class="ui:text-muted-foreground ui:my-2 ui:text-xs">Color del texto</div>
     <div class="ui:grid ui:gap-2 grid-cols-5">
       {#each colors as color (color)}
         <Button
@@ -86,7 +86,7 @@
         </Button>
       {/each}
     </div>
-    <div class="ui:text-muted-foreground ui:my-2 ui:text-xs">Highlight Colors</div>
+    <div class="ui:text-muted-foreground ui:my-2 ui:text-xs">Color del resaltado</div>
     <div class="ui:grid ui:gap-2 grid-cols-5">
       {#each colors as color (color)}
         <Button

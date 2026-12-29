@@ -6,6 +6,7 @@ import type { TProfileUpdateForm as TProfileUpdateFormSchema } from '@cio/utils/
 import { authClient } from '$lib/utils/services/auth/client';
 import { mapZodErrorsToTranslations } from '$lib/utils/validation';
 import { profile as profileStore } from '$lib/utils/store/user';
+import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
 import { snackbar } from '$features/ui/snackbar/store';
 import { t } from '$lib/utils/functions/translations';
 import { uploadImage } from '$lib/utils/services/upload';
@@ -93,8 +94,9 @@ export class ProfileApi extends BaseApiWithErrors {
       this.errors.username = t.get('snackbar.lms.error.username_exists');
       snackbar.error('snackbar.lms.error.username_exists');
     } else {
-      this.errors.general = message;
-      snackbar.error(`${t.get('snackbar.update_failed')}: ${message}`);
+      const enPantalla = mensajeEnEspanol(message);
+      this.errors.general = enPantalla;
+      snackbar.error(enPantalla);
     }
   }
 
@@ -149,16 +151,16 @@ export class ProfileApi extends BaseApiWithErrors {
         callbackURL: fields.callbackURL
       });
 
-      if (error) throw new Error(error.message);
+      if (error) throw new Error(mensajeEnEspanol(error.message, error.code));
 
       snackbar.success();
       this.success = true;
     } catch (error) {
       console.error(error);
-      const message = error instanceof Error ? error.message : `${error}`;
+      const message = mensajeEnEspanol(error instanceof Error ? error.message : error);
 
       this.errors.email = message;
-      snackbar.error(`${t.get('snackbar.update_failed')}: ${message}`);
+      snackbar.error(message);
     } finally {
       this.isLoading = false;
     }
@@ -206,9 +208,9 @@ export class ProfileApi extends BaseApiWithErrors {
       if (/invalid password/i.test(message)) {
         this.errors.currentPassword = t.get('settings.profile.password.errors.current_incorrect');
       } else {
-        this.errors.general = message;
+        this.errors.general = mensajeEnEspanol(message);
       }
-      snackbar.error(`${t.get('snackbar.update_failed')}: ${message}`);
+      snackbar.error(mensajeEnEspanol(message));
     } finally {
       this.isLoading = false;
     }

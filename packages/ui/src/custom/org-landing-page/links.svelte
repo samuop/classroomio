@@ -17,7 +17,7 @@
     labels?: OrgLandingPageLabels;
   } = $props();
 
-  const resolvedResourcesEyebrow = $derived(labels?.resourcesEyebrow ?? 'Resources');
+  const resolvedResourcesEyebrow = $derived(labels?.resourcesEyebrow ?? 'Recursos');
 
   function linkDisplayHint(href: string) {
     const trimmed = href.trim();
@@ -54,7 +54,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="ui:group ui:block ui:h-full ui:no-underline ui:cursor-pointer"
-                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (opens in new tab)`}
+                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (se abre en otra pestaña)`}
               >
                 <Card.Root
                   class="ui:rounded-none ui:border-[var(--landing-border)]/60 ui:shadow-none ui:h-full ui:p-0 ui:gap-0 ui:transition-colors ui:hover:border-[var(--landing-border)]"
@@ -107,7 +107,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="ui:group ui:block ui:h-full ui:p-8 ui:border-r ui:border-b ui:border-[var(--landing-accent-fg)]/15 ui:transition-colors ui:hover:bg-[var(--landing-accent-fg)]/5 ui:no-underline ui:text-[var(--landing-accent-fg)] ui:cursor-pointer"
-                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (opens in new tab)`}
+                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (se abre en otra pestaña)`}
               >
                 <div
                   class="ui:inline-flex ui:items-center ui:justify-center ui:size-9 ui:bg-[var(--landing-accent-fg)]/15 ui:text-[var(--landing-accent-fg)] ui:font-mono ui:font-bold ui:mb-5"
@@ -148,7 +148,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="ui:group ui:block ui:h-full ui:p-6 ui:bg-[var(--landing-card)] ui:border ui:border-[var(--landing-border)] ui:rounded-xl ui:transition-colors ui:hover:border-[var(--landing-fg)]/30 ui:hover:bg-[var(--landing-card-soft)]/30 ui:no-underline ui:cursor-pointer"
-                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (opens in new tab)`}
+                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (se abre en otra pestaña)`}
               >
                 <div
                   class="ui:inline-flex ui:items-center ui:justify-center ui:size-8 ui:rounded-lg ui:bg-[var(--landing-card-soft)] ui:border ui:border-[var(--landing-border)] ui:text-[var(--landing-accent)] ui:mb-3"
@@ -214,7 +214,7 @@
                 style="background: #0f1218; color: #e9eaed;"
                 onmouseenter={(e) => (e.currentTarget.style.background = '#14171f')}
                 onmouseleave={(e) => (e.currentTarget.style.background = '#0f1218')}
-                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (opens in new tab)`}
+                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (se abre en otra pestaña)`}
               >
                 <div
                   class="ui:inline-flex ui:items-center ui:justify-center ui:size-9 ui:rounded-lg"
@@ -252,7 +252,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="ui:flex ui:gap-5 ui:items-start ui:p-7 ui:border-r ui:border-b ui:border-[var(--landing-border)] ui:bg-[var(--landing-bg)] ui:transition-colors ui:hover:bg-[var(--landing-card-soft)]/40 ui:no-underline ui:h-full ui:cursor-pointer"
-                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (opens in new tab)`}
+                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (se abre en otra pestaña)`}
               >
                 <div
                   class="ui:inline-flex ui:items-center ui:justify-center ui:size-9 ui:bg-[var(--landing-fg)] ui:text-[var(--landing-bg)] ui:flex-shrink-0"
@@ -299,7 +299,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="ui:bg-[var(--landing-bg)] ui:p-7 ui:flex ui:flex-col ui:items-center ui:text-center ui:gap-3 ui:transition-colors ui:hover:bg-[var(--landing-card-soft)]/40 ui:no-underline ui:h-full ui:cursor-pointer"
-                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (opens in new tab)`}
+                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (se abre en otra pestaña)`}
               >
                 <div
                   class="ui:inline-flex ui:items-center ui:justify-center ui:size-10 ui:rounded-xl ui:bg-[var(--landing-accent)]/10 ui:text-[var(--landing-accent)] ui:mb-1"
@@ -339,7 +339,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="ui:group ui:flex ui:flex-col ui:h-full ui:p-8 ui:rounded-[20px] ui:bg-[var(--landing-card-soft)]/60 ui:no-underline ui:transition-colors ui:hover:bg-[var(--landing-card-soft)] ui:cursor-pointer"
-                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (opens in new tab)`}
+                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (se abre en otra pestaña)`}
               >
                 <div
                   class="ui:inline-flex ui:items-center ui:justify-center ui:size-11 ui:rounded-xl ui:bg-[var(--landing-accent)]/10 ui:text-[var(--landing-accent)] ui:mb-5"
@@ -358,7 +358,7 @@
                   class="ui:mt-auto ui:inline-flex ui:items-center ui:gap-1 ui:text-sm ui:font-medium ui:text-[var(--landing-accent)]"
                   aria-hidden="true"
                 >
-                  {labels?.learnMoreLabel ?? 'Learn more'}
+                  {labels?.learnMoreLabel ?? 'Más información'}
                   <ArrowRightIcon class="ui:size-3.5 ui:transition-transform ui:group-hover:translate-x-0.5" />
                 </span>
               </a>
@@ -401,7 +401,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="ui:group ui:flex ui:flex-col ui:h-full ui:p-7 ui:rounded-lg ui:bg-[#ecebe5] ui:no-underline ui:transition-colors ui:hover:bg-[#e2e1d9] ui:cursor-pointer"
-                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (opens in new tab)`}
+                aria-label={`${card.title} — ${linkDisplayHint(card.href)} (se abre en otra pestaña)`}
               >
                 <div
                   class="ui:inline-flex ui:items-center ui:justify-center ui:size-9 ui:rounded-lg ui:bg-[#fafaf5] ui:border ui:border-[#d9d8d0] ui:text-[#c25237] ui:mb-5"
@@ -418,7 +418,7 @@
                   class="ui:mt-auto ui:inline-flex ui:items-center ui:gap-1 ui:text-[13.5px] ui:font-medium ui:text-[#c25237]"
                   aria-hidden="true"
                 >
-                  {labels?.learnMoreLabel ?? 'Visit'}
+                  {labels?.learnMoreLabel ?? 'Visitar'}
                   <ArrowRightIcon class="ui:size-3.5 ui:transition-transform ui:group-hover:translate-x-0.5" />
                 </span>
               </a>
@@ -445,7 +445,7 @@
                 target="_blank"
                 rel="noreferrer"
                 class="ui:group ui:block ui:h-full ui:no-underline ui:cursor-pointer"
-                aria-label={`${card.title}${visitLabel ? ` — ${visitLabel}` : ''} (opens in new tab)`}
+                aria-label={`${card.title}${visitLabel ? ` — ${visitLabel}` : ''} (se abre en otra pestaña)`}
               >
                 <Card.Root
                   class="ui:relative ui:overflow-hidden ui:rounded-3xl ui:bg-[var(--landing-bg)] ui:border-[var(--landing-border)]/50 ui:p-8 ui:h-full ui:flex ui:flex-col ui:transition-all ui:duration-300 ui:hover:shadow-xl ui:hover:shadow-primary/5"
@@ -504,7 +504,7 @@
               target="_blank"
               rel="noreferrer"
               class="ui:group ui:block ui:h-full ui:no-underline ui:cursor-pointer"
-              aria-label={`${card.title}${learnMoreLabel ? ` — ${learnMoreLabel}` : ''} (opens in new tab)`}
+              aria-label={`${card.title}${learnMoreLabel ? ` — ${learnMoreLabel}` : ''} (se abre en otra pestaña)`}
             >
               <Card.Root
                 class="ui:w-full ui:rounded-xl ui:border-[var(--landing-border)] ui:bg-[var(--landing-bg)] ui:p-6 ui:h-full ui:flex ui:flex-col ui:hover:shadow-md ui:transition-shadow"

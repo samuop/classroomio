@@ -117,12 +117,12 @@ describe('los errores que ve la docente', () => {
     expect(aiAssistantApi.error).toBe(get(t)('ai_assistant.error_timeout'));
   });
 
-  it('otro error de la investigación deja su texto, como antes', async () => {
+  it('otro error de la investigación dice que no se pudo, sin el texto técnico en inglés', async () => {
     falso.request.mockRejectedValue(new Error('GOOGLE_API_KEY is not configured'));
 
     await aiAssistantApi.research('Caja en sucursales', 'quick');
 
-    expect(aiAssistantApi.error).toBe('GOOGLE_API_KEY is not configured');
+    expect(aiAssistantApi.error).toBe(get(t)('course.creator.guide.research.failed'));
   });
 
   it('con el curso lleno, la investigación dice el tope traducido, no el JSON de la respuesta', async () => {

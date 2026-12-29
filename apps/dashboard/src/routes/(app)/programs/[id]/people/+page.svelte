@@ -186,10 +186,7 @@
                       <div class="flex items-start lg:items-center">
                         <Avatar.Root class="mr-3">
                           {#if person.profile.avatarUrl}
-                            <Avatar.Image
-                              src={person.profile.avatarUrl}
-                              alt={person.profile.fullname ? person.profile.fullname : 'User'}
-                            />
+                            <Avatar.Image src={person.profile.avatarUrl} alt={person.profile.fullname ?? ''} />
                           {/if}
                           <Avatar.Fallback>
                             <UserIcon class="ui:size-4 ui:text-muted-foreground" />

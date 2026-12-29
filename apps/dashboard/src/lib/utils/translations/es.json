@@ -386,7 +386,7 @@
     "rename_chat_aria": "Cambiar el nombre de la conversación",
     "rename_chat_input_aria": "Título de la conversación",
     "rename_chat_placeholder": "Título de la conversación",
-    "rename_chat_failed": "No se pudo cambiar el nombre de esta conversación. Intentar otra vez.",
+    "rename_chat_failed": "No se pudo cambiar el nombre de esta conversación. Probá de nuevo.",
     "error_rate_limit": "El servicio de IA está ocupado. Probá de nuevo en un momento.",
     "error_rate_limit_with_wait": "El servicio de IA está ocupado. Probá de nuevo en {seconds} segundos.",
     "error_context_too_long": "La conversación es demasiado larga. Empezá un chat nuevo o acortá el mensaje.",
@@ -1031,7 +1031,24 @@
     "navigate_to": "Ir a",
     "navigate_to_hint": "Elegí a qué página ir.",
     "add_organization": "Agregar empresa",
-    "image_failed": "No se pudo cargar la imagen"
+    "image_failed": "No se pudo cargar la imagen",
+    "copy_named": "Copiar {name}",
+    "remove": "Quitar",
+    "actions": "Acciones",
+    "person": "Persona",
+    "unknown_person": "Sin nombre",
+    "no_data": "Todavía no hay datos",
+    "no_data_hint": "Van a aparecer acá a medida que se use el curso.",
+    "n_of_total": "{n} de {total}",
+    "untitled_course": "Curso sin título",
+    "coming_soon": "Esta función todavía no está disponible.",
+    "pdf": {
+      "previous": "Página anterior (←)",
+      "next": "Página siguiente (→)",
+      "zoom_out": "Alejar (-)",
+      "zoom_in": "Acercar (+)",
+      "close": "Cerrar (Esc)"
+    }
   },
   "community": {
     "title": "Comunidad",
@@ -1069,7 +1086,8 @@
     "question": {
       "page_subtitle": "Seguí respuestas, votá y sumate a la discusión."
     },
-    "answer_placeholder": "Escribí una respuesta"
+    "answer_placeholder": "Escribí una respuesta",
+    "asked_by": "{name} preguntó {when}"
   },
   "compliance": {
     "title": "Cumplimiento",
@@ -1081,7 +1099,7 @@
       "learner": "aprendiz",
       "course": "Curso",
       "status": "Estado",
-      "due_date": "debido",
+      "due_date": "Fecha límite",
       "expires": "Vence"
     },
     "courses": {
@@ -1512,7 +1530,8 @@
           "email": "Tu correo electrónico",
           "instructions": "Te vamos a llevar a la página de pago. Cuando termines, mandale el comprobante a quien administra el curso.",
           "go": "Ir a pagar"
-        }
+        },
+        "certificate_alt": "Modelo del certificado"
       },
       "certificates": {
         "title": "Certificados",
@@ -1747,7 +1766,9 @@
           "schedule_label": "Fecha de envío",
           "message_label": "Agregar un mensaje personalizado"
         },
-        "reports_search_placeholder": "Buscar alumnos"
+        "reports_search_placeholder": "Buscar alumnos",
+        "sample_course": "Nombre del curso",
+        "sample_org": "Nombre de la empresa"
       },
       "people": {
         "title": "Personas",
@@ -1894,7 +1915,9 @@
           "button": "Descargar reporte",
           "report_xlsx": "Reporte de alumnos en Excel",
           "report_pdf": "Reporte de alumnos en PDF",
-          "failed": "No se pudo armar el reporte. Probá de nuevo en un rato."
+          "failed": "No se pudo armar el reporte. Probá de nuevo en un rato.",
+          "average": "Promedio",
+          "student": "Alumno"
         },
         "avg_grade": "Calificación promedio",
         "locked_note": "Todavía bloqueados para los alumnos, no se muestran ni cuentan en el promedio: {count} ejercicios."
@@ -2259,7 +2282,7 @@
                   "selected_file_label": "Archivo seleccionado",
                   "upload_button": "Subir",
                   "upload_progress": "Subiendo...",
-                  "upload_error": "Error al subir",
+                  "upload_error": "No se pudo subir el archivo. Probá de nuevo.",
                   "view": "Ver",
                   "download": "Descargar"
                 },
@@ -2462,7 +2485,7 @@
                   "retry_upload": "Reintentar subir",
                   "uploading": "Subiendo grabación...",
                   "uploaded": "Grabación cargada",
-                  "upload_failed": "La carga falló. Intentar otra vez.",
+                  "upload_failed": "No se pudo subir la grabación. Probá de nuevo.",
                   "replaces_previous": "Una nueva toma aceptada reemplaza la respuesta anterior después de la carga."
                 },
                 "edit": {
@@ -2783,12 +2806,12 @@
           "reaction_error": "Se produjo un error al reaccionar a las noticias.",
           "comment_creation_error": "Se produjo un error al crear el comentario.",
           "add_comment_success": "Comentario añadido",
-          "toggle_pin_error": "No se pudo alternar el feed fijado",
+          "toggle_pin_error": "No se pudo fijar la publicación",
           "unpinned": "Desanclar",
           "successfully": "Listo",
-          "feed_delete_success": "Feed eliminado correctamente",
+          "feed_delete_success": "Publicación eliminada",
           "fetch_feed_fail": "No se pudieron recuperar las fuentes de noticias",
-          "fetching_error": "Se produjo un error al obtener el feed."
+          "fetching_error": "No se pudieron cargar las noticias"
         },
         "heading_button": {
           "title": "Añadir",
@@ -2808,8 +2831,8 @@
           "delete": "Eliminar"
         },
         "card": {
-          "pin": "Alfiler",
-          "unpin": "Desanclar",
+          "pin": "Fijar",
+          "unpin": "Dejar de fijar",
           "edit": "Editar",
           "delete": "Eliminar"
         },
@@ -2923,7 +2946,7 @@
       },
       "compliance": {
         "title": "Cumplimiento",
-        "due_date": "debido",
+        "due_date": "Vence",
         "valid_until": "Válido hasta"
       }
     },
@@ -3459,7 +3482,9 @@
         "title": "Enlace de verificación no válido",
         "message": "Este enlace de verificación no es válido o está mal formado. Revisá tu correo para encontrar el enlace correcto, o pedí uno nuevo."
       }
-    }
+    },
+    "required": "Falta verificar tu correo",
+    "required_hint": "Verificá tu correo para usar esta función"
   },
   "exercises": {
     "heading": "Ejercicios",
@@ -4167,7 +4192,12 @@
         "save": "Guardar",
         "cancel": "Cancelar",
         "no_courses": "Este programa todavía no tiene cursos."
-      }
+      },
+      "deadline_after_join": "{days, plural, one {# día} other {# días}} después de sumarse",
+      "deadline_recurring": "Se repite cada {months, plural, one {mes} other {# meses}}",
+      "course_count": "{count, plural, one {# curso} other {# cursos}}",
+      "column_goal": "Objetivo",
+      "column_type": "Tipo"
     },
     "loading": {
       "title": "Cargando el programa…",
@@ -4229,9 +4259,9 @@
       "open_billing": "Facturación abierta",
       "error": "Se produjo un error al abrir la facturación.",
       "page_subtitle": "Tu plan, el portal de facturación y cómo pagás [[brand]].",
-      "ai_credits": "AI credits",
-      "ai_tokens_used": "AI credits usados este mes",
-      "ai_bonus_credits": "AI credits de bonificación disponibles",
+      "ai_credits": "Créditos de IA",
+      "ai_tokens_used": "Créditos de IA usados este mes",
+      "ai_bonus_credits": "Créditos de IA de regalo",
       "upgrade_action": "Mejorar el plan"
     },
     "integrations": {
@@ -4666,7 +4696,6 @@
       "integrations_tab": "Integraciones",
       "language_tab": "Idioma",
       "auth_tab": "Autenticación",
-      "sso_tab": "SSO",
       "token_auth_tab": "Autenticación de token",
       "customize_lms_tab": "Personalizar LMS",
       "domains_tab": "Dominios",
@@ -4683,62 +4712,6 @@
     },
     "auth": {
       "title": "Autenticación",
-      "sso": {
-        "messages": {
-          "created": "Conexión SSO creada",
-          "activated": "Conexión SSO activada",
-          "deleted": "Conexión SSO eliminada"
-        },
-        "setup": {
-          "heading": "Configurar inicio de sesión único",
-          "description": "Configurá el inicio de sesión único de tu organización. Requiere un plan Enterprise.",
-          "provider_label": "Proveedor",
-          "display_name_label": "Nombre para mostrar",
-          "display_name_placeholder": "por ejemplo, Acme Corp SSO",
-          "issuer_label": "URL del emisor",
-          "issuer_placeholder": "https://accounts.google.com",
-          "issuer_help": "Emisor OIDC (sin barra diagonal). Ejemplos: Google Workspace: https://accounts.google.com; Okta-https://your-org.okta.com; Azure AD: https://login.microsoftonline.com/your-tenant-id/v2.0",
-          "domain_label": "Dominio de correo electrónico",
-          "domain_placeholder": "tuempresa.com",
-          "client_id_label": "ID de cliente",
-          "client_id_placeholder": "Desde su proveedor de identidad",
-          "client_secret_label": "Secreto del cliente",
-          "client_secret_placeholder": "Desde su proveedor de identidad",
-          "create_button": "Crear conexión",
-          "providers": {
-            "okta": "Okta",
-            "google_workspace": "Espacio de trabajo de Google",
-            "auth0": "Autenticación0"
-          }
-        },
-        "policies": {
-          "heading": "Políticas de acceso",
-          "description": "Configurá cómo acceden los usuarios a tu organización",
-          "break_glass": {
-            "label": "Acceso rompecristales",
-            "description": "Permita que los administradores omitan el SSO con correo electrónico/contraseña en caso de emergencia."
-          },
-          "auto_join": {
-            "label": "Unirse automáticamente",
-            "description": "Permití que los usuarios con dominios de correo coincidentes se sumen solos a tu organización."
-          },
-          "force_sso": {
-            "label": "Forzar SSO",
-            "description": "Requerir que todos los usuarios inicien sesión a través de SSO. El inicio de sesión por correo electrónico/contraseña se desactivará."
-          }
-        },
-        "connection": {
-          "heading": "Conexión SSO",
-          "description": "Administre el estado de su conexión SSO",
-          "active": "Activo",
-          "inactive": "Inactivo",
-          "activate_button": "Activar conexión",
-          "delete_button": "Eliminar",
-          "delete_confirm": "¿Seguro que querés eliminar esta conexión SSO?",
-          "callback_url_label": "URL de devolución de llamada:",
-          "callback_url_description": "Copie esta URL en la configuración de URL de devolución de llamada/redireccionamiento de su IdP."
-        }
-      },
       "general": {
         "heading": "Configuración de autenticación",
         "description": "Controlá cómo se registran e inician sesión los usuarios de tu organización.",
@@ -4751,7 +4724,7 @@
         },
         "disable_email_password": {
           "label": "Deshabilitar el inicio de sesión con correo electrónico/contraseña",
-          "description": "Requerir que los usuarios inicien sesión con SSO o proveedores sociales."
+          "description": "El ingreso con correo y contraseña queda apagado: sólo se entra por los otros medios."
         },
         "disable_signup_message": {
           "label": "Mensaje de registro deshabilitado",
@@ -4768,10 +4741,7 @@
         }
       },
       "login": {
-        "sso_redirect_error": "El inicio de sesión SSO está mal configurado. Configure PUBLIC_SERVER_URL en su servidor API.",
-        "sso_required": "Inicie sesión con SSO. El inicio de sesión con contraseña está deshabilitado.",
-        "sign_in_with_sso": "Iniciar sesión con {provider}",
-        "email_password_disabled": "El inicio de sesión por correo electrónico/contraseña está deshabilitado. Utilice SSO.",
+        "email_password_disabled": "El inicio de sesión por correo electrónico/contraseña está apagado en esta empresa.",
         "email_password_disabled_message": "El inicio de sesión con correo electrónico/contraseña está deshabilitado para esta organización.",
         "google_auth_disabled": "La autenticación de Google está deshabilitada.",
         "signup_disabled_error": "El registro está desactivado en esta organización. Escribile a quien la administra.",
@@ -4780,10 +4750,9 @@
       },
       "tabs": {
         "general": "generales",
-        "sso": "SSO",
         "token_auth": "Autenticación de token"
       },
-      "page_subtitle": "Controlá el registro, el inicio de sesión, SSO y el acceso por token de esta organización."
+      "page_subtitle": "Controlá el registro, el inicio de sesión y el acceso por token de esta organización."
     },
     "token_auth": {
       "heading": "Autenticación de token",
@@ -4810,22 +4779,22 @@
     },
     "ai_credits": {
       "sub_title": "Créditos de IA",
-      "page_subtitle": "Realice un seguimiento del uso del asistente de IA, del consumo del equipo y compre paquetes de AI credits.",
+      "page_subtitle": "Mirá cuánto se usa el asistente de IA, quién lo usa, y comprá más créditos.",
       "cost_note": "El uso de créditos se pondera según el costo del modelo. Gemini 3.1 Flash Lite cuenta como 1 unidad de crédito por token. GPT-5.4 Mini y Kimi K2.6 cuentan 4× por token. Claude Sonnet 4.6 cuenta 11× por token, reflejando su mayor costo de API.",
       "included": {
         "title": "Su uso incluido",
-        "subtitle": "AI credits mensuales incluidos en su plan.",
+        "subtitle": "Créditos de IA incluidos cada mes en tu plan.",
         "resets_on": "Se restablece el {date}"
       },
       "purchased": {
         "title": "Uso comprado",
-        "subtitle": "Los AI credits extra que compró se acumulan hasta que se usen.",
-        "lifetime": "{tokens} credits comprados · ${dollars} gastados",
+        "subtitle": "Los créditos de IA que comprás aparte no vencen: quedan hasta que se usen.",
+        "lifetime": "{tokens} créditos comprados · ${dollars} gastados",
         "buy_more": "Comprar más"
       },
       "chart": {
         "heading": "Uso",
-        "subheading": "Consumo diario de AI credits este mes.",
+        "subheading": "Créditos de IA usados por día este mes.",
         "tokens": "Créditos",
         "total_tokens": "Créditos totales",
         "total_requests": "Total de solicitudes",
@@ -4842,7 +4811,7 @@
         "share": "Participación"
       },
       "buy_tokens": {
-        "title": "Comprar más credits",
+        "title": "Comprar más créditos",
         "description": "Cada paquete suma 5.000.000 de créditos por US$5. Elegí cuántos necesitás.",
         "quantity_hint": "paquetes",
         "preview": "{quantity} pack(s) · {tokens} créditos · ${dollars}",
@@ -4861,7 +4830,8 @@
       "errors": {
         "site_name_taken": "Ese nombre ya está en uso.",
         "paid_only": "El dominio propio está disponible sólo en los planes pagos."
-      }
+      },
+      "record_of": "Registro {n} de {total}"
     }
   },
   "setup": {
@@ -5021,9 +4991,9 @@
       "error": {
         "reaction_error": "Se produjo un error al reaccionar a las noticias.",
         "commenting_error": "Se produjo un error al crear el comentario.",
-        "toggle_error": "No se pudo alternar el feed fijado",
+        "toggle_error": "No se pudo fijar la publicación",
         "news_feed_fail": "No se pudieron recuperar las fuentes de noticias",
-        "feed_fetch_error": "Se produjo un error al obtener el feed.",
+        "feed_fetch_error": "No se pudieron cargar las noticias",
         "fetch": "No se pudo abrir el curso",
         "create": "No se pudo crear el curso",
         "update": "No se pudo actualizar el curso",
@@ -5036,10 +5006,10 @@
       "success": {
         "comment_deleted": "Comentario eliminado",
         "comment_added": "Comentario añadido",
-        "pinned": "Fijado",
-        "unpinned": "Desanclar",
+        "pinned": "Publicación fijada",
+        "unpinned": "La publicación ya no está fijada",
         "successfully": "Listo",
-        "feed_delete_success": "Feed eliminado correctamente",
+        "feed_delete_success": "Publicación eliminada",
         "created": "Curso creado",
         "updated": "Curso actualizado",
         "deleted": "Curso eliminado"
@@ -5119,8 +5089,8 @@
     "newsfeed": {
       "error": {
         "error": "Se produjo un error mientras",
-        "editing": "editar feed",
-        "creating": "creando feed",
+        "editing": "No se pudo editar la publicación",
+        "creating": "No se pudo crear la publicación",
         "list": "No se pudieron cargar las noticias",
         "fetch": "No se pudo abrir la publicación",
         "create": "No se pudo crear la publicación",
@@ -5134,7 +5104,7 @@
         "comment_delete": "No se pudo eliminar el comentario"
       },
       "success": {
-        "edit": "Feed editado correctamente",
+        "edit": "Publicación actualizada",
         "add": "Publicación agregada",
         "created": "Publicación creada",
         "updated": "Publicación actualizada",
@@ -5250,7 +5220,7 @@
       }
     },
     "ai_credits": {
-      "purchase_success": "Paquete de AI credits añadido a su saldo.",
+      "purchase_success": "Se sumaron los créditos de IA a tu saldo.",
       "checkout_failed": "No se pudo iniciar el pago. Inténtelo de nuevo."
     },
     "public_course": {
@@ -5278,11 +5248,6 @@
       "create_failed": "No se pudo crear el cuestionario",
       "update_failed": "No se pudo guardar el cuestionario",
       "delete_failed": "No se pudo eliminar el cuestionario"
-    },
-    "sso": {
-      "activated": "Conexión SSO activada",
-      "created": "Conexión SSO creada",
-      "deleted": "Conexión SSO eliminada"
     }
   },
   "specialization": {
@@ -5444,7 +5409,8 @@
       "youtube_link": "No es un enlace válido de YouTube"
     },
     "email": {
-      "not_valid": "Correo electrónico no válido"
+      "not_valid": "Correo electrónico no válido",
+      "empty": "Escribí un correo"
     },
     "course_payment": {
       "email": {
@@ -5563,6 +5529,11 @@
       "question": {
         "too_small": "El título de la pregunta es obligatorio."
       }
+    },
+    "file": {
+      "image_type": "Sólo se pueden subir imágenes JPG, PNG, GIF o WebP.",
+      "no_svg": "Por seguridad no se pueden subir archivos SVG.",
+      "too_big": "La imagen pasa el máximo de {mb} MB."
     }
   },
   "verify_email_modal": {
@@ -5984,7 +5955,8 @@
     "forgot": "Recuperar contraseña",
     "reset": "Nueva contraseña",
     "signup": "Crear cuenta",
-    "course": "Curso"
+    "course": "Curso",
+    "lesson": "Lección"
   },
   "error_pages": {
     "unexpected": {
@@ -6005,6 +5977,17 @@
     "auth": {
       "code": "Código:",
       "description": "Ocurrió un error inesperado. Probá de nuevo o volvé al inicio."
+    }
+  },
+  "notifications": {
+    "open": "Notificaciones",
+    "open_with_count": "{count, plural, one {Notificaciones: 1 sin ver} other {Notificaciones: # sin ver}}",
+    "dismiss_failed": "No se pudo descartar el aviso",
+    "failed_emails": {
+      "title": "{count, plural, one {Un correo no llegó} other {# correos no llegaron}}",
+      "hint": "La plataforma lo intentó varias veces durante dos horas. Corregí la dirección y volvé a invitar.",
+      "did_you_mean": "¿No será {email}?",
+      "dismiss": "Listo, ya lo resolví"
     }
   }
 }

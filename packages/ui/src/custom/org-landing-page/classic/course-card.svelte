@@ -2,7 +2,12 @@
   import type { CourseItem, OrgLandingPageLabels } from '../types';
   import * as Item from '../../../base/item';
   import { CourseCard } from '../../course-card';
-  import { calcCourseDiscount, formatExerciseCountLabel, getCourseTypeLandingMeta } from '../landing-page-utils';
+  import {
+    calcCourseDiscount,
+    defaultLessonsLabel,
+    formatExerciseCountLabel,
+    getCourseTypeLandingMeta
+  } from '../landing-page-utils';
   import { cn } from '../../../tools';
 
   interface Props {
@@ -21,7 +26,7 @@
   });
   const displayCost = $derived(calcCourseDiscount(pricingData.discount, pricingData.cost, pricingData.showDiscount));
   const currencyFormatter = $derived(
-    new Intl.NumberFormat('en-US', {
+    new Intl.NumberFormat('es-AR', {
       style: 'currency',
       currency: course.currency ?? 'USD'
     })
@@ -71,15 +76,15 @@
     <div class="ui:flex ui:justify-between ui:w-full">
       <div class="ui:w-[80%]">
         <p class="ui:text-xs ui:pl-2 ui:dark:text-white">
-          <span>{course.lessonCount || 0} lessons</span>
-          &
+          <span>{defaultLessonsLabel(course.lessonCount || 0)}</span>
+          y
           <span>{formatExerciseCountLabel(course.exerciseCount ?? 0)}</span>
         </p>
         <div class="ui:py-2 ui:text-xs">
           {#if course.price != null && String(course.price).length > 0}
             <span class="ui:px-2">{course.price}</span>
           {:else if !displayCost}
-            <span class="ui:px-2">{labels?.freeLabel ?? 'Free'}</span>
+            <span class="ui:px-2">{labels?.freeLabel ?? 'Gratis'}</span>
           {:else if pricingData.showDiscount}
             <span class="ui:px-2">
               {currencyFormatter.format(displayCost)}

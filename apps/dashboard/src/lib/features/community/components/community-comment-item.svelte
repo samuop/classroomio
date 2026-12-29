@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/utils/functions/translations';
   import TrashIcon from '@lucide/svelte/icons/trash';
   import { UserAvatar } from '@cio/ui/custom/user-avatar';
   import { calDateDiff } from '$lib/utils/functions/date';
@@ -38,7 +39,11 @@
   <div class="border-gray w-full rounded-lg border">
     <header class="flex items-center justify-between p-2 leading-none">
       <div class="flex items-center text-black">
-        <UserAvatar src={comment.author?.avatarUrl} alt={comment.author?.fullname ?? 'User'} class="size-7" />
+        <UserAvatar
+          src={comment.author?.avatarUrl}
+          alt={comment.author?.fullname ?? $t('common.person')}
+          class="size-7"
+        />
 
         <p class="ml-2 text-sm dark:text-white">{comment.author?.fullname}</p>
 

@@ -28,6 +28,25 @@
     .flat()
     .filter((c) => c.turnInto !== undefined);
 
+  /** El título del menú: el nombre interno del bloque está en inglés. */
+  const NOMBRES: Record<string, string> = {
+    paragraph: 'Párrafo',
+    heading: 'Título',
+    bulletList: 'Lista',
+    orderedList: 'Lista numerada',
+    taskList: 'Lista de tareas',
+    listItem: 'Ítem de la lista',
+    taskItem: 'Tarea',
+    blockquote: 'Cita',
+    codeBlock: 'Código',
+    table: 'Tabla',
+    image: 'Imagen',
+    video: 'Video',
+    audio: 'Audio',
+    iframe: 'Contenido insertado',
+    horizontalRule: 'Línea divisoria'
+  };
+
   const pluginKey = 'globalDragHandle';
 
   onMount(() => {
@@ -113,17 +132,17 @@
   </Button>
   <DropdownMenu.Root bind:open>
     <DropdownMenu.Trigger class="sr-only">
-      <span>Drag Handle</span>
+      <span>Opciones del bloque</span>
     </DropdownMenu.Trigger>
     <DropdownMenu.Content>
       <DropdownMenu.Group>
         <DropdownMenu.GroupHeading class="ui:text-muted-foreground ui:capitalize">
-          {currentNode?.type.name}
+          {NOMBRES[currentNode?.type.name ?? ''] ?? 'Bloque'}
         </DropdownMenu.GroupHeading>
         <DropdownMenu.Sub>
           <DropdownMenu.SubTrigger openDelay={300}>
             <Repeat2 />
-            Turn Into
+            Convertir en
           </DropdownMenu.SubTrigger>
           <DropdownMenu.SubContent class="ui:max-h-96 ui:overflow-auto ui:duration-300">
             {#each turnIntoCommand as command (command)}

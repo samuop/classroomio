@@ -29,7 +29,7 @@
         <span
           class="ui:text-[11px] ui:font-semibold ui:tracking-[0.2em] ui:uppercase ui:text-[var(--landing-fg-muted)]"
         >
-          Learning Report
+          Capacitación
         </span>
       </div>
 
@@ -70,7 +70,7 @@
             <p
               class="ui:text-[11px] ui:font-semibold ui:tracking-[0.2em] ui:uppercase ui:text-[var(--landing-fg-muted)] ui:mb-6"
             >
-              At a glance
+              En números
             </p>
 
             <dl class="ui:flex ui:flex-col">

@@ -38,7 +38,7 @@
     title,
     description,
     bannerImage,
-    bannerAlt = 'Course banner image',
+    bannerAlt = 'Portada del curso',
     typeBadge,
     visibilityBadge,
     class: className = '',

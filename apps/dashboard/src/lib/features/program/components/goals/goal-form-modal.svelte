@@ -13,6 +13,8 @@
     type TCreateProgramGoal,
     type TUpdateProgramGoal
   } from '@cio/utils/validation/program';
+  import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
+  import { tryParseApiErrorBody } from '$lib/utils/services/api/parse-api-error-body';
   import { t } from '$lib/utils/functions/translations';
   import { programApi, programGoalApi } from '$features/program/api';
   import type { ProgramGoal } from '$features/program/utils/types';
@@ -144,7 +146,10 @@
           ? await programGoalApi.updateGoal(programId, goal.id, payload as TUpdateProgramGoal)
           : await programGoalApi.createGoal(programId, payload);
       if (ok) onClose();
-      else formError = programGoalApi.error ?? 'Failed to save';
+      else {
+        const cuerpo = tryParseApiErrorBody(programGoalApi.error);
+        formError = mensajeEnEspanol(cuerpo?.error, cuerpo?.code);
+      }
     } finally {
       isSaving = false;
     }
@@ -211,7 +216,7 @@
                   checked={courseIds.includes(item.courseId)}
                   onCheckedChange={() => toggleCourse(item.courseId)}
                 />
-                <span>{item.course.title ?? 'Untitled course'}</span>
+                <span>{item.course.title ?? $t('common.untitled_course')}</span>
               </label>
             {/each}
           </div>

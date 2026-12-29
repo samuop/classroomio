@@ -34,7 +34,7 @@
       class="ui:absolute ui:bottom-2 ui:left-1/2 ui:z-20 ui:w-fit ui:-translate-x-1/2"
       onclick={state.toggleCollapsed}
     >
-      Expand
+      Ver todo
     </Button>
   {/if}
 </div>

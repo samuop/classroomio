@@ -7,7 +7,7 @@
   import { buttonVariants } from '$src/base/button';
 
   function handleClick() {
-    const iframUrl = prompt('Please enter the IFrame URL');
+    const iframUrl = prompt('Pegá la dirección de la página a insertar');
     if (iframUrl) {
       editor.chain().focus().setIframe({ src: iframUrl }).run();
     }
@@ -17,6 +17,6 @@
 <MediaPlaceHolder
   class={buttonVariants({ variant: 'secondary', class: 'my-2 w-full justify-start p-6' })}
   icon={Audio}
-  title="Insert an iframe"
+  title="Insertar una página"
   onClick={handleClick}
 />

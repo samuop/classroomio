@@ -128,8 +128,10 @@
       </button>
     {/if}
     <p class="ui:text-muted-foreground text-xs">
-      {editablePlan.sections.length} sections, {totalLessons} lessons{totalExercises > 0
-        ? `, ${totalExercises} exercises`
+      {editablePlan.sections.length}
+      {editablePlan.sections.length === 1 ? 'sección' : 'secciones'}, {totalLessons}
+      {totalLessons === 1 ? 'lección' : 'lecciones'}{totalExercises > 0
+        ? `, ${totalExercises} ${totalExercises === 1 ? 'ejercicio' : 'ejercicios'}`
         : ''}
     </p>
   </div>
@@ -161,7 +163,7 @@
               onclick={() => startEditing(`section-${sectionIndex}-title`)}
               class="group hover:ui:text-primary flex items-center gap-1 text-left"
             >
-              Section {section.order}: {section.title}
+              Sección {section.order}: {section.title}
               <PencilIcon size={9} class="opacity-0 group-hover:opacity-50" />
             </button>
           {/if}

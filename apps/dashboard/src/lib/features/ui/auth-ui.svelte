@@ -24,7 +24,6 @@
     redirectPathname?: string;
     handleSubmit?: () => void;
     children?: Snippet;
-    getPasswordAuthAlternative?: Snippet;
   }
 
   let {
@@ -35,8 +34,7 @@
     hideGoogleAuth = false,
     redirectPathname = '',
     handleSubmit = () => {},
-    children,
-    getPasswordAuthAlternative
+    children
   }: Props = $props();
 
   // Deployment policy: this instance is invite-only and the consultancy creates
@@ -122,16 +120,12 @@
             </span>
           </div>
 
-          {#if getPasswordAuthAlternative}
-            {@render getPasswordAuthAlternative()}
-          {:else}
-            <Button variant="outline" onclick={signInWithGoogle} disabled={isLoading} class="w-full">
-              <GoogleIconColored />
-              <span>
-                {isLogin ? $t('login.login_with_google') : $t('login.signup_with_google')}
-              </span>
-            </Button>
-          {/if}
+          <Button variant="outline" onclick={signInWithGoogle} disabled={isLoading} class="w-full">
+            <GoogleIconColored />
+            <span>
+              {isLogin ? $t('login.login_with_google') : $t('login.signup_with_google')}
+            </span>
+          </Button>
         </div>
       {/if}
     </Card.Content>

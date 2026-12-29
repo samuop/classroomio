@@ -19,8 +19,8 @@
   let {
     callout,
     variant = 'inline',
-    lockedFallbackTitle = 'This lesson is locked',
-    lockedFallbackDescription = 'The creator hasn’t shared a link for this lesson yet. Check back later.',
+    lockedFallbackTitle = 'Esta lección está bloqueada',
+    lockedFallbackDescription = 'Todavía no hay un enlace para esta lección. Volvé a mirar más tarde.',
     animation = 'waves',
     class: className
   }: Props = $props();

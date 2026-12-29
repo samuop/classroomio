@@ -16,11 +16,11 @@
   /** Per-variant default eyebrow used when labels.calloutEyebrow is not provided. */
   const defaultEyebrow = $derived<string | null>(
     variant === 'saas'
-      ? 'Get started'
+      ? 'Empezar'
       : variant === 'tech'
         ? '// get started'
         : variant === 'studio' || variant === 'corporate' || variant === 'editorial'
-          ? 'Ready when you are'
+          ? 'Cuando quieras'
           : null
   );
   const resolvedEyebrow = $derived(labels?.calloutEyebrow ?? defaultEyebrow);

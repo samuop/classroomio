@@ -14,7 +14,7 @@
   import { Chip } from '@cio/ui/custom/chip';
   import { lessonApi, exerciseApi, courseApi, contentApi } from '$features/course/api';
   import { isOrgStudent } from '$lib/utils/store/app';
-  import formatDate from '$lib/utils/functions/formatDate';
+  import { formatDisplayDateTime as formatDate } from '$lib/utils/functions/date';
   import { t } from '$lib/utils/functions/translations';
   import type { CourseContentItem } from '$features/course/utils/types';
   import { getCourseContent } from '$features/course/utils/content';

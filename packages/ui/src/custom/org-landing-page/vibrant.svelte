@@ -35,8 +35,8 @@
   const resolvedExercisesLabel = $derived(labels?.exercisesLabel ?? defaultExercisesLabel);
 
   function formatCost(cost?: number, currency = 'USD'): string {
-    if (!cost) return labels?.freeLabel ?? 'Free';
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
+    if (!cost) return labels?.freeLabel ?? 'Gratis';
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
   }
 
   function courseHref(course: CourseItem): string | undefined {
@@ -68,7 +68,7 @@
                   class="ui:inline-flex ui:items-center ui:gap-1.5 ui:rounded-full ui:px-3 ui:py-1 ui:text-[13px] ui:font-medium ui:mb-6 ui:text-[var(--landing-accent-fg)]"
                   style="background: rgba(255,255,255,0.18);"
                 >
-                  {labels?.featuredLabel ?? 'Featured'} · {featuredTypeMeta.label}
+                  {labels?.featuredLabel ?? 'Destacado'} · {featuredTypeMeta.label}
                 </span>
               {/if}
               <h2
@@ -101,7 +101,7 @@
                   disabled={disableCourseLinks}
                   class="ui:rounded-md ui:px-6 ui:py-3 ui:text-base ui:font-medium ui:bg-[var(--landing-bg)] ui:text-[var(--landing-fg)] ui:hover:opacity-90"
                 >
-                  {labels?.startCourseLabel ?? 'Start this course'}
+                  {labels?.startCourseLabel ?? 'Empezar este curso'}
                 </Button>
                 <span class="ui:text-base ui:font-medium ui:opacity-95">
                   {featured.price || formatCost(featured.cost, featured.currency)}
@@ -146,12 +146,12 @@
                       </span>
                       <span class="ui:flex-1 ui:text-[13.5px] ui:font-medium" style="color: #fff;">
                         {idx === 0
-                          ? 'Foundations & setup'
+                          ? 'Primeros pasos'
                           : idx === 1
-                            ? 'Core concepts'
+                            ? 'Conceptos principales'
                             : idx === 2
-                              ? 'Hands-on practice'
-                              : 'Capstone project'}
+                              ? 'Práctica'
+                              : 'Trabajo final'}
                       </span>
                       <span class="ui:text-[11.5px] ui:tabular-nums" style="color: #6c7585;">
                         {idx === 0 ? '42 min' : idx === 1 ? '1h 12m' : idx === 2 ? '58 min' : '2h 30m'}
@@ -175,13 +175,13 @@
               <p
                 class="ui:text-[13px] ui:font-medium ui:tracking-[0.08em] ui:uppercase ui:text-[var(--landing-fg-muted)] ui:m-0 ui:mb-3"
               >
-                {labels?.catalogEyebrow ?? 'Catalog'}
+                {labels?.catalogEyebrow ?? 'Cursos'}
               </p>
               <h2
                 class="ui:text-4xl ui:md:text-5xl ui:font-medium ui:tracking-tight ui:m-0 ui:text-[var(--landing-fg)] ui:max-w-2xl"
                 style="line-height: 1.05; letter-spacing: -0.025em;"
               >
-                {labels?.catalogHeading ?? 'More courses to take next.'}
+                {labels?.catalogHeading ?? 'Otros cursos para seguir.'}
               </h2>
             </div>
             {#if hasMoreCourses}
@@ -191,7 +191,7 @@
                 class="ui:rounded-md ui:px-5 ui:py-2.5 ui:font-medium ui:border-[var(--landing-border)] ui:text-[var(--landing-fg)] ui:hover:bg-[var(--landing-card-soft)]"
                 disabled={disableCourseLinks}
               >
-                {labels?.browseCoursesLabel ?? 'Browse all →'}
+                {labels?.browseCoursesLabel ?? 'Ver todos →'}
               </Button>
             {/if}
           </div>

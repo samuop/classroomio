@@ -27,9 +27,8 @@ export const WIDGETS_ENABLED = false;
  * Apagada: ofrece interruptores que en este despliegue no se pueden sostener.
  *
  * «Deshabilitar el inicio de sesión con correo/contraseña» rige en el dominio
- * propio de la empresa, y ahí la única alternativa que la pantalla ofrece es
- * SSO — cuyas dos solapas se ven pero cuyas rutas rebotan de vuelta
- * (`settings/auth/sso` y `token-auth` redirigen). Encendido ese interruptor, el
+ * propio de la empresa, y ahí no hay otra forma de entrar (la solapa
+ * `token-auth` se ve pero su ruta rebota). Encendido ese interruptor, el
  * login del dominio del cliente no muestra ni formulario ni alternativa: sólo
  * un cartel. Una pantalla que puede dejar afuera a la empresa entera no debería
  * estar a un clic, y menos prometiendo una salida que no existe.

@@ -178,7 +178,7 @@
                   {/if}
                 </div>
                 <p class="text-sm text-gray-500">
-                  Score: {exercise.score}/{exercise.totalPoints}
+                  Puntaje: {exercise.score}/{exercise.totalPoints}
 
                   {#if exercise.isCompleted}
                     <Badge type={exercise.status === 3 ? 'secondary' : 'outline'}>

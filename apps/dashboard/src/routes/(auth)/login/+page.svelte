@@ -13,10 +13,7 @@
   import { Input } from '@cio/ui/base/input';
   import { Password } from '@cio/ui/custom/password';
   import { Button } from '@cio/ui/base/button';
-  import { ssoApi } from '$features/org/api/sso.svelte';
-  import ShieldIcon from '@lucide/svelte/icons/shield';
-  import { buildSsoRedirectUrl, createSsoEmailChecker, type SsoAuthState } from '$features/auth/utils/auth-sso';
-  import { authSsoStore, ensureSsoInfoLoaded } from '$features/auth/utils/auth-sso-store';
+  import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
   import { rrhhEntryNotice } from '$features/auth/utils/rrhh-entry';
 
   const emailFromUrl = page.url.searchParams.get('email') ?? '';
@@ -30,53 +27,12 @@
   let submitError: string | undefined = $state();
   let loading = $state(false);
   let errors = $state(Object.assign({}, LOGIN_FIELDS));
-  /** Per-email discovery result; display uses this over org-level when set */
-  let discoveryState = $state<SsoAuthState | null>(null);
 
   const redirectUrl = $derived(page.url.searchParams.get('redirect'));
 
   const hideGoogleAuth = $derived(!!($globalStore.isOrgSite && $currentOrg.disableGoogleAuth));
 
-  const ssoState = $derived(discoveryState ?? $authSsoStore.ssoState);
-  const orgSupportsSso = $derived($authSsoStore.orgSupportsSso);
-
-  $effect(() => {
-    const orgId = $currentOrg.id;
-    if (orgId) ensureSsoInfoLoaded(orgId, (id) => ssoApi.getOrgSsoInfo(id));
-  });
-
-  const handleEmailChange = createSsoEmailChecker({
-    getEmail: () => fields.email,
-    getOrgSupportsSso: () => orgSupportsSso,
-    discoverSso: (email) => ssoApi.discoverSso(email),
-    onChecking: () => {
-      discoveryState = { ...$authSsoStore.ssoState, checking: true };
-    },
-    onResult: (state) => {
-      discoveryState = state;
-    },
-    onClear: () => {
-      errors.email = '';
-      discoveryState = null;
-    }
-  });
-
-  async function handleSsoLogin() {
-    const url = buildSsoRedirectUrl(ssoState.redirectUrl);
-
-    await authClient.signIn.sso({
-      email: fields.email,
-      providerId: ssoState.providerId || '',
-      callbackURL: url
-    });
-  }
-
   async function handleSubmit() {
-    if (ssoState.required && ssoState.available) {
-      handleSsoLogin();
-      return;
-    }
-
     if ($globalStore.isOrgSite && $currentOrg.disableEmailPassword) {
       submitError = t.get('settings.auth.login.email_password_disabled');
       return;
@@ -110,8 +66,8 @@
 
       if (error) throw error;
     } catch (error) {
-      const err = error as { error_description?: string; message?: string };
-      submitError = err?.error_description ?? err?.message ?? '';
+      const err = error as { code?: string; error_description?: string; message?: string };
+      submitError = mensajeEnEspanol(err?.error_description ?? err?.message, err?.code);
       loading = false;
     }
   }
@@ -121,32 +77,7 @@
   <title>{$t('page_titles.login')} - {$currentOrgBrand.name || brandName}</title>
 </svelte:head>
 
-{#snippet getPasswordAuthAlternative()}
-  <!-- SSO Section (when SSO is available) -->
-  <div class="space-y-3">
-    {#if ssoState.required}
-      <div class="flex items-center gap-3">
-        <ShieldIcon class="size-5 text-blue-600" />
-        <div class="flex-1">
-          <p class="mt-1 text-xs text-blue-600">
-            {$t('settings.auth.login.sso_required')}
-          </p>
-        </div>
-      </div>
-    {/if}
-    <Button type="button" variant="outline" class="w-full" onclick={handleSsoLogin}>
-      {$t('settings.auth.login.sign_in_with_sso', { provider: ssoState.providerName || 'SSO' })}
-    </Button>
-  </div>
-{/snippet}
-
-<AuthUI
-  isLogin={true}
-  {handleSubmit}
-  isLoading={loading}
-  {hideGoogleAuth}
-  getPasswordAuthAlternative={ssoState.available ? getPasswordAuthAlternative : undefined}
->
+<AuthUI isLogin={true} {handleSubmit} isLoading={loading} {hideGoogleAuth}>
   <div class="ui:flex ui:flex-col ui:gap-6">
     {#if rrhhEntryNoticeKey}
       <!-- The dashboard's own classes, not `ui:`: the precompiled `ui:` set has no amber text color (white on amber) -->
@@ -166,7 +97,7 @@
           id="email"
           type="email"
           bind:value={fields.email}
-          oninput={handleEmailChange}
+          oninput={() => (errors.email = '')}
           placeholder="you@domain.com"
           disabled={loading || isEmailPrefilled}
           readonly={isEmailPrefilled}
@@ -180,8 +111,8 @@
       </Field.Content>
     </Field.Field>
 
-    <!-- Password Section (when not force SSO and email/password not disabled) -->
-    {#if !ssoState.required && !($globalStore.isOrgSite && $currentOrg.disableEmailPassword)}
+    <!-- Password Section (when email/password not disabled) -->
+    {#if !($globalStore.isOrgSite && $currentOrg.disableEmailPassword)}
       <Field.Field>
         <div class="ui:flex ui:items-center ui:justify-between">
           <Field.Label for="password">{$t('login.password')}</Field.Label>
@@ -211,7 +142,7 @@
       <Button type="submit" disabled={loading} {loading} class="ui:w-full">
         {$t('login.login')}
       </Button>
-    {:else if $globalStore.isOrgSite && $currentOrg.disableEmailPassword && !ssoState.available}
+    {:else}
       <div
         class="ui:p-4 ui:bg-amber-50 ui:dark:bg-amber-900/20 ui:rounded-lg ui:border ui:border-amber-200 ui:dark:border-amber-800"
       >

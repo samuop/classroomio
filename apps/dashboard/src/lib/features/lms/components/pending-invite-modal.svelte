@@ -2,6 +2,7 @@
   import { Button } from '@cio/ui/base/button';
   import * as Dialog from '@cio/ui/base/dialog';
   import { classroomio } from '$lib/utils/services/api';
+  import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
   import { snackbar } from '$features/ui/snackbar/store';
   import { t } from '$lib/utils/functions/translations';
   import { ROLE } from '@cio/utils/constants';
@@ -47,8 +48,12 @@
       const result = await response.json();
 
       if (!result.success) {
-        const failed = result as { error?: string; message?: string };
-        snackbar.error(failed.error ?? failed.message ?? t.get('invite.organization.messages.join_failed'));
+        const failed = result as { error?: string; message?: string; code?: string };
+        snackbar.error(
+          failed.error || failed.message
+            ? mensajeEnEspanol(failed.error ?? failed.message, failed.code)
+            : t.get('invite.organization.messages.join_failed')
+        );
         return;
       }
 

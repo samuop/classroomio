@@ -36,7 +36,7 @@
 <div
   class={className}
   aria-hidden={ariaHidden ? true : undefined}
-  aria-label={ariaHidden ? undefined : 'square-arrow-out-up-right'}
+  aria-label={ariaHidden ? undefined : 'Abre en otra pestaña'}
   role={ariaHidden ? undefined : 'img'}
   onmouseenter={handleMouseEnter}
 >

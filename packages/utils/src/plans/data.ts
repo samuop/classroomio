@@ -71,9 +71,8 @@ export default {
       'Unlimited students',
       '15M AI credits / month',
       'Unlimited API requests',
-      'SSO',
       '24/7 Support',
-      'Need on-prem deployment, SSO, or a commercial license? Contact us.'
+      'Need on-prem deployment or a commercial license? Contact us.'
     ],
     CTA: {
       LABEL: 'Contact Us',

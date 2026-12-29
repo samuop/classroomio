@@ -59,7 +59,7 @@
       {:else}
         <CopyIcon tabindex={-1} />
       {/if}
-      <span class="sr-only">Copy</span>
+      <span class="sr-only">Copiar</span>
     </div>
   {/if}
   {@render children?.()}

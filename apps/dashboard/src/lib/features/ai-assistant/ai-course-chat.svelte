@@ -419,14 +419,7 @@
     const updatedTitle = await aiAssistantApi.renameConversation(conversationId, title);
 
     if (!updatedTitle) {
-      const rawError = aiAssistantApi.error;
-      let message = t.get('ai_assistant.rename_chat_failed');
-
-      if (rawError && !rawError.startsWith('{')) {
-        message = rawError;
-      }
-
-      throw new Error(message);
+      throw new Error(t.get('ai_assistant.rename_chat_failed'));
     }
   }
 
@@ -701,7 +694,7 @@
   ): string {
     const template = getCourseTemplate(templateId);
     const registryById = new Map((template?.fields ?? []).map((field) => [field.id, field]));
-    const lines: string[] = ['Here are my answers for the course template:'];
+    const lines: string[] = ['Mis respuestas para la plantilla del curso:'];
     const seen = new Set<string>();
 
     for (const field of fields) {
@@ -909,7 +902,7 @@
     if (!conversationId) return;
 
     chat.sendMessage({
-      text: "I'll answer your questions in chat instead of the form.",
+      text: 'Prefiero contestarte por acá, sin el formulario.',
       metadata: {
         sentAt: new Date().toISOString(),
         template: {
@@ -921,7 +914,7 @@
   }
 
   function buildDiscoveryAnswersSummary(answers: Record<string, string>, fields: TemplateFormField[]): string {
-    const lines: string[] = ['Here are my answers to your questions:'];
+    const lines: string[] = ['Mis respuestas a tus preguntas:'];
     const seen = new Set<string>();
 
     for (const field of fields) {
@@ -985,7 +978,7 @@
     if (!conversationId) return;
 
     chat.sendMessage({
-      text: "I'll answer your questions in chat instead of the form.",
+      text: 'Prefiero contestarte por acá, sin el formulario.',
       metadata: {
         sentAt: new Date().toISOString(),
         discovery: {

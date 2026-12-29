@@ -102,7 +102,9 @@
         size: selectedFile.size
       });
     } catch (err) {
-      uploadError = err instanceof Error ? err.message : label('file_upload.take.upload_error', 'Upload failed');
+      // El error de la red o del servidor viene en inglés: va a la consola.
+      console.error('File upload failed:', err);
+      uploadError = label('file_upload.take.upload_error', 'No se pudo subir el archivo. Probá de nuevo.');
     } finally {
       isUploading = false;
     }

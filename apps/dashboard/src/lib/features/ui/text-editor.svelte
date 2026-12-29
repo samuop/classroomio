@@ -1,7 +1,6 @@
 <script lang="ts">
   import { Editor } from '@cio/ui/custom/editor';
   import type { HTMLContent, ResolveMediaLabel, TiptapEditor } from '@cio/ui/custom/editor';
-  import { brandName } from '$lib/utils/branding';
 
   interface Props {
     placeholder?: string | ((node: any) => string);
@@ -42,7 +41,7 @@
     editorClass = '',
     autoHeight = false,
     resolveMediaLabel,
-    placeholder = `Welcome to ${brandName}`,
+    placeholder = 'Escribí acá…',
     onChange,
     onReady,
     onEditorDestroy

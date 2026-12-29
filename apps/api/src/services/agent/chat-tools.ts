@@ -24,6 +24,7 @@ import { avisoDeReglasDescartadas, reglasQueDijoLaDocente } from '@api/services/
 import { listCourseSources } from '@cio/db/queries/agent/chat-document';
 import { incrustarTextos, semanticSearchCourse, semanticSearchDocument } from '@api/services/agent/embeddings';
 import { IDIOMA } from '@cio/utils/constants';
+import { alGuardar } from '@api/services/exercise/orden-de-opciones';
 import type { TCourseLandingPageUpdate } from '@cio/utils/validation/course';
 import {
   listCourseSections,
@@ -3694,7 +3695,10 @@ export function buildAgentTools(
               questionTypeId: q.questionTypeId,
               points: q.points,
               order: q.order ?? i,
-              options: q.options.map((o) => ({ label: o.label, isCorrect: o.isCorrect })),
+              options: alGuardar(
+                q.options.map((o) => ({ label: o.label, isCorrect: o.isCorrect })),
+                q.questionTypeId
+              ),
               // Donde vive la respuesta de los tipos que no usan opciones, y
               // desde ahora también la evidencia de la pregunta.
               settings: settingsConEvidencia(q)
@@ -3867,7 +3871,10 @@ export function buildAgentTools(
             points: q.points,
             order: q.order ?? nextOrder + i,
             ...(exerciseSectionId !== undefined ? { exerciseSectionId } : {}),
-            options: q.options.map((o) => ({ label: o.label, isCorrect: o.isCorrect })),
+            options: alGuardar(
+              q.options.map((o) => ({ label: o.label, isCorrect: o.isCorrect })),
+              q.questionTypeId
+            ),
             // Donde vive la respuesta de los tipos que no usan opciones, y
             // desde ahora también la evidencia de la pregunta.
             settings: settingsConEvidencia(q)
@@ -4216,7 +4223,10 @@ export function buildAgentTools(
               points: pregunta.points,
               order: desde + i,
               ...(exerciseSectionId ? { exerciseSectionId } : {}),
-              options: pregunta.options.map((opcion) => ({ label: opcion.label, isCorrect: opcion.isCorrect })),
+              options: alGuardar(
+                pregunta.options.map((opcion) => ({ label: opcion.label, isCorrect: opcion.isCorrect })),
+                pregunta.questionTypeId
+              ),
               settings: settingsConEvidencia(pregunta)
             }));
 

@@ -2,7 +2,6 @@ import * as schema from '@db/schema';
 
 import { and, eq, isNull } from 'drizzle-orm';
 
-import { User } from 'better-auth';
 import { db } from '@db/drizzle';
 import { enrollUsersInCourseGroups } from '@db/queries/group';
 import { getOrgCourseGroups } from '@db/queries/course';
@@ -13,7 +12,7 @@ const DEFAULT_STUDENT_ROLE_ID = 3;
 /**
  * Ensure a user is a member of the given organization.
  * If membership exists, no-op. If there's a pending invite, accept it.
- * Otherwise create membership with the given roleId or org's default role.
+ * Otherwise create membership with the given roleId or the student role.
  */
 export async function ensureOrgMembership(
   userId: string,
@@ -22,12 +21,6 @@ export async function ensureOrgMembership(
   roleId?: number
 ): Promise<void> {
   const emailLower = email.toLowerCase();
-  console.log('ensureOrgMembership', {
-    userId,
-    orgId,
-    roleId,
-    email
-  });
 
   const [existingByProfile] = await db
     .select()
@@ -111,20 +104,12 @@ export async function ensureOrgMembership(
       }
     }
 
-    console.debug('User joined org via invite:', orgId);
     return;
   }
 
+  const finalRoleId = roleId ?? DEFAULT_STUDENT_ROLE_ID;
+
   if (existingByEmail) {
-    const [policy] = await db
-      .select()
-      .from(schema.organizationAuthPolicy)
-      .where(eq(schema.organizationAuthPolicy.organizationId, orgId))
-      .limit(1);
-
-    const defaultRoleId = policy?.defaultRoleId ?? DEFAULT_STUDENT_ROLE_ID;
-    const finalRoleId = roleId ?? defaultRoleId;
-
     await db
       .update(schema.organizationmember)
       .set({
@@ -134,18 +119,8 @@ export async function ensureOrgMembership(
       })
       .where(eq(schema.organizationmember.id, existingByEmail.id));
 
-    console.debug('User linked to existing org membership row:', orgId);
     return;
   }
-
-  const [policy] = await db
-    .select()
-    .from(schema.organizationAuthPolicy)
-    .where(eq(schema.organizationAuthPolicy.organizationId, orgId))
-    .limit(1);
-
-  const defaultRoleId = policy?.defaultRoleId ?? DEFAULT_STUDENT_ROLE_ID;
-  const finalRoleId = roleId ?? defaultRoleId;
 
   await db.insert(schema.organizationmember).values({
     organizationId: orgId,
@@ -154,45 +129,4 @@ export async function ensureOrgMembership(
     roleId: finalRoleId,
     verified: true
   });
-
-  console.debug('User auto-joined org:', orgId);
 }
-
-/**
- * Handle JIT provisioning for SSO users
- * This runs after profile creation and creates organization membership
- */
-export const ssoProvisioningHook = async (user: User) => {
-  console.log('[auth] ssoProvisioningHook: running', { userId: user.id });
-  if (!user.email) {
-    console.debug('No email for user, skipping SSO provisioning');
-    return;
-  }
-
-  const emailDomain = user.email.toLowerCase().split('@')[1];
-  if (!emailDomain) {
-    console.debug('Invalid email format, skipping SSO provisioning');
-    return;
-  }
-
-  const [ssoConfig] = await db
-    .select({
-      config: schema.organizationSsoConfig,
-      policy: schema.organizationAuthPolicy
-    })
-    .from(schema.organizationSsoConfig)
-    .leftJoin(
-      schema.organizationAuthPolicy,
-      eq(schema.organizationSsoConfig.organizationId, schema.organizationAuthPolicy.organizationId)
-    )
-    .where(and(eq(schema.organizationSsoConfig.domain, emailDomain), eq(schema.organizationSsoConfig.isActive, true)))
-    .limit(1);
-
-  if (!ssoConfig?.config) {
-    console.debug('No active SSO config for domain:', emailDomain);
-    return;
-  }
-
-  const orgId = ssoConfig.config.organizationId;
-  await ensureOrgMembership(user.id, user.email, orgId);
-};

@@ -140,7 +140,7 @@
             </Item.Description>
             <div class="flex items-center gap-2">
               <Item.Description class="text-sm">
-                {completed} of {total}
+                {$t('common.n_of_total', { n: completed, total })}
                 {$t('setup.completed')}
               </Item.Description>
               <div class="flex gap-1">

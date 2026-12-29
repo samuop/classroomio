@@ -18,7 +18,7 @@
   }
 
   let {
-    label = 'Powered by',
+    label = 'Desarrollado por',
     brand = 'Tensor Tech',
     compact = false,
     align = 'center',
