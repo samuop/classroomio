@@ -63,9 +63,7 @@ jobs:
           # quedan muertos. Apagarlo también hace que el navegador hable con la
           # API por /proxy del MISMO origen (ver getRequestBaseUrl), que es lo
           # que permite cookies de origen propio en el dominio de cada cliente.
-          # Efectos colaterales revisados: la licencia deja de restringir (no al
-          # revés), los medidores de terceros no existen más en este fork (ver
-          # sin-medidores-de-terceros.test.ts), y los planes ya no se
+          # Efectos colaterales revisados: los planes ya no se
           # cortocircuitan — por eso toda organización necesita una fila activa
           # en organization_plan (db:plans-backfill).
           PUBLIC_IS_SELFHOSTED: 'false'

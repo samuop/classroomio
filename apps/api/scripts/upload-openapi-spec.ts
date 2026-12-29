@@ -86,7 +86,7 @@ class OpenAPISpecGenerator {
           },
           servers: [
             {
-              url: 'https://api.classroomio.com',
+              url: process.env.PUBLIC_SERVER_URL || 'https://api.example.com',
               description: 'Production environment'
             },
             {

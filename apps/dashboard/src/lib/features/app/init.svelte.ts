@@ -11,7 +11,6 @@ import { goto } from '$app/navigation';
 import { handleLocaleChange } from '$lib/utils/functions/translations';
 import { isOrgStudent } from '$lib/utils/store/app';
 import { isPublicRoute } from '$lib/utils/functions/routes/isPublicRoute';
-import { licenseApi } from '$features/license/api/license.svelte';
 import { logout } from '$lib/utils/functions/logout';
 import { page } from '$app/state';
 import { resolve } from '$app/paths';
@@ -94,7 +93,6 @@ class AppInitApi extends BaseApi {
       logContext: 'fetching account',
       onSuccess: (data) => {
         this.data = data;
-        licenseApi.setFeatures(data.licenseFeatures);
         this.setupStores(params);
         this.routeUserToNextPage(params);
       },
@@ -320,7 +318,6 @@ class AppInitApi extends BaseApi {
   reset() {
     super.reset();
     this.data = null;
-    licenseApi.reset();
 
     user.set(defaultUserState);
     profile.set(defaultProfileState);

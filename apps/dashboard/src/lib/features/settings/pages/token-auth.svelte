@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/stores';
   import { Spinner } from '@cio/ui/base/spinner';
   import { currentOrg, isEnterprisePlan } from '$lib/utils/store/org';
   import { tokenAuthApi } from '$features/org/api/token-auth.svelte';
@@ -40,12 +41,13 @@
     await tokenAuthApi.activateTokenAuth(checked);
   }
 
-  const codeExample = `const { SignJWT } = require('jose');
+  // El dominio desde el que se mira: el de la empresa, sea cual sea.
+  const codeExample = $derived(`const { SignJWT } = require('jose');
 
 async function main() {
   // Secret generated above
   const secret = process.env.TOKEN_AUTH_SECRET;
-  const baseUrl = 'https://api.classroomio.dev';
+  const baseUrl = '${$page.url.origin}';
 
   const token = await new SignJWT({
     sub: 'test-user-123',
@@ -64,7 +66,7 @@ async function main() {
   console.log('Open this URL in a browser (same origin as dashboard):');
   console.log(url.toString());
 }
-main();`;
+main();`);
 </script>
 
 <UpgradeBanner>{$t('upgrade.enterprise_required')}</UpgradeBanner>

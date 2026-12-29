@@ -28,3 +28,13 @@ export const getRequestBaseUrl = () => {
   // domain the user is currently visiting. The Worker strips `/proxy` before forwarding to the API
   return `${window.location.origin}/proxy`;
 };
+
+/**
+ * La dirección de la API para copiar en un programa de afuera (un asistente, una
+ * integración). Es la misma para todas las empresas: a cuál entra lo dice la
+ * clave, así que sumar una empresa o un dominio no la cambia.
+ *
+ * Sale de la configuración del despliegue y no tiene otra de reserva: una
+ * dirección ajena acá haría que alguien le mande su clave a otro servidor.
+ */
+export const getExternalApiUrl = () => (env.PUBLIC_SERVER_URL || '<your-api-url>').replace(/\/$/, '');

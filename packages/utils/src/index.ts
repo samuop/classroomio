@@ -1,5 +1,4 @@
 // Main entry point for @cio/utils package
-export * from './license';
 export * from './validation';
 export * from './constants';
 export * from './functions';

@@ -35,7 +35,8 @@ const MEDIDORES: Record<string, RegExp> = {
   Senja: /senja/i,
   'los widgets de Twitter': /platform\.twitter\.com/i,
   DiceBear: /dicebear/i,
-  'el servidor de licencias del proyecto original': /enterprise-api\.classroomio/i,
+  'la API o el servidor de licencias del proyecto original': /api\.classroomio\.(com|dev)/i,
+  'el control de licencias del proyecto original': /LICENSE_KEY|LICENSE_FEATURE|requireLicense/,
   'otro medidor conocido':
     /googletagmanager\.com|google-analytics\.com|hotjar\.com|mixpanel\.com|clarity\.ms|segment\.(com|io)\b|amplitude\.com|fullstory\.com|plausible\.io|logrocket|datadoghq|newrelic/i
 };

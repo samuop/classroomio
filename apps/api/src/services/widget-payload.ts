@@ -13,12 +13,12 @@ import {
 } from '@cio/utils/validation/widget';
 import type { TWidget } from '@db/types';
 import * as csstree from 'css-tree';
+import { API_SERVER_URL } from '@api/constants';
 import { env } from '@api/config/env';
 
 const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const DEFAULT_EMBED_CDN_BASE_URL = 'https://assets.cdn.clsrio.com';
 const DEFAULT_LOCAL_EMBED_BASE_URL = 'http://localhost:5180';
-const DEFAULT_WIDGET_API_BASE_URL = 'https://api.classroomio.com';
 const DEFAULT_WIDGET_APP_BASE_URL = 'https://classroomio.com';
 
 const ALLOWED_CUSTOM_CSS_PROPERTIES = new Set([
@@ -162,7 +162,7 @@ export function getCourseWidgetScriptUrl(): string {
 }
 
 export function getWidgetApiBaseUrl(): string {
-  return (env.PUBLIC_SERVER_URL || DEFAULT_WIDGET_API_BASE_URL).replace(/\/$/, '');
+  return API_SERVER_URL.replace(/\/$/, '');
 }
 
 export function getWidgetEmbedCode(publicKey: string): string {
