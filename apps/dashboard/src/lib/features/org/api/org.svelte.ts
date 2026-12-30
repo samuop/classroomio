@@ -16,7 +16,8 @@ import type {
   RevokeAudienceInviteRequest
 } from '../utils/types';
 import { BaseApiWithErrors, classroomio, sinReintento } from '$lib/utils/services/api';
-import { mensajeDeDescartados, mensajeDeErrorDeImportacion } from '../utils/errores-de-importacion';
+import { mensajeDeErrorDeImportacion } from '../utils/errores-de-importacion';
+import { resultadoDeImportacion, type ResultadoDeImportacion } from '../utils/resultado-de-importacion';
 import type {
   TAssignAudienceCourses,
   TAudienceInviteByEmail,
@@ -66,8 +67,8 @@ export interface TOrgUpdateForm {
 class OrgApi extends BaseApiWithErrors {
   /** Por qué falló la última importación de alumnos, ya traducido; `null` si salió bien. */
   importError = $state<string | null>(null);
-  /** Los correos que la última importación dejó afuera (mal escritos o del equipo), para devolverlos al cuadro. */
-  importSkipped = $state<string[]>([]);
+  /** Cómo salió la última importación: a quién se invitó, quién quedó afuera y quién ya tenía acceso. */
+  importResult = $state<ResultadoDeImportacion | null>(null);
   teamMembers = $state<OrganizationTeamMembers>([]);
   audience = $state<OrganizationAudience>([]);
   audiencePagination = $state<OrganizationAudiencePagination | null>(null);
@@ -450,7 +451,7 @@ class OrgApi extends BaseApiWithErrors {
    */
   async importAudienceMembers(data: TImportAudienceMembers) {
     this.importError = null;
-    this.importSkipped = [];
+    this.importResult = null;
 
     return this.execute<ImportAudienceRequest>({
       // Sin reintento: ver `sinReintento`. Reenviada, la importación revocaba las
@@ -458,39 +459,10 @@ class OrgApi extends BaseApiWithErrors {
       requestFn: () => classroomio.organization.audience.import.$post({ json: data }, sinReintento()),
       logContext: 'importing audience members',
       onSuccess: (response) => {
-        const d = response.data;
-        const partes = [
-          t.get('audience.import.snackbar_success', {
-            imported: d.imported,
-            assigned: d.assigned ?? 0,
-            pendingInvitesRenewed: d.pendingInvitesRenewed ?? 0,
-            emailsSent: d.emailsSent
-          })
-        ];
-
-        const conservadas = d.pendingInvitesKept ?? 0;
-        if (conservadas > 0) {
-          partes.push(t.get('audience.import.snackbar_kept', { count: conservadas }));
-        }
-
-        const malEscritos = d.skippedInvalid ?? [];
-        const delEquipo = d.skippedStaff ?? [];
-        this.importSkipped = [...malEscritos, ...delEquipo];
-        if (this.importSkipped.length > 0) {
-          // Queda escrito debajo del cuadro, donde siguen esos correos.
-          this.importError = mensajeDeDescartados(malEscritos, delEquipo);
-          partes.push(this.importError);
-        }
-
-        if (d.emailsFailed > 0) {
-          partes.push(t.get('audience.import.snackbar_emails_failed', { count: d.emailsFailed }));
-        }
-
-        if (d.emailsFailed > 0 || this.importSkipped.length > 0) {
-          snackbar.error(partes.join(' '));
-        } else {
-          snackbar.success(partes.join(' '));
-        }
+        this.importResult = resultadoDeImportacion(response.data);
+        // Queda escrito debajo del cuadro, donde siguen los correos descartados.
+        this.importError = this.importResult.motivo;
+        snackbar[this.importResult.tono](this.importResult.aviso);
 
         this.success = true;
       },
@@ -510,8 +482,7 @@ class OrgApi extends BaseApiWithErrors {
    */
   async assignAudienceToCourses(data: TAssignAudienceCourses) {
     return this.execute<AssignAudienceCoursesRequest>({
-      requestFn: () =>
-        classroomio.organization.audience['assign-courses'].$post({ json: data }, sinReintento()),
+      requestFn: () => classroomio.organization.audience['assign-courses'].$post({ json: data }, sinReintento()),
       logContext: 'assigning audience to courses',
       onSuccess: (response) => {
         const d = response.data;

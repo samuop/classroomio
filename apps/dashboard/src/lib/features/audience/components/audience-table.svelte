@@ -25,6 +25,7 @@
     canDeleteMembers: boolean;
     onResendInvite: (email: string) => void;
     onRevokeInvite: (email: string) => void;
+    onChangeEmailRow: (row: OrganizationAudienceMember) => void;
     onDeleteRow: (row: OrganizationAudienceMember) => void;
   }
 
@@ -41,6 +42,7 @@
     canDeleteMembers,
     onResendInvite,
     onRevokeInvite,
+    onChangeEmailRow,
     onDeleteRow
   }: Props = $props();
 
@@ -88,6 +90,7 @@
           {canDeleteMembers}
           {onResendInvite}
           {onRevokeInvite}
+          onChangeEmail={() => onChangeEmailRow(row)}
           onDelete={() => onDeleteRow(row)}
         />
       {/each}

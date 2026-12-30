@@ -27,6 +27,7 @@ import { mountQueueDashboard } from '@api/routes/admin/queues';
 import { onboardingRouter } from '@api/routes/onboarding';
 import { organizationRouter } from '@api/routes/organization';
 import { failedEmailsRouter } from '@api/routes/organization/failed-emails';
+import { emailChangeRouter } from '@api/routes/organization/email-change';
 import { organizationTokenAuthRouter } from '@api/routes/organization/token-auth';
 import { platformRouter } from '@api/routes/platform';
 import { prettyJSON } from 'hono/pretty-json';
@@ -210,6 +211,7 @@ export const app = new Hono()
   .route('/organization', organizationRouter)
   .route('/organization/token-auth', organizationTokenAuthRouter)
   .route('/organization/failed-emails', failedEmailsRouter)
+  .route('/email-change', emailChangeRouter)
   .route('/dash', dashAnalyticsRouter)
   .route('/community', communityRouter)
   .route('/invite', inviteRouter)

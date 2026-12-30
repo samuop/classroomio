@@ -20,6 +20,8 @@ import { currentOrg } from '$lib/utils/store/org';
 import { get } from 'svelte/store';
 import { isStudentExperience } from '$lib/utils/store/app';
 import { mensajeEnEspanol } from '$lib/utils/services/api/mensaje-en-espanol';
+import { paraElCuadro, resultadoDeImportacion } from '$features/org/utils/resultado-de-importacion';
+import type { InviteOutcome } from '$features/people/utils/types';
 import { snackbar } from '$features/ui/snackbar/store';
 import { t } from '$lib/utils/functions/translations';
 
@@ -327,22 +329,24 @@ class ProgramApi extends BaseApiWithErrors {
   /**
    * Invite new students to a program by CSV. Goes through the program-scoped
    * endpoint so a Program ADMIN/TUTOR can invite without org-admin rights.
-   * Returns whether the call succeeded so callers can refresh their lists.
+   * Devuelve lo que el cuadro de correos tiene que hacer: ver `InviteOutcome`.
    */
-  async inviteStudentsToProgram(programId: string, data: TInviteStudentsToProgram): Promise<boolean> {
-    let ok = false;
+  async inviteStudentsToProgram(programId: string, data: TInviteStudentsToProgram): Promise<InviteOutcome> {
+    let outcome: InviteOutcome = false;
 
     await this.execute<(typeof classroomio.program)[':programId']['invite']['$post']>({
       requestFn: () => classroomio.program[':programId'].invite.$post({ param: { programId }, json: data }),
-      onSuccess: async () => {
+      onSuccess: async (response) => {
         await this.listMembers(programId, true);
-        snackbar.success(t.get('programs.invite_sent') || 'Invites sent');
-        ok = true;
+        // Decía «Invitaciones enviadas» siempre, también cuando no salía ninguna.
+        const resultado = resultadoDeImportacion(response.data);
+        snackbar[resultado.tono](resultado.aviso);
+        outcome = paraElCuadro(resultado);
       },
       logContext: 'inviteStudentsToProgram'
     });
 
-    return ok;
+    return outcome;
   }
 
   /**

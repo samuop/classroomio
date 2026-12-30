@@ -15,6 +15,7 @@ export const ROUTE = {
   ASK: '/ask',
   FORGOT: '/forgot',
   RESET: '/reset',
+  CHANGE_EMAIL: '/change-email',
   LOGOUT: '/logout',
   AUTH_FAILED: '/auth-failed',
   VERIFY_EMAIL_ERROR: '/verify-email-error'
@@ -28,6 +29,7 @@ export const PUBLIC_ROUTES = [
   `^${ROUTE.INVITE}/.*`,
   ROUTE.FORGOT,
   ROUTE.RESET,
+  `^${ROUTE.CHANGE_EMAIL}$`,
   `^${ROUTE.PAGES}/.*`,
   `^${ROUTE.COURSE}/[^/]+(/enroll)?/?$`,
   `^${ROUTE.COURSE}/[^/]+/lesson/.*`,
@@ -48,6 +50,7 @@ export const ROUTES_TO_HIDE_NAV = [
   `^/course/.*/enroll$`,
   `^${ROUTE.FORGOT}$`,
   `^${ROUTE.RESET}$`,
+  `^${ROUTE.CHANGE_EMAIL}$`,
   `^${ROUTE.ONBOARDING}$`,
   `^${ROUTE.VERIFY_EMAIL_ERROR}$`
 ];

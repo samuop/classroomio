@@ -117,6 +117,16 @@ function buildInviteLink(token: string, org: TOrgUrlIdentity): string {
   return `${getDashboardBaseUrl(org)}/invite/${encodeURIComponent(token)}`;
 }
 
+/**
+ * Por dónde entra quien YA tiene cuenta: al curso, si se pidió uno solo; si no,
+ * a su inicio. Sin sesión, el dashboard pide el ingreso y después lo lleva ahí.
+ */
+function buildAccessUrl(org: TOrgUrlIdentity, courseIds: string[], programIds: string[]): string {
+  const soloUnCurso = courseIds.length === 1 && programIds.length === 0;
+
+  return `${getDashboardBaseUrl(org)}${soloUnCurso ? `/courses/${courseIds[0]}` : '/lms'}`;
+}
+
 function getExpiryLabel(expiresAtIso: string): string {
   return formatDisplayDateTime(expiresAtIso);
 }
@@ -192,15 +202,25 @@ async function resolveProgramIdsAndNamesForImport(orgId: string, data: TImportAu
   return { programIds, programNames };
 }
 
+interface AudienceEnrollment {
+  assigned: number;
+  alreadyEnrolled: number;
+  emailsSent: number;
+  /** A quiénes se les sumó algo. Los demás ya tenían todo lo que se pedía. */
+  assignedProfileIds: string[];
+}
+
+const NOBODY_ENROLLED: AudienceEnrollment = { assigned: 0, alreadyEnrolled: 0, emailsSent: 0, assignedProfileIds: [] };
+
 async function enrollAudienceStudentProfilesInCourses(
   orgId: string,
   organization: NonNullable<Awaited<ReturnType<typeof getOrganizationById>>>,
   profileIds: string[],
   courseIds: string[],
   shouldSendEmail: boolean
-): Promise<{ assigned: number; alreadyEnrolled: number; emailsSent: number }> {
+): Promise<AudienceEnrollment> {
   if (courseIds.length === 0 || profileIds.length === 0) {
-    return { assigned: 0, alreadyEnrolled: 0, emailsSent: 0 };
+    return { ...NOBODY_ENROLLED };
   }
 
   const uniqueProfileIds = [...new Set(profileIds)];
@@ -212,7 +232,7 @@ async function enrollAudienceStudentProfilesInCourses(
   const courseGroups = await getOrgCourseGroups(orgId, courseIds);
 
   if (courseGroups.length === 0) {
-    return { assigned: 0, alreadyEnrolled: 0, emailsSent: 0 };
+    return { ...NOBODY_ENROLLED };
   }
 
   const validGroupIds = courseGroups.map((cg) => cg.groupId).filter(Boolean) as string[];
@@ -273,7 +293,8 @@ async function enrollAudienceStudentProfilesInCourses(
   return {
     assigned: toInsert.length,
     alreadyEnrolled,
-    emailsSent
+    emailsSent,
+    assignedProfileIds: [...new Set(toInsert.map(({ profileId }) => profileId))]
   };
 }
 
@@ -283,9 +304,9 @@ async function enrollAudienceStudentProfilesInPrograms(
   profileIds: string[],
   programIds: string[],
   shouldSendEmail: boolean
-): Promise<{ assigned: number; alreadyEnrolled: number; emailsSent: number }> {
+): Promise<AudienceEnrollment> {
   if (programIds.length === 0 || profileIds.length === 0) {
-    return { assigned: 0, alreadyEnrolled: 0, emailsSent: 0 };
+    return { ...NOBODY_ENROLLED };
   }
 
   const uniqueProfileIds = [...new Set(profileIds)];
@@ -298,7 +319,7 @@ async function enrollAudienceStudentProfilesInPrograms(
 
   const programs = await getProgramsByOrg(orgId, programIds);
   if (programs.length === 0) {
-    return { assigned: 0, alreadyEnrolled: 0, emailsSent: 0 };
+    return { ...NOBODY_ENROLLED };
   }
 
   const programNameById = new Map(programs.map((program) => [program.id, program.name || 'Program']));
@@ -355,7 +376,8 @@ async function enrollAudienceStudentProfilesInPrograms(
   return {
     assigned: toInsert.length,
     alreadyEnrolled,
-    emailsSent
+    emailsSent,
+    assignedProfileIds: [...new Set(toInsert.map(({ profileId }) => profileId))]
   };
 }
 
@@ -526,7 +548,7 @@ export async function importAudienceMembers(orgId: string, data: TImportAudience
   const memberByEmail = new Map(memberRows.map((m) => [m.normalizedEmail, m]));
 
   const newEmails: string[] = [];
-  const existingStudentProfileIds: string[] = [];
+  const existingStudents: Array<{ email: string; profileId: string }> = [];
   const pendingStudentEmails: string[] = [];
   const teamEmails: string[] = [];
 
@@ -544,11 +566,10 @@ export async function importAudienceMembers(orgId: string, data: TImportAudience
       pendingStudentEmails.push(email);
       continue;
     }
-    existingStudentProfileIds.push(m.profileId);
+    existingStudents.push({ email, profileId: m.profileId });
   }
 
-  const nadieParaInvitar =
-    newEmails.length === 0 && existingStudentProfileIds.length === 0 && pendingStudentEmails.length === 0;
+  const nadieParaInvitar = newEmails.length === 0 && existingStudents.length === 0 && pendingStudentEmails.length === 0;
   if (nadieParaInvitar) {
     if (recipients.invalid.length > 0) throw invalidEmailsError(recipients.invalid);
     throw new AppError(
@@ -565,6 +586,7 @@ export async function importAudienceMembers(orgId: string, data: TImportAudience
   const accessNames = [...courseNames, ...programNames];
   const accessNamesLabel = accessNames.length > 0 ? accessNames.join(', ') : undefined;
 
+  const existingStudentProfileIds = existingStudents.map(({ profileId }) => profileId);
   const assignedToCourses = await enrollAudienceStudentProfilesInCourses(
     orgId,
     organization,
@@ -579,6 +601,14 @@ export async function importAudienceMembers(orgId: string, data: TImportAudience
     programIds,
     data.sendEmail
   );
+
+  // Quien ya tenía cuenta y todo lo que se pedía: no hay nada que mandarle. Se
+  // devuelve por su nombre porque, contado, se leía como un envío que no llegó
+  // (2026-12-30: una docente invitó dos veces a un alumno que ya estaba en el curso).
+  const conAccesoNuevo = new Set([...assignedToCourses.assignedProfileIds, ...assignedToPrograms.assignedProfileIds]);
+  const alreadyStudents = existingStudents
+    .filter(({ profileId }) => !conAccesoNuevo.has(profileId))
+    .map(({ email }) => email);
 
   let imported = 0;
   let importEmailsSent = 0;
@@ -687,7 +717,9 @@ export async function importAudienceMembers(orgId: string, data: TImportAudience
     emailsSent: assignedToCourses.emailsSent + assignedToPrograms.emailsSent + importEmailsSent + pendingEmailsSent,
     emailsFailed: importEmailsFailed + pendingEmailsFailed,
     skippedInvalid: recipients.invalid,
-    skippedStaff: teamEmails
+    skippedStaff: teamEmails,
+    alreadyStudents,
+    accessUrl: buildAccessUrl(await resolveOrgUrlIdentity(organization), courseIds, programIds)
   };
 }
 
@@ -882,8 +914,8 @@ export async function assignAudienceToCourses(orgId: string, data: TAssignAudien
   const courseIds = data.courseIds ?? [];
   const programIds = data.programIds ?? [];
 
-  let assignedToCourses = { assigned: 0, alreadyEnrolled: 0, emailsSent: 0 };
-  let assignedToPrograms = { assigned: 0, alreadyEnrolled: 0, emailsSent: 0 };
+  let assignedToCourses = { ...NOBODY_ENROLLED };
+  let assignedToPrograms = { ...NOBODY_ENROLLED };
 
   if (courseIds.length > 0) {
     const courseGroups = await getOrgCourseGroups(orgId, courseIds);

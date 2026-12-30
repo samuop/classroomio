@@ -30,7 +30,9 @@ describe('invitar alumnos por correo', () => {
     const cuadro = await mandar(onInvite);
 
     await waitFor(() => expect(onInvite).toHaveBeenCalledWith(LISTA, true));
-    expect(await screen.findByText('No se invitó a nadie: hay correos mal escritos (beto@ejemplo).')).toBeInTheDocument();
+    expect(
+      await screen.findByText('No se invitó a nadie: hay correos mal escritos (beto@ejemplo).')
+    ).toBeInTheDocument();
     expect(cuadro.value).toBe(LISTA);
   });
 
@@ -47,6 +49,25 @@ describe('invitar alumnos por correo', () => {
 
     await waitFor(() => expect(cuadro.value).toBe('beto@ejemplo'));
     expect(await screen.findByText(motivo)).toBeInTheDocument();
+  });
+
+  it('a quien ya está en el curso lo nombra, y da el enlace para pasárselo', async () => {
+    const accessUrl = 'https://aula.empresa.ejemplo/courses/curso-1';
+    const escribir = vi.fn(async () => {});
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: escribir } });
+
+    const cuadro = await mandar(
+      vi.fn(async () => ({ remaining: '', message: '', already: { emails: ['hugo@ejemplo.test'], accessUrl } }))
+    );
+
+    expect(await screen.findByText('hugo@ejemplo.test ya está en este curso')).toBeInTheDocument();
+    expect(screen.getByText(/No necesita otra invitación/)).toBeInTheDocument();
+    expect(screen.getByText(accessUrl)).toBeInTheDocument();
+    expect(cuadro.value).toBe('');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Copiar enlace' }));
+    expect(escribir).toHaveBeenCalledWith(accessUrl);
+    vi.unstubAllGlobals();
   });
 
   it('si sale bien, la lista se vacía', async () => {

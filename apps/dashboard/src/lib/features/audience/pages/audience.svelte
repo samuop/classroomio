@@ -15,6 +15,7 @@
   } from '$features/org/utils/types';
   import AssignCoursesModal from '$features/audience/components/assign-courses-modal.svelte';
   import AudienceDeleteConfirmation from '$features/audience/components/audience-delete-confirmation.svelte';
+  import ChangeEmailDialog from '$features/audience/components/change-email-dialog.svelte';
   import AudienceTableToolbar from '$features/audience/components/audience-table-toolbar.svelte';
   import AudienceTable from '$features/audience/components/audience-table.svelte';
   import AudiencePagination from '$features/audience/components/audience-pagination.svelte';
@@ -52,6 +53,8 @@
   let deletingMemberId = $state<string | null>(null);
   let deleteCandidate = $state<OrganizationAudienceMember | null>(null);
   let deleteDialogOpen = $state(false);
+  let changeEmailMember = $state<OrganizationAudienceMember | null>(null);
+  let changeEmailOpen = $state(false);
   let searchValue = $state(query.search ?? '');
 
   async function handleResendInvite(email: string) {
@@ -184,6 +187,11 @@
     void navigateAudience({ ...query, page: 1, sortBy, sortOrder });
   }
 
+  function openChangeEmail(member: OrganizationAudienceMember) {
+    changeEmailMember = member;
+    changeEmailOpen = true;
+  }
+
   function openDeleteConfirmation(member: OrganizationAudienceMember) {
     deleteCandidate = member;
     deleteDialogOpen = true;
@@ -243,6 +251,7 @@
       canDeleteMembers={$isOrgAdmin === true}
       onResendInvite={handleResendInvite}
       onRevokeInvite={handleRevokeInvite}
+      onChangeEmailRow={openChangeEmail}
       onDeleteRow={openDeleteConfirmation}
     />
 
@@ -259,6 +268,8 @@
   onclose={() => (assignModalOpen = false)}
   onassigned={handleAssigned}
 />
+
+<ChangeEmailDialog bind:open={changeEmailOpen} member={changeEmailMember} onRequested={() => refreshAudience()} />
 
 <AudienceDeleteConfirmation
   bind:open={deleteDialogOpen}

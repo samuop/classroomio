@@ -28,6 +28,7 @@
     canDeleteMembers: boolean;
     onResendInvite: (email: string) => void;
     onRevokeInvite: (email: string) => void;
+    onChangeEmail: () => void;
     onDelete: () => void;
   }
 
@@ -42,6 +43,7 @@
     canDeleteMembers,
     onResendInvite,
     onRevokeInvite,
+    onChangeEmail,
     onDelete
   }: Props = $props();
 
@@ -103,6 +105,11 @@
               onclick={() => onRevokeInvite(row.email)}
             >
               {$t('audience.invite.revoke')}
+            </DropdownMenu.Item>
+          {/if}
+          {#if canDeleteMembers && row.profileId}
+            <DropdownMenu.Item disabled={isActionDisabled} onclick={onChangeEmail}>
+              {$t('audience.change_email.action')}
             </DropdownMenu.Item>
           {/if}
           {#if canDeleteMembers}

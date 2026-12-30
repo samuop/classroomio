@@ -5,6 +5,7 @@
   import { Label } from '@cio/ui/base/label';
   import { t } from '$lib/utils/functions/translations';
   import { orgApi } from '$features/org/api/org.svelte';
+  import { AlreadyStudentsNotice } from '$features/people/components';
   import { snackbar } from '$features/ui/snackbar/store';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -31,6 +32,7 @@
   // `orgApi` es uno solo: sin esto, el error de una importación anterior
   // aparecería debajo de la lista al volver a esta página.
   orgApi.importError = null;
+  orgApi.importResult = null;
 
   let recipientCsv = $state('');
   let courseAccessMode = $state('none');
@@ -78,9 +80,12 @@
         sendEmail
       });
 
-      if (result && orgApi.importSkipped.length > 0) {
-        // Se invitó al resto; en el cuadro quedan sólo los descartados, con el motivo debajo.
-        recipientCsv = orgApi.importSkipped.join('\n');
+      const { descartados = [], yaEstaban = null } = orgApi.importResult ?? {};
+
+      if (result && (descartados.length > 0 || yaEstaban)) {
+        // Se invitó al resto; en el cuadro quedan sólo los descartados, con el motivo
+        // debajo. Si alguno ya tenía cuenta, también hay algo para leer antes de irse.
+        recipientCsv = descartados.join('\n');
       } else if (result) {
         await goto(resolve(audiencePath, {}));
       }
@@ -103,6 +108,10 @@
     placeholder={$t('audience.import.emails_placeholder')}
     errorMessage={orgApi.importError ?? ''}
   />
+
+  {#if orgApi.importResult?.yaEstaban}
+    <AlreadyStudentsNotice already={orgApi.importResult.yaEstaban} titleKey="audience.import.already_in_org" />
+  {/if}
 
   <div class="space-y-3">
     <Label class="text-sm font-medium">{$t('audience.import.course_access')}</Label>

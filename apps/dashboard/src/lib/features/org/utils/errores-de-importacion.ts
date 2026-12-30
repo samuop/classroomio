@@ -4,7 +4,7 @@ import { t } from '$lib/utils/functions/translations';
 /** Cuántos correos culpables se nombran; el resto se cuenta. */
 const CORREOS_A_NOMBRAR = 8;
 
-function nombrarCorreos(correos: string[]): string {
+export function nombrarCorreos(correos: string[]): string {
   const nombrados = correos.slice(0, CORREOS_A_NOMBRAR).join(', ');
   const resto = correos.length - CORREOS_A_NOMBRAR;
 

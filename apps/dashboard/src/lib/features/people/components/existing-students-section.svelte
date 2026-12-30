@@ -5,11 +5,14 @@
   import { CheckboxField } from '@cio/ui/custom/checkbox-field';
   import { MultiSelectList } from '@cio/ui/custom/multi-select-list';
   import { t } from '$lib/utils/functions/translations';
+  import { nombrarCorreos } from '$features/org/utils/errores-de-importacion';
   import { snackbar } from '$features/ui/snackbar/store';
   import type { OrgStudent } from '../utils/types';
 
   interface Props {
     students: OrgStudent[];
+    /** Los que ya tienen acceso: no se ofrecen, pero buscarlos tiene que decir que ya están. */
+    alreadyIn?: OrgStudent[];
     isLoading?: boolean;
     onSearchValueChange: (value: string) => void | Promise<void>;
     onAssign: (profileIds: string[], sendEmail: boolean) => void | Promise<void>;
@@ -20,10 +23,12 @@
     notifyLabelKey?: string;
     submitKey?: string;
     selectAtLeastOneKey?: string;
+    alreadyInKey?: string;
   }
 
   let {
     students,
+    alreadyIn = [],
     isLoading = false,
     onSearchValueChange,
     onAssign,
@@ -33,7 +38,8 @@
     searchPlaceholderKey = 'course.navItem.people.invite_modal.existing_students_search',
     notifyLabelKey = 'course.navItem.people.invite_modal.notify_existing_students',
     submitKey = 'course.navItem.people.invite_modal.grant_access',
-    selectAtLeastOneKey = 'course.navItem.people.invite_modal.select_at_least_one_student'
+    selectAtLeastOneKey = 'course.navItem.people.invite_modal.select_at_least_one_student',
+    alreadyInKey = 'audience.import.already_in_course'
   }: Props = $props();
 
   let searchValue = $state('');
@@ -50,7 +56,14 @@
     )
   );
   const selectedCount = $derived(selectedProfileIds.size);
-  const emptyMessage = $derived(searchValue.trim() ? $t(emptyMatchingKey) : $t(emptyDefaultKey));
+  // Buscar a alguien que ya está decía «ningún alumno coincide»: se leía como que
+  // no existía, y la docente lo cargaba de nuevo por correo.
+  const alreadyMessage = $derived(
+    searchValue.trim() && !isLoading && alreadyIn.length > 0
+      ? $t(alreadyInKey, { count: alreadyIn.length, emails: nombrarCorreos(alreadyIn.map(({ email }) => email)) })
+      : ''
+  );
+  const emptyMessage = $derived(alreadyMessage || (searchValue.trim() ? $t(emptyMatchingKey) : $t(emptyDefaultKey)));
   const multiSelectItems = $derived(
     sortedStudents
       .filter((student): student is OrgStudent & { profileId: string } => Boolean(student.profileId))
@@ -140,6 +153,10 @@
       {/snippet}
     </MultiSelectList>
   </div>
+
+  {#if alreadyMessage && multiSelectItems.length > 0}
+    <p class="ui:text-muted-foreground px-2 text-sm">{alreadyMessage}</p>
+  {/if}
 
   <CheckboxField name="notify-existing-students" label={$t(notifyLabelKey)} bind:checked={sendEmail} />
 

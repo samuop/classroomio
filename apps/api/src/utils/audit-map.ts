@@ -177,6 +177,8 @@ export const WRITE_ACTION_NAMES: Array<{ method: string; pattern: string; action
   { method: 'POST', pattern: '/organization/audience/revoke-invite', action: 'REVOCO_INVITACION' },
   { method: 'POST', pattern: '/organization/audience/resend-invite', action: 'REENVIO_INVITACION' },
   { method: 'DELETE', pattern: '/organization/audience/:memberId', action: 'SACO_ESTUDIANTE_DE_LA_EMPRESA' },
+  { method: 'POST', pattern: '/email-change/request/:memberId', action: 'PIDIO_CAMBIAR_EL_CORREO_DE_UN_ALUMNO' },
+  { method: 'POST', pattern: '/email-change/confirm', action: 'CONFIRMO_SU_CORREO_NUEVO', entity: 'User' },
   { method: 'POST', pattern: '/organization/auto-enroll-student', action: 'SE_INSCRIBIO_EN_LA_EMPRESA' },
   { method: 'POST', pattern: '/invite/organization/:token/accept', action: 'ACEPTO_INVITACION' },
   { method: 'POST', pattern: '/invite/organization/:inviteId/accept-by-id', action: 'ACEPTO_INVITACION_POR_ID' },
@@ -198,7 +200,12 @@ export const WRITE_ACTION_NAMES: Array<{ method: string; pattern: string; action
   { method: 'POST', pattern: '/course', action: 'CREO_CURSO' },
   { method: 'PUT', pattern: '/course/:courseId', action: 'EDITO_CURSO', entity: 'Course' },
   { method: 'DELETE', pattern: '/course/:courseId', action: 'BORRO_CURSO', entity: 'Course' },
-  { method: 'PUT', pattern: '/course/:courseId/content/lock-all', action: 'BLOQUEO_TODO_EL_CONTENIDO', entity: 'Course' },
+  {
+    method: 'PUT',
+    pattern: '/course/:courseId/content/lock-all',
+    action: 'BLOQUEO_TODO_EL_CONTENIDO',
+    entity: 'Course'
+  },
   { method: 'PUT', pattern: '/course/:courseId/lesson/:lessonId', action: 'EDITO_LECCION', entity: 'Course' },
   { method: 'POST', pattern: '/course/:courseId/lesson/:lessonId/language', action: 'EDITO_LECCION', entity: 'Course' },
   {
@@ -209,7 +216,12 @@ export const WRITE_ACTION_NAMES: Array<{ method: string; pattern: string; action
   },
   { method: 'PUT', pattern: '/course/:courseId/exercise/:exerciseId', action: 'EDITO_EJERCICIO', entity: 'Course' },
   { method: 'DELETE', pattern: '/course/:courseId/exercise/:exerciseId', action: 'BORRO_EJERCICIO', entity: 'Course' },
-  { method: 'PUT', pattern: '/course/:courseId/ai-tutor', action: 'CAMBIO_AJUSTES_DEL_TUTOR_DEL_CURSO', entity: 'Course' },
+  {
+    method: 'PUT',
+    pattern: '/course/:courseId/ai-tutor',
+    action: 'CAMBIO_AJUSTES_DEL_TUTOR_DEL_CURSO',
+    entity: 'Course'
+  },
   { method: 'POST', pattern: '/course/:courseId/members', action: 'SUMO_PERSONAS_AL_CURSO', entity: 'Course' },
   { method: 'PUT', pattern: '/course/:courseId/members/:memberId', action: 'CAMBIO_ROL_EN_EL_CURSO', entity: 'Course' },
   { method: 'POST', pattern: '/course/:courseId/invites', action: 'INVITO_AL_CURSO', entity: 'Course' },
@@ -225,7 +237,12 @@ export const WRITE_ACTION_NAMES: Array<{ method: string; pattern: string; action
     action: 'ELIMINO_INVITACION_DEL_CURSO',
     entity: 'Course'
   },
-  { method: 'POST', pattern: '/course/:courseId/download/certificate', action: 'DESCARGO_CERTIFICADO', entity: 'Course' },
+  {
+    method: 'POST',
+    pattern: '/course/:courseId/download/certificate',
+    action: 'DESCARGO_CERTIFICADO',
+    entity: 'Course'
+  },
   {
     method: 'POST',
     pattern: '/course/:courseId/download/certificate/png',

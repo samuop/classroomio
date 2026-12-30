@@ -5,13 +5,8 @@
   import { CheckboxField } from '@cio/ui/custom/checkbox-field';
   import { t } from '$lib/utils/functions/translations';
   import { snackbar } from '$features/ui/snackbar/store';
-
-  /**
-   * `true` si salió bien (se vacía la lista); un texto, el error a mostrar debajo
-   * de la lista; `false`, falló sin texto propio; `{ remaining, message }`, salió
-   * para algunos: en la lista quedan sólo los que se dejaron afuera, con el motivo.
-   */
-  type InviteOutcome = boolean | string | { remaining: string; message: string };
+  import type { AlreadyStudents, InviteOutcome } from '../utils/types';
+  import AlreadyStudentsNotice from './already-students-notice.svelte';
 
   interface Props {
     onInvite: (recipientCsv: string, sendEmail: boolean) => InviteOutcome | Promise<InviteOutcome>;
@@ -19,6 +14,7 @@
     descriptionKey?: string;
     submitKey?: string;
     noEmailsKey?: string;
+    alreadyKey?: string;
   }
 
   let {
@@ -26,13 +22,15 @@
     titleKey = 'course.navItem.people.invite_modal.invite_new_students_title',
     descriptionKey = 'course.navItem.people.invite_modal.invite_new_students_description',
     submitKey = 'course.navItem.people.invite_modal.invite_new_students',
-    noEmailsKey = 'audience.import.snackbar_no_emails'
+    noEmailsKey = 'audience.import.snackbar_no_emails',
+    alreadyKey = 'audience.import.already_in_course'
   }: Props = $props();
 
   let recipientCsv = $state('');
   let sendInviteEmails = $state(true);
   let isSubmitting = $state(false);
   let errorMessage = $state('');
+  let already = $state<AlreadyStudents | null>(null);
 
   async function inviteStudents() {
     if (!recipientCsv.trim()) {
@@ -42,6 +40,7 @@
 
     isSubmitting = true;
     errorMessage = '';
+    already = null;
 
     try {
       const outcome = await onInvite(recipientCsv, sendInviteEmails);
@@ -56,6 +55,7 @@
       } else if (outcome && typeof outcome === 'object') {
         recipientCsv = outcome.remaining;
         errorMessage = outcome.message;
+        already = outcome.already ?? null;
       }
     } finally {
       isSubmitting = false;
@@ -78,6 +78,10 @@
     />
     <CheckboxField name="send-invite-emails" label={$t('audience.import.send_email')} bind:checked={sendInviteEmails} />
   </Field.Group>
+
+  {#if already}
+    <AlreadyStudentsNotice {already} titleKey={alreadyKey} />
+  {/if}
 
   <Button variant="secondary" onclick={inviteStudents} loading={isSubmitting}>
     {$t(submitKey)}

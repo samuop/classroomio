@@ -30,6 +30,8 @@ const NOMBRES: Record<string, string> = {
   forgotPassword: 'Recuperar la contraseña',
   onPasswordReset: 'Cambio de contraseña',
   verifyEmail: 'Verificación del correo',
+  studentEmailChange: 'Confirmación del correo nuevo de un alumno',
+  studentEmailChanged: 'Aviso de cambio de correo, a la casilla anterior',
   welcome: 'Bienvenida',
   failedEmailsNotice: 'Aviso de correos que no llegaron'
 };

@@ -27,6 +27,10 @@ const db = vi.hoisted(() => ({
   getOrgCourses: vi.fn(),
   getCourseGroupIds: vi.fn(),
   getProfilesByEmails: vi.fn(),
+  getOrgMembersByProfileIds: vi.fn(),
+  getOrgCourseGroups: vi.fn(),
+  getExistingGroupMembers: vi.fn(),
+  addGroupMembers: vi.fn(),
   enqueueTransactionalEmail: vi.fn()
 }));
 
@@ -38,7 +42,7 @@ vi.mock('@cio/db/queries/organization', () => ({
   getUnacceptedOrganizationInvitesByEmails: db.getUnacceptedOrganizationInvitesByEmails,
   getOrganizationAudienceMember: vi.fn(),
   getLatestOrganizationInviteRowByOrgAndEmail: vi.fn(),
-  getOrgMembersByProfileIds: vi.fn(async () => []),
+  getOrgMembersByProfileIds: db.getOrgMembersByProfileIds,
   getOrganizationById: db.getOrganizationById,
   getOrganizationMembersByNormalizedEmails: db.getOrganizationMembersByNormalizedEmails,
   getStudentOrganizationMemberByOrgAndEmail: vi.fn(),
@@ -48,9 +52,9 @@ vi.mock('@cio/db/queries/organization', () => ({
 }));
 
 vi.mock('@cio/db/queries/group', () => ({
-  addGroupMembers: vi.fn(),
+  addGroupMembers: db.addGroupMembers,
   enrollUsersInCourseGroups: vi.fn(),
-  getExistingGroupMembers: vi.fn(async () => [])
+  getExistingGroupMembers: db.getExistingGroupMembers
 }));
 
 vi.mock('@cio/db/queries/program', () => ({
@@ -61,7 +65,7 @@ vi.mock('@cio/db/queries/program', () => ({
 
 vi.mock('@cio/db/queries/course', () => ({
   getCourseGroupIds: db.getCourseGroupIds,
-  getOrgCourseGroups: vi.fn(),
+  getOrgCourseGroups: db.getOrgCourseGroups,
   getOrgCourses: db.getOrgCourses
 }));
 
@@ -172,6 +176,70 @@ describe('volver a importar a quien ya está invitado', () => {
   });
 });
 
+/**
+ * 2026-12-30: una docente invitó dos veces a un alumno que ya tenía cuenta y ya
+ * estaba en el curso. No salió ningún correo —es lo correcto— y la respuesta
+ * eran puros ceros: se leyó como un correo que no llegaba.
+ */
+describe('invitar a quien ya es alumno', () => {
+  const alumno = (email: string, profileId: string) => ({
+    normalizedEmail: email,
+    email,
+    roleId: ROLE.STUDENT,
+    profileId
+  });
+  const invitar = (recipientCsv: string, courseIds = [CURSO]) =>
+    importAudienceMembers(
+      ORG,
+      { recipientCsv, courseIds, allCourses: false, allPrograms: false, sendEmail: true },
+      'perfil-docente'
+    );
+
+  beforeEach(() => {
+    const alumnos = [alumno('hugo@ejemplo.test', 'p-hugo'), alumno('dana@ejemplo.test', 'p-dana')];
+    db.getOrganizationMembersByNormalizedEmails.mockImplementation(async (_org: string, emails: string[]) =>
+      alumnos.filter(({ email }) => emails.includes(email))
+    );
+    db.getOrgMembersByProfileIds.mockImplementation(async (_org: string, ids: string[]) =>
+      alumnos.filter(({ profileId }) => ids.includes(profileId))
+    );
+    db.getOrgCourseGroups.mockResolvedValue([{ groupId: 'grupo-1', courseTitle: 'Curso nuevo' }]);
+    db.getExistingGroupMembers.mockResolvedValue(new Set(['grupo-1:p-hugo']));
+  });
+
+  it('si ya está en el curso, no le manda nada y lo devuelve por su nombre, con el enlace al curso', async () => {
+    const resultado = await invitar('Hugo@ejemplo.test');
+
+    expect(db.enqueueTransactionalEmail).not.toHaveBeenCalled();
+    expect(db.addGroupMembers).not.toHaveBeenCalled();
+    expect(resultado).toMatchObject({
+      imported: 0,
+      assigned: 0,
+      emailsSent: 0,
+      alreadyStudents: ['hugo@ejemplo.test'],
+      accessUrl: `https://aula.empresa.ejemplo/courses/${CURSO}`
+    });
+  });
+
+  it('si el curso es nuevo para él, lo suma y le avisa: no figura entre los que ya estaban', async () => {
+    const resultado = await invitar('hugo@ejemplo.test, dana@ejemplo.test');
+
+    expect(correosEncolados()).toEqual(['dana@ejemplo.test']);
+    expect(resultado).toMatchObject({ assigned: 1, emailsSent: 1, alreadyStudents: ['hugo@ejemplo.test'] });
+  });
+
+  it('sin un curso solo al que llevarlo, el enlace va a su inicio', async () => {
+    db.getOrgCourses.mockResolvedValue({ items: [] });
+
+    const resultado = await invitar('hugo@ejemplo.test', []);
+
+    expect(resultado).toMatchObject({
+      alreadyStudents: ['hugo@ejemplo.test'],
+      accessUrl: 'https://aula.empresa.ejemplo/lms'
+    });
+  });
+});
+
 describe('invitar a un curso nuevo a quien todavía no entró', () => {
   it('la invitación nueva suma el curso nuevo a los que ya tenía, no los pierde', async () => {
     db.getOrganizationMembersByNormalizedEmails.mockResolvedValue([pendiente('beto@ejemplo.test')]);
@@ -224,7 +292,9 @@ describe('un correo malo no frena la lista', () => {
     );
 
   const altas = () =>
-    db.createOrganizationMembers.mock.calls.flatMap(([filas]) => (filas as Array<{ email: string }>).map((f) => f.email));
+    db.createOrganizationMembers.mock.calls.flatMap(([filas]) =>
+      (filas as Array<{ email: string }>).map((f) => f.email)
+    );
 
   beforeEach(() => {
     db.getOrganizationMembersByNormalizedEmails.mockResolvedValue([]);
@@ -236,7 +306,11 @@ describe('un correo malo no frena la lista', () => {
 
     expect(altas().sort()).toEqual(['ana@ejemplo.test', 'dani@ejemplo.test']);
     expect(correosEncolados().sort()).toEqual(['ana@ejemplo.test', 'dani@ejemplo.test']);
-    expect(resultado).toMatchObject({ imported: 2, skippedInvalid: ['beto@ejemplo', 'caro@@ejemplo.test'], skippedStaff: [] });
+    expect(resultado).toMatchObject({
+      imported: 2,
+      skippedInvalid: ['beto@ejemplo', 'caro@@ejemplo.test'],
+      skippedStaff: []
+    });
   });
 
   it('a alguien del equipo lo deja afuera e invita al resto', async () => {

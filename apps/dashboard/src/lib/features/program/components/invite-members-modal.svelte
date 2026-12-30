@@ -12,7 +12,7 @@
   import { orgApi } from '$features/org/api/org.svelte';
   import { DEFAULT_ORG_AUDIENCE_QUERY } from '$features/org/utils/audience-query-utils';
   import { BulkEmailSection, ExistingStudentsSection, TutorSelectSection } from '$features/people/components';
-  import type { OrgStudent, Tutor } from '$features/people/utils/types';
+  import type { Tutor } from '$features/people/utils/types';
   import type { OrgTeamMember } from '$lib/utils/types/org';
   import { programApi } from '../api';
 
@@ -30,7 +30,13 @@
   const addPeopleParam = $derived(new URLSearchParams(page.url.search).get('add'));
   const isOpen = $derived(addPeopleParam === 'true');
   const selectedTutors = $derived(tutors.filter((tutor) => selectedIds.includes(tutor.id.toString())));
-  const availableStudents = $derived.by(() => getAvailableStudents(orgApi.audience, programApi.members));
+  const enrolledStudentIds = $derived(getEnrolledStudentIds(programApi.members));
+  const availableStudents = $derived(
+    orgApi.audience.filter(({ profileId }) => profileId && !enrolledStudentIds.has(profileId))
+  );
+  const enrolledStudents = $derived(
+    orgApi.audience.filter(({ profileId }) => profileId && enrolledStudentIds.has(profileId))
+  );
   const INVITE_MODAL = 'course.navItem.people.invite_modal';
 
   function getTutors(team: OrgTeamMember[]) {
@@ -52,21 +58,13 @@
       }));
   }
 
-  function getAvailableStudents(students: OrgStudent[], programMembers: typeof programApi.members) {
-    const existingStudentIds = new Set(
+  function getEnrolledStudentIds(programMembers: typeof programApi.members) {
+    return new Set(
       programMembers
         .filter((member) => Number(member.roleId) === ROLE.STUDENT)
         .map((member) => member.profileId)
         .filter((profileId): profileId is string => Boolean(profileId))
     );
-
-    return students.filter((student) => {
-      if (!student.profileId) {
-        return false;
-      }
-
-      return !existingStudentIds.has(student.profileId);
-    });
   }
 
   function closeModal() {
@@ -216,11 +214,13 @@
         <div class="space-y-6">
           <ExistingStudentsSection
             students={availableStudents}
+            alreadyIn={enrolledStudents}
+            alreadyInKey="audience.import.already_in_program"
             isLoading={isLoadingStudents}
             onSearchValueChange={handleStudentSearch}
             onAssign={assignExistingStudents}
           />
-          <BulkEmailSection onInvite={inviteNewStudents} />
+          <BulkEmailSection onInvite={inviteNewStudents} alreadyKey="audience.import.already_in_program" />
         </div>
       </UnderlineTabs.Content>
     </UnderlineTabs.Root>

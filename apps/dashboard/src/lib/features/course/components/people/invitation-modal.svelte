@@ -12,10 +12,11 @@
   import { currentOrg } from '$lib/utils/store/org';
   import { peopleApi } from '$features/course/api';
   import { orgApi } from '$features/org/api/org.svelte';
+  import { paraElCuadro } from '$features/org/utils/resultado-de-importacion';
   import { DEFAULT_ORG_AUDIENCE_QUERY } from '$features/org/utils/audience-query-utils';
   import { profile } from '$lib/utils/store/user';
   import type { OrgTeamMember } from '$lib/utils/types/org';
-  import type { OrgStudent, Tutor } from '$features/people/utils/types';
+  import type { Tutor } from '$features/people/utils/types';
   import { TutorSelectSection, ExistingStudentsSection, BulkEmailSection } from '$features/people/components';
   import CourseUnpublishedNotice from '$features/course/components/course-unpublished-notice.svelte';
 
@@ -30,7 +31,13 @@
 
   let isLoadingStudents = $state(false);
   let activeTab = $state<'tutors' | 'students'>('students');
-  const availableStudents = $derived.by(() => getAvailableStudents(orgApi.audience, courseApi.group.people));
+  const enrolledStudentIds = $derived(getEnrolledStudentIds(courseApi.group.people));
+  const availableStudents = $derived(
+    orgApi.audience.filter(({ profileId }) => profileId && !enrolledStudentIds.has(profileId))
+  );
+  const enrolledStudents = $derived(
+    orgApi.audience.filter(({ profileId }) => profileId && enrolledStudentIds.has(profileId))
+  );
 
   function getTutors(team: OrgTeamMember[]) {
     // `group.tutors` son FILAS DE MIEMBRO, no perfiles: su `id` es el id del
@@ -53,20 +60,13 @@
       }));
   }
 
-  function getAvailableStudents(students: OrgStudent[], courseMembers: typeof courseApi.group.people) {
-    const enrolledStudentIds = new Set(
+  function getEnrolledStudentIds(courseMembers: typeof courseApi.group.people) {
+    return new Set(
       courseMembers
         .filter((member) => Number(member.roleId) === ROLE.STUDENT)
         .map((member) => member.profileId)
         .filter((profileId): profileId is string => Boolean(profileId))
     );
-
-    return students.filter((student) => {
-      if (!student.profileId) {
-        return false;
-      }
-      return !enrolledStudentIds.has(student.profileId);
-    });
   }
 
   function setTutors(orgId: string | undefined) {
@@ -147,11 +147,7 @@
     // screen looking as if nothing happened. This is where they show up.
     await peopleApi.loadInvitations(courseId);
 
-    if (orgApi.importSkipped.length > 0) {
-      return { remaining: orgApi.importSkipped.join('\n'), message: orgApi.importError ?? '' };
-    }
-
-    return true;
+    return orgApi.importResult ? paraElCuadro(orgApi.importResult) : true;
   }
 
   async function onSubmit() {
@@ -232,6 +228,7 @@
         <div class="space-y-6">
           <ExistingStudentsSection
             students={availableStudents}
+            alreadyIn={enrolledStudents}
             isLoading={isLoadingStudents}
             onSearchValueChange={handleStudentSearch}
             onAssign={assignExistingStudents}

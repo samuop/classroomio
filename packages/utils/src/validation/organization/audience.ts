@@ -45,3 +45,17 @@ export const ZAudienceInviteByEmail = z.object({
 });
 
 export type TAudienceInviteByEmail = z.infer<typeof ZAudienceInviteByEmail>;
+
+/** El correo nuevo de un alumno que perdió la casilla. */
+export const ZChangeAudienceEmail = z.object({
+  email: z.string().trim().toLowerCase().pipe(z.email())
+});
+
+export const ZChangeAudienceEmailParam = z.object({
+  memberId: z.coerce.number().int().positive()
+});
+
+/** `<id de la cuenta>.<secreto>`, como viaja en el enlace para confirmarlo. */
+export const ZEmailChangeToken = z.object({
+  token: z.string().regex(/^[0-9a-f-]{36}[.][A-Za-z0-9_-]{43}$/)
+});
